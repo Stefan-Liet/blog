@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
                 <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
                 <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
-                <li><Link href="/producten/">Producten</Link></li>
+                <li><Link className="nav__cta" href="/producten/">Producten</Link></li>
                 <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
               </ul>
             </nav>

@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostList } from "@/components/PostList";
+import { ProductCard, ProductGrid } from "@/components/ProductCard";
+import { featuredPerGroup } from "@/lib/products";
+
 import { getArticles } from "@/lib/content";
 import { clusterBySlug, clusters } from "@/lib/site";
+
+const CLUSTER_PRODUCTS: Record<string, string[]> = {
+  "overstappen-op-led": ["led-tl-t8", "led-tl-t5", "led-pl-c", "led-pl-s", "led-pl-l"],
+  toepassingen: ["led-tl-t8", "led-tl-t5", "gu10-spots"],
+  kennisbank: ["led-tl-t8", "led-pl-c", "gu10-spots"],
+  vergelijken: ["led-tl-t8", "led-tl-t5", "led-pl-c", "led-pl-s", "led-pl-l", "gu10-spots"],
+  "energie-besparen": ["led-tl-t8", "led-tl-t5", "led-pl-l"],
+};
 
 type Params = { params: Promise<{ cluster: string }> };
 
@@ -20,6 +32,7 @@ export default async function ClusterPage({ params }: Params) {
   const c = clusterBySlug((await params).cluster);
   if (!c) notFound();
   const posts = getArticles().filter((a) => a.cluster === c.slug);
+  const picks = featuredPerGroup(CLUSTER_PRODUCTS[c.slug]);
   return (
     <>
       <header className="page-head">
@@ -37,6 +50,19 @@ export default async function ClusterPage({ params }: Params) {
           )}
         </div>
       </section>
+      {picks.length > 0 && (
+        <section className="section section--products">
+          <div className="wrap">
+            <div className="section__head">
+              <h2>Producten bij dit onderwerp</h2>
+              <p><Link href="/producten/">Alle producten vergelijken</Link></p>
+            </div>
+            <ProductGrid>
+              {picks.map(({ group, product }) => <ProductCard key={product.sku} product={product} label={group.title} />)}
+            </ProductGrid>
+          </div>
+        </section>
+      )}
     </>
   );
 }

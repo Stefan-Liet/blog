@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductTable } from "@/components/ProductTable";
+import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { formatDate } from "@/lib/content";
-import { comparable, getGroup, getGroups, GROUP_INFO, productSource, productsFetchedAt } from "@/lib/products";
+import { comparable, featured, getGroup, getGroups, GROUP_INFO, productSource, productsFetchedAt } from "@/lib/products";
 
 type Params = { params: Promise<{ group: string }> };
 
@@ -43,7 +44,14 @@ export default async function Page({ params }: Params) {
           )}
         </div>
       </header>
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--products">
+        <div className="wrap">
+          <div className="section__head"><h2>Zuinigste keuzes op voorraad</h2><p>Gerangschikt op lumen per watt.</p></div>
+          <ProductGrid>{featured(g, 3).map((p) => <ProductCard key={p.sku} product={p} />)}</ProductGrid>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap"><div className="section__head"><h2>Alle uitvoeringen vergelijken</h2></div></div>
         <div className="wrap">
           <ProductTable
             products={rows}

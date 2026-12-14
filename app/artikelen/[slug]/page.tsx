@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getArticle, getArticles } from "@/lib/content";
 import { clusterBySlug, site } from "@/lib/site";
-import { comparable, getGroup, productsFetchedAt, type Group } from "@/lib/products";
+import { comparable, featured, getGroup, productsFetchedAt, type Group } from "@/lib/products";
+import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { ProductTable } from "@/components/ProductTable";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -28,6 +29,10 @@ export default async function ArticlePage({ params }: Params) {
   if (!a) notFound();
   const cluster = clusterBySlug(a.cluster);
   const groups = a.products.map(getGroup).filter((g): g is Group => Boolean(g));
+  const top = groups.length ? featured(groups[0], 2) : [];
+  const cut = a.html.indexOf("<h2");
+  const intro = cut > 0 ? a.html.slice(0, cut) : a.html;
+  const rest = cut > 0 ? a.html.slice(cut) : "";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -53,6 +58,7 @@ export default async function ArticlePage({ params }: Params) {
           </ol>
           <h1>{a.title}</h1>
           <p className="lede">{a.description}</p>
+          {groups.length > 0 && (<p className="article-head__cta"><a className="btn btn--amber" href="#producten">Direct naar de producten</a></p>)}
           <p className="post__meta">
             <time dateTime={a.date}>{formatDate(a.date)}</time>
             <span>{a.minutes} min lezen</span>
@@ -60,15 +66,38 @@ export default async function ArticlePage({ params }: Params) {
         </div>
       </header>
       <div className="wrap article-body">
-        <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
-        <aside className="aside" aria-label="Besparing berekenen">
-          <h2>Reken het door voor je eigen pand</h2>
-          <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>
-          <Link className="btn btn--amber" href="/calculators/led-besparing/">Naar de calculator</Link>
+        <div className="prose">
+          <div dangerouslySetInnerHTML={{ __html: intro }} />
+          {top.length > 0 && (
+            <div className="inline-products" aria-label="Aanbevolen producten">
+              <p className="inline-products__head">
+                Meteen bestellen? Dit zijn de zuinigste vervangers op voorraad.
+              </p>
+              <div className="pgrid pgrid--inline">
+                {top.map((p) => <ProductCard key={p.sku} product={p} compact />)}
+              </div>
+            </div>
+          )}
+          <div dangerouslySetInnerHTML={{ __html: rest }} />
+        </div>
+        <aside className="aside-col" aria-label="Producten en tools">
+          {groups.length > 0 && (
+            <div className="aside aside--products">
+              <h2>{groups[0].title}</h2>
+              <p>Vergelijk alle uitvoeringen op lumen per watt, lichtkleur en prijs.</p>
+              <a className="btn btn--amber" href="#producten">Naar de producten</a>
+              <Link className="aside__link" href={`/producten/${groups[0].slug}/`}>Volledige vergelijking</Link>
+            </div>
+          )}
+          <div className="aside">
+            <h2>Reken het door voor je eigen pand</h2>
+            <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>
+            <Link className="btn btn--ghost-inverse" href="/calculators/led-besparing/">Naar de calculator</Link>
+          </div>
         </aside>
       </div>
       {groups.length > 0 && (
-        <section className="section section--steel" aria-labelledby="producten">
+        <section className="section section--products" aria-labelledby="producten">
           <div className="wrap">
             <div className="section__head">
               <h2 id="producten">Passende producten</h2>
@@ -77,7 +106,12 @@ export default async function ArticlePage({ params }: Params) {
             {groups.map((g) => (
               <div key={g.slug} className="pgroup">
                 <h3 className="pgroup__title">{g.title}</h3>
-                <ProductTable products={comparable(g).filter((p) => p.inStock).slice(0, 6)} />
+                <ProductGrid>
+                  {featured(g, 3).map((p) => <ProductCard key={p.sku} product={p} />)}
+                </ProductGrid>
+                <div className="pgroup__table">
+                  <ProductTable products={comparable(g).filter((p) => p.inStock).slice(0, 8)} />
+                </div>
                 <p className="note"><Link href={`/producten/${g.slug}/`}>Alle {g.title} vergelijken</Link></p>
               </div>
             ))}

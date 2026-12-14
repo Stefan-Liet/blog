@@ -81,3 +81,33 @@ export function efficacy(p: Product) {
 export function shortName(p: Product) {
   return p.specs.filter((s) => !/^(vervangt|EM|HF|Mains)/i.test(s)).slice(0, 2).join(" ");
 }
+
+/** Uitgelichte producten: op voorraad, hoogste lumen per watt, één kleurvariant per uitvoering. */
+export function featured(group: Group, n = 3): Product[] {
+  const seen = new Set<string>();
+  return comparable(group)
+    .filter((p) => p.inStock)
+    .sort((a, b) => (efficacy(b) ?? 0) - (efficacy(a) ?? 0) || (a.price ?? 0) - (b.price ?? 0))
+    .filter((p) => {
+      const key = [p.fitting, p.watt, p.lumen, p.length, p.driver].join("|");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, n);
+}
+
+/** Eén uitgelicht product per groep, voor overzichten. */
+export function featuredPerGroup(slugs?: string[]): { group: Group; product: Product }[] {
+  return getGroups()
+    .filter((g) => !slugs || slugs.includes(g.slug))
+    .map((group) => ({ group, product: featured(group, 1)[0] }))
+    .filter((x) => Boolean(x.product));
+}
+
+export function cardTitle(p: Product) {
+  const type = p.specs[0]?.replace(/^LED lamp$/i, "LED-spot") ?? "";
+  const size = p.length ? `${p.length} cm` : p.fitting && !type.includes(p.fitting) ? p.fitting : "";
+  const fit = p.fitting && /^T[58]$/.test(p.fitting) ? p.fitting : "";
+  return [p.brand, type, fit, size].filter(Boolean).join(" ");
+}

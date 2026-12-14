@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Calculator } from "@/components/Calculator";
 import { PostList } from "@/components/PostList";
+import { ProductCard, ProductGrid } from "@/components/ProductCard";
+import { featuredPerGroup } from "@/lib/products";
 import { getArticles } from "@/lib/content";
 import { clusters, site } from "@/lib/site";
 
@@ -15,6 +17,7 @@ const LUX = [
 
 export default function Home() {
   const posts = getArticles().slice(0, 6);
+  const picks = featuredPerGroup();
   return (
     <>
       <section className="hero">
@@ -23,14 +26,32 @@ export default function Home() {
             <h1>Licht kiezen zonder giswerk.</h1>
             <p className="hero__lede">Praktisch verlichtingsadvies voor bedrijven, van TL-buis tot terugverdientijd.</p>
             <div className="hero__actions">
-              <Link className="btn btn--primary" href="/artikelen/tl-vervangen-door-led/">Lees de TL-overstapgids</Link>
-              <Link className="btn btn--ghost" href="/onderwerpen/kennisbank/">Naar de kennisbank</Link>
+              <Link className="btn btn--primary" href="/producten/">Bekijk LED-vervangers</Link>
+              <Link className="btn btn--ghost" href="/artikelen/tl-vervangen-door-led/">Lees de TL-overstapgids</Link>
             </div>
           </div>
           <div className="hero__panel">
             <p className="hero__panel-title">Wat levert LED jouw pand op?</p>
             <Calculator compact proUrl={site.proUrl} />
           </div>
+        </div>
+      </section>
+
+      <section className="section section--products">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Direct vervangen: per lamptype de zuinigste keuze</h2>
+            <p>
+              Per productgroep de vervanger met de meeste lumen per watt die op voorraad is.{" "}
+              <Link href="/producten/">Alle producten vergelijken</Link>
+            </p>
+          </div>
+          <ProductGrid>
+            {picks.map(({ group, product }) => (
+              <ProductCard key={product.sku} product={product} label={group.title} />
+            ))}
+          </ProductGrid>
+          <p className="note">Lighto is het eigen merk van {site.owner}. Prijzen volgens gloeilampgoedkoop.nl.</p>
         </div>
       </section>
 
