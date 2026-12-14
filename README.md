@@ -1,0 +1,50 @@
+# Lampenwijzer.nl
+
+Zakelijk kennis- en adviesplatform over verlichting. Een initiatief van Lampgoedkoop Pro.
+
+Gebouwd met Next.js (App Router, volledig statisch), gehost op Vercel.
+
+## Lokaal draaien
+
+```bash
+npm install
+npm run dev
+```
+
+## Een artikel toevoegen
+
+Maak een Markdown-bestand in `content/artikelen/`. De bestandsnaam wordt de URL.
+
+```md
+---
+title: "Titel van het artikel"
+description: "Eén of twee zinnen voor de lijst en de zoekresultaten."
+date: "2026-12-14"
+cluster: "overstappen-op-led"
+---
+
+Tekst in Markdown. Tabellen, lijsten en > citaten worden opgemaakt.
+```
+
+Clusters (zie `lib/site.ts`): `overstappen-op-led`, `toepassingen`, `kennisbank`, `vergelijken`, `energie-besparen`.
+
+Push naar `main` en Vercel publiceert automatisch.
+
+## Instellingen
+
+| Variabele | Doel |
+|---|---|
+| `NEXT_PUBLIC_PRO_URL` | Link naar de zakelijke webshop van Lampgoedkoop Pro (offerte- en productknoppen) |
+
+## Huisstijl
+
+Zie `/huisstijl` op de site. Logobestanden staan in `public/brand/`. Kleuren en typografie staan als tokens bovenaan `app/globals.css`.
+
+| Kleur | Hex | Gebruik |
+|---|---|---|
+| Nachtblauw | `#14202B` | Tekst, logo, donkere vlakken |
+| Papier | `#F6F3EC` | Achtergrond |
+| Lichtamber | `#F2A62B` | Accent, het lichtsignaal |
+| Amber donker | `#8A4F00` | Links en accenttekst op papier |
+
+Lettertypen: Archivo (koppen) en Public Sans (tekst), beide via Google Fonts.

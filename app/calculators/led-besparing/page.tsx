@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { Calculator } from "@/components/Calculator";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "LED-besparingscalculator",
+  description: "Bereken wat het vervangen van TL-, PL- of halogeenverlichting door LED je bedrijf per jaar bespaart.",
+  alternates: { canonical: "/calculators/led-besparing/" },
+};
+
+export default function Page() {
+  return (
+    <>
+      <header className="page-head">
+        <div className="wrap">
+          <h1>LED-besparingscalculator</h1>
+          <p>Vul je huidige situatie in. De uitkomst laat zien wat overstappen op LED per jaar en over vijf jaar aan energie scheelt.</p>
+        </div>
+      </header>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap calc-page">
+          <Calculator proUrl={site.proUrl} />
+        </div>
+      </section>
+    </>
+  );
+}

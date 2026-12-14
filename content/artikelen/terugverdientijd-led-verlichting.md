@@ -1,0 +1,46 @@
+---
+title: "De terugverdientijd van LED-verlichting berekenen"
+description: "Zo bereken je in drie stappen hoe snel een overstap op LED zichzelf terugbetaalt, en waarom dat voor veel bedrijven ook een wettelijke vraag is."
+date: "2026-11-21"
+cluster: "energie-besparen"
+---
+
+De vraag van de directie of de inkoper is bijna altijd dezelfde: wanneer hebben we het terugverdiend? Het antwoord reken je in drie stappen uit.
+
+## Stap 1: jaarlijkse energiebesparing
+
+**besparing in kWh = aantal lampen × (oud vermogen − nieuw vermogen) × branduren ÷ 1.000**
+
+Voorbeeld: 100 TL-buizen van 36 W worden LED-buizen van 18 W, en ze branden 3.000 uur per jaar.
+
+100 × (36 − 18) × 3.000 ÷ 1.000 = **5.400 kWh per jaar**
+
+## Stap 2: besparing in euro's
+
+Vermenigvuldig met je stroomprijs per kWh. Bij € 0,25 per kWh:
+
+5.400 × 0,25 = **€ 1.350 per jaar**
+
+## Stap 3: terugverdientijd
+
+**terugverdientijd in jaren = totale investering ÷ besparing per jaar**
+
+Neem alle kosten mee: lampen, eventueel nieuwe armaturen, en montage of ombouw. Stel dat het project in dit voorbeeld in totaal € 2.700 kost, dan is de terugverdientijd:
+
+2.700 ÷ 1.350 = **2 jaar**
+
+Vul je eigen getallen in met de [LED-besparingscalculator](/calculators/led-besparing/).
+
+## Wat de berekening mist
+
+De rekensom hierboven is bewust eenvoudig. In de praktijk spelen nog mee:
+
+- **Verbruik van voorschakelapparaten.** Een magnetisch voorschakelapparaat verbruikt zelf ook stroom. Wie naar Mains ombouwt, bespaart dus meer dan alleen het verschil in buisvermogen.
+- **Onderhoud.** LED gaat langer mee dan TL. Minder vervangingen betekent minder uren op de hoogwerker of ladder.
+- **Warmte.** Minder warmteontwikkeling kan in de zomer koelvermogen schelen.
+
+Deze posten maken de terugverdientijd meestal korter, niet langer.
+
+## Energiebesparingsplicht
+
+Bedrijven en instellingen die per jaar 50.000 kWh elektriciteit of meer gebruiken, of 25.000 m³ aardgas of meer, moeten energiebesparende maatregelen nemen die zich binnen vijf jaar terugverdienen. Verlichting is daar vaak een van de eerste posten. Kijk voor de actuele regels en de meldplicht altijd op de website van [RVO](https://www.rvo.nl/onderwerpen/energiebesparingsplicht).
