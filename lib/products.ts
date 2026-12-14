@@ -1,0 +1,83 @@
+import data from "@/content/products.json";
+
+export type Product = {
+  sku: string;
+  name: string;
+  brand: string;
+  specs: string[];
+  watt: number | null;
+  lumen: number | null;
+  length: number | null;
+  colour: string | null;
+  kelvin: number | null;
+  fitting: string | null;
+  driver: string | null;
+  dimmable: boolean;
+  replaces: string | null;
+  price: number | null;
+  inStock: boolean;
+  image: string | null;
+  url: string;
+};
+
+export type Group = {
+  slug: string;
+  category: string;
+  title: string;
+  products: Product[];
+};
+
+/** Eigen redactionele duiding per productgroep. */
+export const GROUP_INFO: Record<string, { intro: string; article?: { slug: string; title: string } }> = {
+  "led-tl-t8": {
+    intro: "Vervangers voor T8-TL-buizen van 60 en 120 cm, met G13-fitting. Werken op een magnetisch voorschakelapparaat met starter of na ombouw op netspanning.",
+    article: { slug: "tl-vervangen-door-led", title: "TL vervangen door LED: de complete overstapgids" },
+  },
+  "led-tl-t5": {
+    intro: "Vervangers voor T5-TL-buizen met G5-fitting. Er zijn uitvoeringen voor netspanning en voor een elektronisch voorschakelapparaat (HF); kijk goed welke je nodig hebt.",
+    article: { slug: "t5-of-t8-led-tl", title: "T5 of T8 LED TL: wat zijn de verschillen?" },
+  },
+  "led-pl-c": {
+    intro: "LED-vervangers voor PL-C-lampen met G24d-fitting. Het nummer achter de fitting (-1, -2 of -3) moet overeenkomen met de oude lamp.",
+    article: { slug: "pl-c-of-pl-s", title: "PL-C of PL-S: welke lamp heb ik nodig?" },
+  },
+  "led-pl-s": {
+    intro: "LED-vervangers voor 2-pins PL-S-lampen met G23-fitting, veel gebruikt in wandarmaturen, trappenhuizen en noodverlichting.",
+    article: { slug: "pl-c-of-pl-s", title: "PL-C of PL-S: welke lamp heb ik nodig?" },
+  },
+  "led-pl-l": {
+    intro: "LED-vervangers voor lange PL-L-lampen met 2G11-fitting, zoals in kantoorarmaturen en inbouwpanelen van oudere generaties.",
+    article: { slug: "pl-c-of-pl-s", title: "PL-C of PL-S: welke lamp heb ik nodig?" },
+  },
+  "gu10-spots": {
+    intro: "LED-spots met GU10-fitting voor inbouwspots in winkels, horeca en kantoren. In de tabel staan de spots waarvan de lichtstroom bekend is.",
+  },
+};
+
+const d = data as { source: string; fetchedAt: string; groups: Group[] };
+
+export const productSource = d.source;
+export const productsFetchedAt = d.fetchedAt;
+
+export function getGroups(): Group[] {
+  return d.groups;
+}
+
+export function getGroup(slug: string): Group | undefined {
+  return d.groups.find((g) => g.slug === slug);
+}
+
+/** Producten met bekende lichtstroom en vermogen, op voorraad eerst, dan op vermogen. */
+export function comparable(group: Group): Product[] {
+  return group.products
+    .filter((p) => p.lumen && p.watt)
+    .sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.watt ?? 0) - (b.watt ?? 0) || (a.lumen ?? 0) - (b.lumen ?? 0) || (a.kelvin ?? 0) - (b.kelvin ?? 0));
+}
+
+export function efficacy(p: Product) {
+  return p.lumen && p.watt ? Math.round(p.lumen / p.watt) : null;
+}
+
+export function shortName(p: Product) {
+  return p.specs.filter((s) => !/^(vervangt|EM|HF|Mains)/i.test(s)).slice(0, 2).join(" ");
+}

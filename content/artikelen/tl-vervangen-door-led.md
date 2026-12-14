@@ -3,6 +3,7 @@ title: "TL vervangen door LED: de complete overstapgids"
 description: "Welke LED TL-buis past in je armatuur, wat er aan de bedrading verandert en hoe je de overstap voor een heel pand aanpakt."
 date: "2026-12-14"
 cluster: "overstappen-op-led"
+products: ["led-tl-t8", "led-tl-t5"]
 ---
 
 TL-verlichting hangt nog in veel werkplaatsen, magazijnen, kantoren en trappenhuizen. Sinds 2023 mogen de meeste T5- en T8-fluorescentiebuizen in de EU niet meer op de markt worden gebracht. Wat er nog in de schappen ligt is restvoorraad. Wie nu moet vervangen, kiest dus vrijwel altijd voor LED. De vraag is alleen: welke?

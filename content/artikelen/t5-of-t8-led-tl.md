@@ -3,6 +3,7 @@ title: "T5 of T8 LED TL: wat zijn de verschillen?"
 description: "Diameter, lengtes, vermogens en voorschakelapparaten: zo herken je T5 en T8 en kies je de juiste LED-vervanger."
 date: "2026-12-10"
 cluster: "vergelijken"
+products: ["led-tl-t5", "led-tl-t8"]
 ---
 
 T5 en T8 lijken op elkaar, maar ze passen niet in hetzelfde armatuur. Wie een LED-vervanger bestelt zonder het verschil te kennen, krijgt een buis die net te lang, te kort of te dik is.

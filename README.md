@@ -48,3 +48,13 @@ Zie `/huisstijl` op de site. Logobestanden staan in `public/brand/`. Kleuren en 
 | Amber donker | `#8A4F00` | Links en accenttekst op papier |
 
 Lettertypen: Archivo (koppen) en Public Sans (tekst), beide via Google Fonts.
+
+## Producten verversen
+
+Productgegevens (specificaties, prijzen, voorraad, afbeeldingen) komen uit de openbare GraphQL-API van gloeilampgoedkoop.nl en staan in `content/products.json`. Ververs ze met:
+
+```bash
+node scripts/sync-products.mjs
+```
+
+Commit en push daarna `content/products.json`. Productgroepen en hun categorieën staan bovenin het script; de redactionele duiding per groep in `lib/products.ts`. Een artikel toont producten via `products: ["led-tl-t8"]` in de frontmatter.

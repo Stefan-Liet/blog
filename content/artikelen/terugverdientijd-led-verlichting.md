@@ -3,6 +3,7 @@ title: "De terugverdientijd van LED-verlichting berekenen"
 description: "Zo bereken je in drie stappen hoe snel een overstap op LED zichzelf terugbetaalt, en waarom dat voor veel bedrijven ook een wettelijke vraag is."
 date: "2026-11-21"
 cluster: "energie-besparen"
+products: ["led-tl-t8"]
 ---
 
 De vraag van de directie of de inkoper is bijna altijd dezelfde: wanneer hebben we het terugverdiend? Het antwoord reken je in drie stappen uit.

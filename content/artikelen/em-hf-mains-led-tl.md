@@ -3,6 +3,7 @@ title: "EM, HF en Mains LED TL uitgelegd"
 description: "Welke LED TL-buis werkt in welk armatuur, wat je aan de bedrading moet doen en welke keuze op lange termijn het voordeligst is."
 date: "2026-12-04"
 cluster: "overstappen-op-led"
+products: ["led-tl-t8", "led-tl-t5"]
 ---
 
 Een LED TL-buis die niet bij het voorschakelapparaat past, brandt niet, flikkert of gaat snel stuk. Daarom eerst de vraag: wat zit er in je armatuur?

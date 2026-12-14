@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
                 <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
                 <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
+                <li><Link href="/producten/">Producten</Link></li>
                 <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
               </ul>
             </nav>
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <h2 className="footer__head">Tools</h2>
                 <ul>
+                  <li><Link href="/producten/">Producten vergelijken</Link></li>
                   <li><Link href="/calculators/led-besparing/">LED-besparingscalculator</Link></li>
                 </ul>
               </div>

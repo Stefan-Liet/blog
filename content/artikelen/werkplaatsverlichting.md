@@ -3,6 +3,7 @@ title: "De beste verlichting voor een werkplaats"
 description: "Lichtniveau, lichtkleur, kleurweergave en IP-waarde: waar je op let bij verlichting voor een werkplaats of garagebedrijf."
 date: "2026-12-08"
 cluster: "toepassingen"
+products: ["led-tl-t8"]
 ---
 
 In een werkplaats is licht gereedschap. Te weinig licht maakt nauwkeurig werk lastig, verblinding is vermoeiend en een slechte kleurweergave maakt het lastig om lak, kabels of vloeistoffen te beoordelen. Vier keuzes bepalen het resultaat.

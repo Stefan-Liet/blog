@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getArticle, getArticles } from "@/lib/content";
 import { clusterBySlug, site } from "@/lib/site";
+import { comparable, getGroup, productsFetchedAt, type Group } from "@/lib/products";
+import { ProductTable } from "@/components/ProductTable";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -25,6 +27,7 @@ export default async function ArticlePage({ params }: Params) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
   const cluster = clusterBySlug(a.cluster);
+  const groups = a.products.map(getGroup).filter((g): g is Group => Boolean(g));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -64,6 +67,23 @@ export default async function ArticlePage({ params }: Params) {
           <Link className="btn btn--amber" href="/calculators/led-besparing/">Naar de calculator</Link>
         </aside>
       </div>
+      {groups.length > 0 && (
+        <section className="section section--steel" aria-labelledby="producten">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="producten">Passende producten</h2>
+              <p>Lighto is het eigen merk van {site.owner}. Prijzen inclusief btw, volgens gloeilampgoedkoop.nl op {formatDate(productsFetchedAt)}.</p>
+            </div>
+            {groups.map((g) => (
+              <div key={g.slug} className="pgroup">
+                <h3 className="pgroup__title">{g.title}</h3>
+                <ProductTable products={comparable(g).filter((p) => p.inStock).slice(0, 6)} />
+                <p className="note"><Link href={`/producten/${g.slug}/`}>Alle {g.title} vergelijken</Link></p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }

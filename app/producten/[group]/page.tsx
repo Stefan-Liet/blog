@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ProductTable } from "@/components/ProductTable";
+import { formatDate } from "@/lib/content";
+import { comparable, getGroup, getGroups, GROUP_INFO, productSource, productsFetchedAt } from "@/lib/products";
+
+type Params = { params: Promise<{ group: string }> };
+
+export function generateStaticParams() {
+  return getGroups().map((g) => ({ group: g.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const g = getGroup((await params).group);
+  if (!g) return {};
+  return {
+    title: `${g.title} vergelijken`,
+    description: GROUP_INFO[g.slug]?.intro,
+    alternates: { canonical: `/producten/${g.slug}/` },
+  };
+}
+
+export default async function Page({ params }: Params) {
+  const g = getGroup((await params).group);
+  if (!g) notFound();
+  const info = GROUP_INFO[g.slug];
+  const rows = comparable(g);
+  return (
+    <>
+      <header className="page-head">
+        <div className="wrap">
+          <ol className="crumbs">
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/producten/">Producten</Link></li>
+          </ol>
+          <h1>{g.title} vergelijken</h1>
+          {info && <p>{info.intro}</p>}
+          {info?.article && (
+            <p className="page-head__link">
+              Eerst uitzoeken wat je nodig hebt? Lees <Link href={`/artikelen/${info.article.slug}/`}>{info.article.title}</Link>.
+            </p>
+          )}
+        </div>
+      </header>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <ProductTable
+            products={rows}
+            caption={`Specificaties en prijzen volgens ${productSource.replace("https://", "")} op ${formatDate(productsFetchedAt)}, inclusief btw. Lighto is het eigen merk van Lampgoedkoop Pro.`}
+          />
+          <p className="note">
+            Zakelijke staffelprijzen voor grotere aantallen? Die vraag je aan bij Lampgoedkoop Pro.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

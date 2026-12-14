@@ -13,6 +13,7 @@ export type ArticleMeta = {
   updated?: string;
   cluster: string;
   minutes: number;
+  products: string[];
 };
 
 export type Article = ArticleMeta & { html: string };
@@ -29,6 +30,7 @@ function read(file: string): Article {
     updated: data.updated ? String(data.updated) : undefined,
     cluster: String(data.cluster),
     minutes: Math.max(1, Math.round(words / 220)),
+    products: Array.isArray(data.products) ? data.products.map(String) : [],
     html: marked.parse(content, { async: false }) as string,
   };
 }
