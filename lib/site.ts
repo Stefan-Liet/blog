@@ -5,8 +5,7 @@ export const site = {
   description:
     "Praktisch verlichtingsadvies voor bedrijven: TL en PL vervangen door LED, verlichting per toepassing, kennisbank en besparingscalculators.",
   owner: "Lampgoedkoop Pro",
-  // Pas aan naar de definitieve URL van de zakelijke webshop.
-  proUrl: process.env.NEXT_PUBLIC_PRO_URL ?? "https://gloeilampgoedkoop.nl",
+  proUrl: process.env.NEXT_PUBLIC_PRO_URL ?? "https://b2b.lampgoedkoop.nl",
 };
 
 export type Cluster = {
