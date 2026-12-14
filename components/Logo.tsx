@@ -1,19 +1,34 @@
-type Props = { size?: number; withWordmark?: boolean; tone?: "default" | "inverse" | "amber" };
+import { useId } from "react";
+
+type Tone = "default" | "inverse";
+type Props = { size?: number; withWordmark?: boolean; tone?: Tone };
+
+/** Geometrie van het beeldmerk, in de coördinaten van het originele logobestand. */
+export const MARK_VIEWBOX = "96 184 440 328";
+export const MARK_L =
+  "M246 190 H342 L292 296 L268 297 L208 325 L204 332 V443 H388 L352 500 Q348 506 338 506 H132 Q98 506 107 474 L229 199 Q233 190 246 190 Z";
+export const MARK_BEAM = "M206 328 L270 296 L530 494 L360 502 L204 446 Z";
 
 /**
- * Lampenwijzer-beeldmerk: een wijzerplaat met een naald (de wijzer) en
- * een lichtbundel (de lamp). De naald wijst de keuze aan, de bundel valt
- * waar het licht nodig is.
+ * Lampenwijzer-beeldmerk: een L met een lamp in de binnenhoek,
+ * waaruit een lichtbundel naar rechtsonder valt.
  */
-export function Mark({ size = 40, tone = "default" }: { size?: number; tone?: Props["tone"] }) {
+export function Mark({ size = 40, tone = "default" }: { size?: number; tone?: Tone }) {
+  const id = useId().replace(/:/g, "");
   const ink = tone === "inverse" ? "var(--paper)" : "var(--ink)";
-  const beam = tone === "amber" ? "var(--paper)" : "var(--amber)";
+  const width = Math.round((size * 440) / 328);
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="24" r="20" fill="none" stroke={ink} strokeWidth="3.5" />
-      <path d="M24 24 L42.79 30.84 A20 20 0 0 1 30.84 42.79 Z" fill={beam} />
-      <path d="M13.4 13.4 L26.3 21.7 L21.7 26.3 Z" fill={ink} />
-      <circle cx="24" cy="24" r="3" fill={ink} />
+    <svg width={width} height={size} viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`beam-${id}`} gradientUnits="userSpaceOnUse" x1="232" y1="312" x2="500" y2="500">
+          <stop offset="0" style={{ stopColor: "var(--beam)", stopOpacity: 0.55 }} />
+          <stop offset="0.3" style={{ stopColor: "var(--beam)" }} />
+          <stop offset="1" style={{ stopColor: "var(--beam)", stopOpacity: 0 }} />
+        </linearGradient>
+      </defs>
+      <path d={MARK_BEAM} fill={`url(#beam-${id})`} />
+      <path d={MARK_L} fill={ink} />
+      <ellipse cx="238" cy="312" rx="33" ry="8" transform="rotate(-27 238 312)" style={{ fill: "var(--beam-soft)" }} />
     </svg>
   );
 }

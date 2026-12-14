@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Archivo, Public_Sans } from "next/font/google";
+import { Archivo, Outfit, Public_Sans } from "next/font/google";
 import { Logo } from "@/components/Logo";
 import { clusters, site } from "@/lib/site";
 import "./globals.css";
 
 const display = Archivo({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-display-src", display: "swap" });
 const body = Public_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body-src", display: "swap" });
+const logoFont = Outfit({ subsets: ["latin"], weight: ["700"], variable: "--font-logo-src", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${display.variable} ${body.variable}`}>
+    <html lang="nl" className={`${display.variable} ${body.variable} ${logoFont.variable}`}>
       <body>
         <a className="skip" href="#inhoud">Naar de inhoud</a>
         <header className="nav">

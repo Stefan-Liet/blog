@@ -4,14 +4,16 @@
 /* ---------- Tokens: Lampenwijzer huisstijl ---------- */
 :root {
   /* Kleur */
-  --ink: #14202b;          /* Nachtblauw: tekst, logo, vlakken */
-  --ink-2: #26394a;        /* Staalblauw: tweede vlak */
+  --ink: #0e2330;          /* Nachtblauw: tekst, logo, vlakken */
+  --ink-2: #1f3a4d;        /* Staalblauw: tweede vlak */
   --paper: #f6f3ec;        /* Papier: achtergrond */
   --surface: #fffdf8;      /* Kaart en invoer */
   --steel: #ebe6da;        /* Rustige band */
   --line: #d8d1c2;         /* Lijnen */
   --muted: #4c5a67;        /* Secundaire tekst */
-  --amber: #f2a62b;        /* Lichtsignaal: alleen accent, nooit tekst op papier */
+  --amber: #ed9204;        /* Merkoranje: woordmerk, accent; nooit lopende tekst op papier */
+  --beam: var(--amber);    /* Lichtbundel in het beeldmerk: hetzelfde oranje als "wijzer" */
+  --beam-soft: #fff6dc;    /* Lampopening, begin van de bundel */
   --amber-ink: #8a4f00;    /* Amber voor tekst en links op papier */
   --amber-soft: #fbe6bf;   /* Markering */
   --on-ink: #f6f3ec;
@@ -20,6 +22,7 @@
   /* Type */
   --font-display: var(--font-display-src), "Archivo", system-ui, sans-serif;
   --font-body: var(--font-body-src), "Public Sans", system-ui, sans-serif;
+  --font-logo: var(--font-logo-src), "Outfit", system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
@@ -79,9 +82,9 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus-visible { top: var(--space-2); }
 
 /* ---------- Logo ---------- */
-.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-.logo__word { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--ink); }
-.logo__accent { color: var(--amber-ink); }
+.logo { display: inline-flex; align-items: center; gap: 0.55rem; }
+.logo__word { font-family: var(--font-logo); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
+.logo__accent { color: var(--amber); }
 .logo--inverse .logo__word { color: var(--on-ink); }
 .logo--inverse .logo__accent { color: var(--amber); }
 

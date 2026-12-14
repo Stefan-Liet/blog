@@ -42,12 +42,12 @@ Zie `/huisstijl` op de site. Logobestanden staan in `public/brand/`. Kleuren en 
 
 | Kleur | Hex | Gebruik |
 |---|---|---|
-| Nachtblauw | `#14202B` | Tekst, logo, donkere vlakken |
+| Nachtblauw | `#0E2330` | Tekst, de L van het logo, donkere vlakken |
 | Papier | `#F6F3EC` | Achtergrond |
-| Lichtamber | `#F2A62B` | Accent, het lichtsignaal |
+| Merkoranje | `#ED9204` | Woordmerk, lichtbundel en accent |
 | Amber donker | `#8A4F00` | Links en accenttekst op papier |
 
-Lettertypen: Archivo (koppen) en Public Sans (tekst), beide via Google Fonts.
+Lettertypen: Outfit Bold (woordmerk), Archivo (koppen) en Public Sans (tekst), alle drie via Google Fonts. Het originele logobeeld staat in `public/brand/lampenwijzer-logo-origineel.webp`.
 
 ## Producten verversen
 
