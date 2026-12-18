@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
                 <li><Link className="nav__cta" href="/producten/">Producten</Link></li>
                 <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
+                <li><Link className="nav__cta nav__cta--amber" href="/lichtplan/">Gratis lichtplan</Link></li>
               </ul>
             </nav>
           </div>
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ul>
                   <li><Link href="/producten/">Producten vergelijken</Link></li>
                   <li><Link href="/calculators/led-besparing/">LED-besparingscalculator</Link></li>
+                  <li><Link href="/lichtplan/">Gratis lichtplan</Link></li>
                 </ul>
               </div>
               <div>
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ul>
                   <li><Link href="/over/">Over Lampenwijzer</Link></li>
                   <li><Link href="/huisstijl/">Huisstijl en logo</Link></li>
+                  <li><Link href="/privacy/">Privacyverklaring</Link></li>
                 </ul>
               </div>
             </div>

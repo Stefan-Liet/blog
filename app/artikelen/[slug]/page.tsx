@@ -89,6 +89,11 @@ export default async function ArticlePage({ params }: Params) {
               <Link className="aside__link" href={`/producten/${groups[0].slug}/`}>Volledige vergelijking</Link>
             </div>
           )}
+          <div className="aside aside--lichtplan">
+            <h2>Gratis lichtplan voor je pand</h2>
+            <p>Upload je plattegrond, teken ruimtes en werkplekken in en zie hoeveel armaturen je nodig hebt. Met offerte.</p>
+            <Link className="btn btn--amber" href="/lichtplan/">Maak een lichtplan</Link>
+          </div>
           <div className="aside">
             <h2>Reken het door voor je eigen pand</h2>
             <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>

@@ -26,6 +26,7 @@ export default function Home() {
             <h1>Licht kiezen zonder giswerk.</h1>
             <p className="hero__lede">Praktisch verlichtingsadvies voor bedrijven, van TL-buis tot terugverdientijd.</p>
             <div className="hero__actions">
+              <Link className="btn btn--amber" href="/lichtplan/">Maak gratis een lichtplan</Link>
               <Link className="btn btn--primary" href="/producten/">Bekijk LED-vervangers</Link>
               <Link className="btn btn--ghost" href="/artikelen/tl-vervangen-door-led/">Lees de TL-overstapgids</Link>
             </div>
@@ -109,12 +110,12 @@ export default function Home() {
           <div>
             <h2>Een project met tientallen of honderden lampen?</h2>
             <p>
-              Lampenwijzer is een initiatief van {site.owner}. Daar vraag je zakelijke staffelprijzen en een offerte aan voor
-              je verlichtingsproject.
+              Teken je pand in en ontvang direct een lichtplan volgens de norm, met productlijst en een indicatieve offerte van{" "}
+              {site.owner}.
             </p>
           </div>
           <div className="band__actions">
-            <a className="btn btn--amber" href={site.proUrl} rel="noopener">Offerte aanvragen</a>
+            <Link className="btn btn--amber" href="/lichtplan/">Maak een lichtplan</Link>
             <Link className="btn btn--ghost" href="/calculators/led-besparing/">Eerst besparing berekenen</Link>
           </div>
         </div>

@@ -1,0 +1,107 @@
+// Gedeelde types van de lichtplan-tool. Alle maten in meters; x naar rechts, y naar beneden.
+
+export type CeilingType = "systeemplafond" | "gips" | "beton" | "open";
+export type Environment = "normaal" | "vochtig";
+export type FixtureKind = "paneel" | "downlight" | "waterdicht" | "lichtlijn" | "highbay";
+export type Preference = "auto" | FixtureKind;
+export type RetrofitLamp = "T8-60" | "T8-120" | "T8-150" | "T5-55" | "T5-85" | "T5-115" | "T5-145" | "PL-C" | "PL-L";
+
+export type Room = {
+  id: string;
+  name: string;
+  type: string; // sleutel uit ROOM_TYPES
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  ceilingHeight: number;
+  ceilingType: CeilingType;
+  environment: Environment;
+  preference: Preference;
+  mode: "nieuw" | "ombouwen";
+  retrofit?: { count: number; lamp: RetrofitLamp; perFixture: number };
+};
+
+export type Workstation = { id: string; label: string; x: number; y: number; w: number; h: number };
+
+export type ProjectInput = {
+  version: 1;
+  canvas: { width: number; height: number };
+  background?: { widthPx: number; heightPx: number; pxPerM: number } | null;
+  settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500 };
+  rooms: Room[];
+  workstations: Workstation[];
+};
+
+export type Fixture = {
+  id: string;
+  sku: string | null;
+  kind: FixtureKind;
+  name: string;
+  watt: number;
+  lumen: number;
+  lumenEstimated: boolean;
+  ip: number;
+  ugr19: boolean;
+  mounts: string[];
+  minHeight: number;
+  maxHeight: number;
+  distribution: "breed" | "smal";
+  price: number | null;
+  estimatePrice?: number;
+  inStock: boolean;
+  url: string | null;
+  image: string | null;
+  source: string | null;
+  onRequest: boolean;
+};
+
+export type PlacedFixture = { x: number; y: number };
+
+export type WorkstationResult = { id: string; label: string; lux: number; target: number; ok: boolean };
+
+export type RoomResult = {
+  roomId: string;
+  name: string;
+  typeLabel: string;
+  area: number;
+  mode: "nieuw" | "ombouwen";
+  targetLux: number;
+  achievedLux: number | null;
+  uniformity: number | null;
+  ugrMax: number;
+  fixture: { id: string; name: string; sku: string | null; watt: number; lumen: number; onRequest: boolean } | null;
+  count: number;
+  positions: PlacedFixture[];
+  workstations: WorkstationResult[];
+  watt: number;
+  kwhPerYear: number;
+  costPerYear: number;
+  oldKwhPerYear: number | null;
+  warnings: string[];
+};
+
+export type QuoteLine = {
+  sku: string | null;
+  name: string;
+  qty: number;
+  unitPrice: number | null; // incl. btw, zoals in de webshop
+  onRequest: boolean;
+  url: string | null;
+};
+
+export type Plan = {
+  version: 1;
+  rooms: RoomResult[];
+  lines: QuoteLine[];
+  totals: {
+    fixtures: number;
+    watt: number;
+    kwhPerYear: number;
+    costPerYear: number;
+    savingPerYear: number | null;
+    priceIncl: number;
+    priceExcl: number;
+    hasOnRequest: boolean;
+  };
+};

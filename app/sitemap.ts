@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/` },
     { url: `${site.url}/calculators/led-besparing/` },
+    { url: `${site.url}/lichtplan/` },
+    { url: `${site.url}/privacy/` },
     { url: `${site.url}/over/` },
     { url: `${site.url}/producten/` },
     ...getGroups().map((g) => ({ url: `${site.url}/producten/${g.slug}/` })),
