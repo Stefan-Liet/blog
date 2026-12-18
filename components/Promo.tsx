@@ -31,7 +31,7 @@ export function PromoBlock({ promo, variant = "inline" }: Props) {
                 {p.specs.length > 0 && <span className="promo__specs">{p.specs.join(" · ")}</span>}
                 <span className="promo__price">
                   {p.price != null ? eur.format(p.price) : "Prijs op aanvraag"}
-                  {p.price != null && <small> incl. btw</small>}
+                  {p.price != null && <small> excl. btw</small>}
                 </span>
               </a>
             </li>

@@ -74,6 +74,12 @@ export function comparable(group: Group): Product[] {
     .sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.watt ?? 0) - (b.watt ?? 0) || (a.lumen ?? 0) - (b.lumen ?? 0) || (a.kelvin ?? 0) - (b.kelvin ?? 0));
 }
 
+/** De webshop toont prijzen incl. 21% btw; deze site toont zakelijk: excl. btw. */
+export const VAT_RATE = 0.21;
+export function exVat(price: number | null | undefined): number | null {
+  return price == null ? null : Math.round((price / (1 + VAT_RATE)) * 100) / 100;
+}
+
 export function efficacy(p: Product) {
   return p.lumen && p.watt ? Math.round(p.lumen / p.watt) : null;
 }

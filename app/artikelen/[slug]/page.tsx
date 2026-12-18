@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: Params) {
           <div className="wrap">
             <div className="section__head">
               <h2 id="producten">Passende producten</h2>
-              <p>Lighto is het eigen merk van {site.owner}. Prijzen inclusief btw, volgens gloeilampgoedkoop.nl op {formatDate(productsFetchedAt)}.</p>
+              <p>Lighto is het eigen merk van {site.owner}. Prijzen excl. btw, omgerekend van gloeilampgoedkoop.nl op {formatDate(productsFetchedAt)}.</p>
             </div>
             {groups.map((g) => (
               <div key={g.slug} className="pgroup">

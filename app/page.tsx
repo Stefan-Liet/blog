@@ -37,7 +37,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero__panel">
-            <p className="hero__panel-title">Wat levert LED jouw pand op?</p>
+            <p className="hero__panel-title">Wat levert LED uw pand op?</p>
             <Calculator compact proUrl={site.proUrl} />
           </div>
         </div>

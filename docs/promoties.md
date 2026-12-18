@@ -12,7 +12,7 @@ Pagina's worden dagelijks opnieuw opgebouwd, dus blokken met `van`/`tot` wissele
 | `van`, `tot` | nee | datum `JJJJ-MM-DD`, beide dagen inclusief |
 | `label` | nee | bovenregel, bijv. "Aanbieding" (standaard "Van Lampgoedkoop Pro") |
 | `titel`, `tekst` | titel ja | kop en korte toelichting |
-| `producten` | nee | max. 3 (zijbalk: 1). Een SKU uit `content/products.json`, of een eigen object: `{ "naam", "url", "afbeelding", "prijs", "specs": [] }` |
+| `producten` | nee | max. 3 (zijbalk: 1). Een SKU uit `content/products.json`, of een eigen object: `{ "naam", "url", "afbeelding", "prijs", "specs": [] }`. `prijs` is excl. btw; prijzen van SKU's worden automatisch omgerekend naar excl. btw. |
 | `knop` | nee | `{ "tekst", "url" }` |
 | `plekken` | ja | `artikel-midden`, `artikel-zijbalk`, `home` |
 | `onderwerpen` | nee | alleen tonen bij artikelen uit deze clusters, bijv. `["toepassingen"]`; leeg = overal |

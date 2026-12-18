@@ -1,0 +1,57 @@
+/*
+ * Thema: Pro-familie (zakelijke doelgroep).
+ * Volgt het brandbook van Lampgoedkoop Pro: Poppins 400/600, oranje voor de hoofdactie,
+ * leigrijs voor de menubalk en vlakken, actieblauw voor productacties, 4px hoeken, geen schaduw.
+ * Een blog voor een andere doelgroep krijgt een eigen bestand met dezelfde variabelen.
+ */
+:root {
+  /* Kleur */
+  --ink: #333333;          /* Tekst */
+  --slate: #55626a;        /* Leigrijs: menubalk, donkere vlakken, footer */
+  --ink-2: #48535a;        /* Leigrijs donker: hover en lijnen op leigrijs */
+  --paper: #ffffff;        /* Achtergrond */
+  --surface: #ffffff;      /* Kaart en invoer */
+  --steel: #f6f6f6;        /* Lichtgrijs: hero, banden, reclameblokken */
+  --line: #e2e5e7;         /* Haarlijnen */
+  --muted: #55626a;        /* Secundaire tekst (leesbaar op wit en lichtgrijs) */
+  --logo-grey: #7a848a;    /* Logogrijs: alleen in het logo */
+  --amber: #f6931d;        /* Oranje: hoofdactie met witte tekst. Nooit als tekstkleur op wit. */
+  --amber-hover: #e2800c;
+  --amber-ink: #55626a;    /* Labels en nummers: bewust geen oranje tekst op wit */
+  --amber-soft: #fff3e4;   /* Zachte markering: uitkomstvlakken, tips */
+  --beam: var(--amber);
+  --beam-soft: #fff6dc;
+  --blue: #1d80f6;         /* Actieblauw: productacties (Bekijk, In winkelwagen) */
+  --blue-hover: #1769cc;
+  --link: #1a6fd6;         /* Linkblauw: tekstlinks */
+  --success: #1e7b34;      /* Op voorraad, voldoet */
+  --on-ink: #ffffff;
+  --on-ink-muted: #e3e7ea;
+
+  /* Type */
+  --font-display: var(--font-brand-src), "Poppins", system-ui, sans-serif;
+  --font-body: var(--font-brand-src), "Poppins", system-ui, sans-serif;
+  --font-logo: var(--font-brand-src), "Poppins", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.35rem + 1.3vw, 2.25rem);
+  --step-4: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem);
+
+  /* Ruimte en vorm */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 5.5rem;
+  --radius-1: 4px;
+  --radius-2: 4px;
+  --container: 1200px;
+  --measure: 68ch;
+  --gap: 1.5rem;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

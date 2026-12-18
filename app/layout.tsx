@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Archivo, Outfit, Public_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Logo } from "@/components/Logo";
 import { clusters, site } from "@/lib/site";
+import "./themes/pro.css";
 import "./globals.css";
 
-const display = Archivo({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-display-src", display: "swap" });
-const body = Public_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body-src", display: "swap" });
-const logoFont = Outfit({ subsets: ["latin"], weight: ["700"], variable: "--font-logo-src", display: "swap" });
+const brand = Poppins({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-brand-src", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,25 +18,29 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${display.variable} ${body.variable} ${logoFont.variable}`}>
+    <html lang="nl" className={brand.variable}>
       <body>
         <a className="skip" href="#inhoud">Naar de inhoud</a>
         <header className="nav">
           <div className="wrap nav__inner">
             <Link href="/" className="nav__brand" aria-label="Lampenwijzer, naar de homepage">
-              <Logo size={34} />
+              <Logo size={36} withTagline />
             </Link>
-            <nav aria-label="Hoofdmenu">
-              <ul className="nav__links">
-                <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
-                <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
-                <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
-                <li><Link className="nav__cta" href="/producten/">Producten</Link></li>
-                <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
-                <li><Link className="nav__cta nav__cta--amber" href="/lichtplan/">Gratis lichtplan</Link></li>
-              </ul>
-            </nav>
+            <div className="nav__tools">
+              <Link className="nav__quiet" href="/producten/">Producten vergelijken</Link>
+              <Link className="btn btn--amber nav__cta" href="/lichtplan/">Gratis lichtplan</Link>
+            </div>
           </div>
+          <nav className="menubar" aria-label="Hoofdmenu">
+            <ul className="wrap nav__links">
+              <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
+              <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
+              <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
+              <li><Link href="/producten/">Producten</Link></li>
+              <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
+              <li><Link href="/lichtplan/">Lichtplan</Link></li>
+            </ul>
+          </nav>
         </header>
 
         <main id="inhoud">{children}</main>
@@ -45,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="footer">
           <div className="wrap">
             <div className="footer__mast">
-              <Logo size={44} tone="inverse" />
+              <Logo size={40} tone="inverse" withTagline />
               <p className="footer__tag">{site.tagline}</p>
             </div>
             <div className="footer__cols">

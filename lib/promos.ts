@@ -1,5 +1,5 @@
 import data from "@/content/promoties.json";
-import { cardTitle, getGroups, type Product } from "@/lib/products";
+import { cardTitle, exVat, getGroups, type Product } from "@/lib/products";
 
 export type Placement = "artikel-midden" | "artikel-zijbalk" | "home";
 
@@ -8,7 +8,7 @@ type CustomProduct = {
   sku?: string;
   naam: string;
   afbeelding?: string;
-  prijs?: number;
+  prijs?: number; // excl. btw
   url: string;
   specs?: string[];
 };
@@ -76,7 +76,7 @@ function resolve(p: string | CustomProduct): PromoProduct | null {
       key: f.sku,
       name: cardTitle(f),
       image: f.image,
-      price: f.price,
+      price: exVat(f.price),
       url: f.url,
       specs,
     };

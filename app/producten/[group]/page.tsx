@@ -55,7 +55,7 @@ export default async function Page({ params }: Params) {
         <div className="wrap">
           <ProductTable
             products={rows}
-            caption={`Specificaties en prijzen volgens ${productSource.replace("https://", "")} op ${formatDate(productsFetchedAt)}, inclusief btw. Lighto is het eigen merk van Lampgoedkoop Pro.`}
+            caption={`Specificaties en prijzen volgens ${productSource.replace("https://", "")} op ${formatDate(productsFetchedAt)}, omgerekend naar excl. btw. Lighto is het eigen merk van Lampgoedkoop Pro.`}
           />
           <p className="note">
             Zakelijke staffelprijzen voor grotere aantallen? Die vraag je aan bij Lampgoedkoop Pro.

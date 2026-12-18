@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { efficacy, type Product } from "@/lib/products";
+import { efficacy, type Product, exVat } from "@/lib/products";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const n = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
@@ -40,7 +40,7 @@ export function ProductTable({ products, caption }: { products: Product[]; capti
               <td>{p.colour ?? "onbekend"}</td>
               <td>{p.replaces?.replace(/^vervangt\s*/i, "") ?? "onbekend"}</td>
               <td>
-                {p.price != null ? eur.format(p.price) : "op aanvraag"}
+                {p.price != null ? eur.format(exVat(p.price)!) : "op aanvraag"}
                 {!p.inStock && <span className="ptable__stock">niet op voorraad</span>}
               </td>
               <td>

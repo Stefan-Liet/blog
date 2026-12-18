@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { cardTitle, efficacy, type Product } from "@/lib/products";
+import { cardTitle, efficacy, exVat, type Product } from "@/lib/products";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const n = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
@@ -25,10 +25,10 @@ export function ProductCard({ product: p, label, compact = false }: Props) {
         {p.replaces && <p className="pcard__replaces">{p.replaces.replace(/^vervangt/i, "Vervangt")}</p>}
         <div className="pcard__buy">
           <p className="pcard__price">
-            {p.price != null ? eur.format(p.price) : "Prijs op aanvraag"}
-            <span className="pcard__vat">incl. btw</span>
+            {p.price != null ? eur.format(exVat(p.price)!) : "Prijs op aanvraag"}
+            {p.price != null && <span className="pcard__vat">excl. btw</span>}
           </p>
-          <a className="btn btn--amber pcard__btn" href={p.url} rel="noopener">Bekijk product</a>
+          <a className="btn btn--blue pcard__btn" href={p.url} rel="noopener">Bekijk product</a>
         </div>
       </div>
     </article>
