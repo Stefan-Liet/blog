@@ -1,0 +1,29 @@
+{
+  "_uitleg": "Reclameblokken voor Lampgoedkoop Pro. Zie docs/promoties.md. Plekken: artikel-midden, artikel-zijbalk, home. Producten: een SKU uit content/products.json, of een eigen product-object.",
+  "promoties": [
+    {
+      "id": "pl-vervangers",
+      "actief": true,
+      "van": "2026-12-01",
+      "tot": "2027-03-31",
+      "label": "Uit het assortiment",
+      "titel": "PL-lampen vervangen zonder het armatuur te openen",
+      "tekst": "Lighto PL-C en PL-L op voorraad bij Lampgoedkoop Pro. Plug-and-play op het bestaande voorschakelapparaat.",
+      "producten": ["700112", "700095"],
+      "knop": { "tekst": "Alle PL-vervangers", "url": "https://www.gloeilampgoedkoop.nl/catalogsearch/result/?q=Lighto+PL" },
+      "plekken": ["artikel-midden", "home"],
+      "onderwerpen": []
+    },
+    {
+      "id": "projectprijs",
+      "actief": true,
+      "label": "Zakelijk bestellen",
+      "titel": "Projectprijs vanaf 50 stuks",
+      "tekst": "Vervang je een hele verdieping of hal? Vraag een offerte aan met staffelkorting, levering op de bouwplaats en vaste contactpersoon.",
+      "producten": [],
+      "knop": { "tekst": "Offerte aanvragen", "url": "https://b2b.lampgoedkoop.nl" },
+      "plekken": ["artikel-zijbalk"],
+      "onderwerpen": []
+    }
+  ]
+}

@@ -21,7 +21,7 @@ create table public.lichtplannen (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   lead_id uuid not null references public.leads (id) on delete cascade,
-  access_token text not null default encode(gen_random_bytes(24), 'hex'),
+  access_token text not null default encode(extensions.gen_random_bytes(24), 'hex'),
   status text not null default 'nieuw'
     check (status in ('nieuw', 'in behandeling', 'offerte verstuurd', 'gewonnen', 'verloren')),
   input jsonb not null,

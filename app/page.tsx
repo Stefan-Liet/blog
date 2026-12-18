@@ -5,6 +5,10 @@ import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { featuredPerGroup } from "@/lib/products";
 import { getArticles } from "@/lib/content";
 import { clusters, site } from "@/lib/site";
+import { PromoBlock } from "@/components/Promo";
+import { promosFor } from "@/lib/promos";
+
+export const revalidate = 86400;
 
 const LUX = [
   ["Kantoor, beeldschermwerk", "500 lx"],
@@ -18,6 +22,7 @@ const LUX = [
 export default function Home() {
   const posts = getArticles().slice(0, 6);
   const picks = featuredPerGroup();
+  const homePromo = promosFor("home")[0];
   return (
     <>
       <section className="hero">
@@ -75,6 +80,14 @@ export default function Home() {
           </ol>
         </div>
       </section>
+
+      {homePromo && (
+        <section className="section section--promo">
+          <div className="wrap">
+            <PromoBlock promo={homePromo} variant="band" />
+          </div>
+        </section>
+      )}
 
       <section className="section section--steel">
         <div className="wrap">

@@ -134,12 +134,23 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
   const results = new Map(plan?.rooms.map((r) => [r.roomId, r]) ?? []);
   const wsLux = new Map(plan?.rooms.flatMap((r) => r.workstations.map((w) => [w.id, w])) ?? []);
   const scaleBar = big > 60 ? 10 : big > 20 ? 5 : 1;
+  // Zonder achtergrond toont de weergave alleen het getekende deel, niet het hele lege raster.
+  const crop = mode === "view" && !bgUrl && input.rooms.length > 0;
+  const vb = crop
+    ? (() => {
+        const x0 = Math.max(0, Math.min(...input.rooms.map((r) => r.x)) - pad);
+        const y0 = Math.max(0, Math.min(...input.rooms.map((r) => r.y)) - pad);
+        const x1 = Math.min(W, Math.max(...input.rooms.map((r) => r.x + r.w)) + pad);
+        const y1 = Math.min(H, Math.max(...input.rooms.map((r) => r.y + r.h)) + pad);
+        return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad, bottom: y1, left: x0 };
+      })()
+    : { x: -pad, y: -pad, w: W + 2 * pad, h: H + 2 * pad, bottom: H, left: 0 };
 
   return (
     <svg
       ref={svgRef}
       className={`plan-svg plan-svg--${mode}`}
-      viewBox={`${-pad} ${-pad} ${W + 2 * pad} ${H + 2 * pad}`}
+      viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -262,7 +273,7 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
         />
       )}
 
-      <g transform={`translate(0 ${H + pad * 0.55})`} pointerEvents="none">
+      <g transform={`translate(${vb.left} ${vb.bottom + pad * 0.55})`} pointerEvents="none">
         <line x1={0} x2={scaleBar} y1={0} y2={0} stroke="#0e2330" strokeWidth={sw * 3} />
         <text x={scaleBar + fs * 0.3} y={fs * 0.3} fontSize={fs * 0.7} className="plan-sub">{scaleBar} m</text>
       </g>

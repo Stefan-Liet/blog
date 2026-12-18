@@ -490,3 +490,32 @@ a:hover { text-decoration-thickness: 2px; }
   .plan-svg { max-height: none; }
   .lp-table tr, .lp-canvas { break-inside: avoid; }
 }
+
+/* ---------- Reclameblokken Lampgoedkoop Pro ---------- */
+.section--promo { padding-block: var(--space-4); }
+.promo { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--amber); border-radius: var(--radius-2); padding: var(--space-3); display: grid; gap: var(--space-2); margin-block: var(--space-4); }
+.promo--zijbalk, .section--promo .promo { margin-block: 0; }
+.promo__head { display: grid; gap: 0.4rem; }
+.promo .promo__label { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--amber-ink); margin: 0; }
+.promo__by { color: var(--muted); font-weight: 500; }
+.prose .promo h2.promo__title, .promo .promo__title { font-size: var(--step-1); margin: 0; line-height: 1.25; }
+.promo .promo__text { font-size: var(--step--1); color: var(--muted); margin: 0; }
+.prose .promo ul.promo__products, .promo__products { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.prose .promo li.promo__item { margin: 0; padding: 0; }
+.prose .promo li.promo__item::before { content: none; }
+.promo__link { display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-2); row-gap: 0.2rem; padding: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-1); color: var(--ink); text-decoration: none; background: var(--paper); height: 100%; transition: border-color 0.15s var(--ease); }
+.promo__link:hover { border-color: var(--amber); }
+.promo__media { grid-row: 1 / span 3; width: 72px; height: 72px; background: #fff; border-radius: var(--radius-1); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.promo__media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.promo__name { font-weight: 600; font-size: var(--step--1); line-height: 1.3; }
+.promo__specs { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.promo__price { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; align-self: end; }
+.promo__price small { font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+.promo__cta { justify-self: start; }
+.promo--zijbalk { position: static; }
+.promo--zijbalk .promo__products { grid-template-columns: 1fr; }
+.promo--band { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; column-gap: var(--space-4); padding: var(--space-4); }
+.promo--band .promo__head { grid-row: span 2; }
+.promo--band .promo__title { font-size: var(--step-2); }
+@media (max-width: 860px) { .promo--band { grid-template-columns: 1fr; padding: var(--space-3); } .promo--band .promo__head { grid-row: auto; } }
+@media print { .promo { display: none; } }

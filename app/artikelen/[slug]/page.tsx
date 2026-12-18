@@ -6,6 +6,11 @@ import { clusterBySlug, site } from "@/lib/site";
 import { comparable, featured, getGroup, productsFetchedAt, type Group } from "@/lib/products";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { ProductTable } from "@/components/ProductTable";
+import { PromoBlock } from "@/components/Promo";
+import { promosFor, splitWithPromos } from "@/lib/promos";
+
+// Dagelijks opnieuw opbouwen, zodat promoties met een begin- of einddatum vanzelf wisselen.
+export const revalidate = 86400;
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -33,6 +38,8 @@ export default async function ArticlePage({ params }: Params) {
   const cut = a.html.indexOf("<h2");
   const intro = cut > 0 ? a.html.slice(0, cut) : a.html;
   const rest = cut > 0 ? a.html.slice(cut) : "";
+  const restParts = splitWithPromos(rest, a.cluster);
+  const sidePromo = promosFor("artikel-zijbalk", a.cluster)[0];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -78,7 +85,11 @@ export default async function ArticlePage({ params }: Params) {
               </div>
             </div>
           )}
-          <div dangerouslySetInnerHTML={{ __html: rest }} />
+          {restParts.map((part, i) =>
+            "promo" in part
+              ? <PromoBlock key={i} promo={part.promo} />
+              : <div key={i} dangerouslySetInnerHTML={{ __html: part.html }} />
+          )}
         </div>
         <aside className="aside-col" aria-label="Producten en tools">
           {groups.length > 0 && (
@@ -89,6 +100,7 @@ export default async function ArticlePage({ params }: Params) {
               <Link className="aside__link" href={`/producten/${groups[0].slug}/`}>Volledige vergelijking</Link>
             </div>
           )}
+          {sidePromo && <PromoBlock promo={sidePromo} variant="zijbalk" />}
           <div className="aside aside--lichtplan">
             <h2>Gratis lichtplan voor je pand</h2>
             <p>Upload je plattegrond, teken ruimtes en werkplekken in en zie hoeveel armaturen je nodig hebt. Met offerte.</p>
