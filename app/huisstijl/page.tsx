@@ -30,7 +30,7 @@ export default function Page() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="section__head"><h2>Logo</h2><p>Een lampenkap met een lichtbundel. Gebruik het logo op wit, lichtgrijs of leigrijs en houd rondom minimaal de hoogte van de kap vrij.</p></div>
+          <div className="section__head"><h2>Logo</h2><p>Een L van twee lichtbanen in Pro-oranje: de schuine baan valt als een lichtbundel op de liggende. Het woordmerk is Lampenwijzer in antraciet met .nl in oranje. Gebruik het logo op wit, lichtgrijs of antraciet en houd rondom minimaal de helft van de hoogte van het beeldmerk vrij.</p></div>
           <div className="brand-grid">
             <div className="brand-tile brand-tile--paper"><Logo size={56} withTagline /></div>
             <div className="brand-tile brand-tile--ink"><Logo size={56} tone="inverse" /></div>
