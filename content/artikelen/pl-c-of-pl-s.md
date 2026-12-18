@@ -2,6 +2,7 @@
 title: "PL-C of PL-S: welke lamp heb ik nodig?"
 description: "PL-S, PL-C, PL-T en PL-L herkennen aan vorm en fitting, het verschil tussen 2-pins en 4-pins, en wat dat betekent voor een LED-vervanger."
 date: "2026-11-14"
+image: "winkel"
 cluster: "overstappen-op-led"
 products: ["led-pl-c", "led-pl-s", "led-pl-l"]
 ---

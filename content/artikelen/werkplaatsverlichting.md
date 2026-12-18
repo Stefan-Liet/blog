@@ -2,6 +2,7 @@
 title: "De beste verlichting voor een werkplaats"
 description: "Lichtniveau, lichtkleur, kleurweergave en IP-waarde: waar u op let bij verlichting voor een werkplaats of garagebedrijf."
 date: "2026-12-08"
+image: "werkplaats"
 cluster: "toepassingen"
 products: ["led-tl-t8"]
 ---

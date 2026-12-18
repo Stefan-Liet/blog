@@ -2,6 +2,7 @@
 title: "TL vervangen door LED: de complete overstapgids"
 description: "Welke LED TL-buis past in uw armatuur, wat er aan de bedrading verandert en hoe u de overstap voor een heel pand aanpakt."
 date: "2026-12-14"
+image: "tlVervangen"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
 ---

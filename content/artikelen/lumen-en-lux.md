@@ -2,6 +2,7 @@
 title: "Wat is het verschil tussen lumen en lux?"
 description: "Lumen zegt hoeveel licht een lamp geeft, lux hoeveel licht er op het werkvlak aankomt. Met een rekenvoorbeeld voor een kantoor."
 date: "2026-11-28"
+image: "tekentafel"
 cluster: "kennisbank"
 ---
 

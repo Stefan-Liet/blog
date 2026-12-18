@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
 import { Logo } from "@/components/Logo";
+import { StickyCta } from "@/components/StickyCta";
 import { clusters, site } from "@/lib/site";
 import "./themes/pro.css";
 import "./globals.css";
@@ -12,14 +13,37 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, locale: "nl_NL", type: "website" },
+  openGraph: { siteName: site.name, locale: "nl_NL", type: "website", images: [{ url: "/images/kantoor.webp", width: 1600, height: 1067 }] },
   alternates: { canonical: "/" },
+};
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organisatie`,
+      name: site.owner,
+      url: site.proUrl,
+      brand: { "@type": "Brand", name: "Lighto" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "nl-NL",
+      description: site.description,
+      publisher: { "@id": `${site.url}/#organisatie` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl" className={brand.variable}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <a className="skip" href="#inhoud">Naar de inhoud</a>
         <header className="nav">
           <div className="wrap nav__inner">
@@ -40,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
 
         <main id="inhoud">{children}</main>
+        <StickyCta />
 
         <footer className="footer">
           <div className="wrap">

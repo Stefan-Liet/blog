@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { photos, type PhotoKey } from "@/lib/images";
 import { Calculator } from "@/components/Calculator";
 import { PostList } from "@/components/PostList";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
@@ -19,22 +21,110 @@ const LUX = [
   ["Gangen en verkeersruimtes", "100 lx"],
 ];
 
+const TRUST = [
+  "Volgens NEN-EN 12464-1",
+  "Gecontroleerd door een lichtspecialist",
+  "Productlijst en offerte, prijzen excl. btw",
+  "Geen account nodig",
+];
+
+const STEPS = [
+  ["Upload of teken uw plattegrond", "Een foto of scan van de plattegrond, of teken op het raster. Eén bekende maat is genoeg om op schaal te rekenen."],
+  ["Geef per ruimte het gebruik aan", "Kantoor, magazijn, werkplaats of winkel, met plafondhoogte. Bureaus en werkbanken tekent u erbij."],
+  ["Ontvang plan en offerte", "Aantal en plaats van de armaturen, lux per ruimte en per werkplek, verbruik en een offerte excl. btw."],
+];
+
+const SPACES: { title: string; lux: string; text: string; photo: PhotoKey }[] = [
+  { title: "Kantoor", lux: "500 lx", text: "Beeldschermwerk zonder verblinding, UGR onder 19.", photo: "kantoor" },
+  { title: "Magazijn", lux: "150 – 300 lx", text: "Highbays tussen de stellingen, ook bij 10 meter hoogte.", photo: "magazijn" },
+  { title: "Werkplaats", lux: "300 – 500 lx", text: "Gelijkmatig licht op de werkbank, goede kleurweergave.", photo: "werkplaats" },
+  { title: "Winkel", lux: "300 lx", text: "Algemeen licht plus accent op de schappen.", photo: "winkel" },
+];
+
 export default function Home() {
   const posts = getArticles().slice(0, 6);
   const picks = featuredPerGroup();
   const homePromo = promosFor("home")[0];
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--lp">
         <div className="wrap hero__grid">
           <div>
-            <h1>Licht kiezen zonder giswerk.</h1>
-            <p className="hero__lede">Praktisch verlichtingsadvies voor bedrijven, van TL-buis tot terugverdientijd.</p>
+            <p className="eyebrow">Gratis lichtplan · volgens NEN-EN 12464-1</p>
+            <h1>Lichtplan maken voor uw bedrijfspand.</h1>
+            <p className="hero__lede">
+              Teken uw ruimtes in en zie binnen tien minuten hoeveel armaturen u nodig heeft, waar ze komen en wat het
+              kost. Met productlijst en offerte van {site.owner}.
+            </p>
             <div className="hero__actions">
-              <Link className="btn btn--amber" href="/lichtplan/">Maak gratis een lichtplan</Link>
-              <Link className="btn btn--primary" href="/producten/">Bekijk LED-vervangers</Link>
-              <Link className="btn btn--ghost" href="/artikelen/tl-vervangen-door-led/">Lees de TL-overstapgids</Link>
+              <Link className="btn btn--amber btn--lg" href="/lichtplan/">Start uw lichtplan</Link>
+              <a className="btn btn--ghost btn--lg" href="#hoe-het-werkt">Hoe het werkt</a>
             </div>
+            <ul className="trust">
+              {TRUST.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
+          <figure className="hero__visual">
+            <Image src={photos.tekentafel.src} alt={photos.tekentafel.alt} width={photos.tekentafel.width} height={photos.tekentafel.height} priority sizes="(max-width: 900px) 100vw, 600px" />
+            <figcaption className="hero__result" aria-label="Voorbeeld van een lichtplan">
+              <span className="hero__result-label">Voorbeeld · kantoor 12 × 8 m</span>
+              <dl>
+                <div><dt>Norm</dt><dd>500 lx</dd></div>
+                <div><dt>Berekend</dt><dd>512 lx</dd></div>
+                <div><dt>Armaturen</dt><dd>25 × LED-paneel</dd></div>
+                <div><dt>Verbruik</dt><dd>0,8 kW</dd></div>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="section" id="hoe-het-werkt">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Van plattegrond naar offerte in drie stappen</h2>
+            <p>Geen software installeren, geen account, geen kennis van lichtberekeningen nodig.</p>
+          </div>
+          <ol className="steps">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <span className="steps__num">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="steps__cta"><Link className="btn btn--amber" href="/lichtplan/">Start uw lichtplan</Link></p>
+        </div>
+      </section>
+
+      <section className="section section--steel">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Een lichtplan voor elke ruimte</h2>
+            <p>Per ruimte rekenen we met het lichtniveau dat de norm vraagt, de plafondhoogte en de werkplekken die u intekent.</p>
+          </div>
+          <div className="spaces">
+            {SPACES.map((s) => (
+              <Link key={s.title} className="space" href="/lichtplan/">
+                <Image src={photos[s.photo].src} alt={photos[s.photo].alt} width={photos[s.photo].width} height={photos[s.photo].height} sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 300px" />
+                <span className="space__body">
+                  <span className="space__title">{s.title}</span>
+                  <span className="space__lux">{s.lux}</span>
+                  <span className="space__text">{s.text}</span>
+                  <span className="space__link">Lichtplan voor uw {s.title.toLowerCase()}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap calc-band">
+          <div>
+            <h2>Eerst weten wat LED uw pand oplevert?</h2>
+            <p>Vul aantal lampen, vermogen en branduren in. U ziet direct de besparing per jaar en de terugverdientijd.</p>
           </div>
           <div className="hero__panel">
             <p className="hero__panel-title">Wat levert LED uw pand op?</p>

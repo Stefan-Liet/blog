@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photoFor, photos } from "@/lib/images";
 import { notFound } from "next/navigation";
 import { formatDate, getArticle, getArticles } from "@/lib/content";
 import { clusterBySlug, site } from "@/lib/site";
@@ -25,7 +27,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: a.title,
     description: a.description,
     alternates: { canonical: `/artikelen/${a.slug}/` },
-    openGraph: { title: a.title, description: a.description, type: "article", publishedTime: a.date },
+    openGraph: {
+      title: a.title,
+      description: a.description,
+      type: "article",
+      publishedTime: a.date,
+      ...(photoFor(a.image) ? { images: [{ url: photoFor(a.image)!.src, width: 1600, height: 1067 }] } : {}),
+    },
   };
 }
 
@@ -40,6 +48,7 @@ export default async function ArticlePage({ params }: Params) {
   const rest = cut > 0 ? a.html.slice(cut) : "";
   const restParts = splitWithPromos(rest, a.cluster);
   const sidePromo = promosFor("artikel-zijbalk", a.cluster)[0];
+  const cover = photoFor(a.image);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -52,6 +61,7 @@ export default async function ArticlePage({ params }: Params) {
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.owner },
     mainEntityOfPage: `${site.url}/artikelen/${a.slug}/`,
+    ...(cover ? { image: `${site.url}${cover.src}` } : {}),
   };
 
   return (
@@ -70,6 +80,11 @@ export default async function ArticlePage({ params }: Params) {
             <time dateTime={a.date}>{formatDate(a.date)}</time>
             <span>{a.minutes} min lezen</span>
           </p>
+          {cover && (
+            <figure className="article-cover">
+              <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} priority sizes="(max-width: 1200px) 100vw, 1200px" />
+            </figure>
+          )}
         </div>
       </header>
       <div className="wrap article-body">
@@ -85,6 +100,14 @@ export default async function ArticlePage({ params }: Params) {
               </div>
             </div>
           )}
+          <aside className="lp-cta" aria-label="Gratis lichtplan">
+            <Image src={photos.tekentafel.src} alt="" width={photos.tekentafel.width} height={photos.tekentafel.height} sizes="200px" />
+            <div>
+              <p className="lp-cta__title">Hoeveel armaturen heeft uw pand nodig?</p>
+              <p>Teken uw ruimtes in en ontvang gratis een lichtplan volgens NEN-EN 12464-1, met productlijst en offerte.</p>
+              <Link className="btn btn--amber" href="/lichtplan/">Maak gratis een lichtplan</Link>
+            </div>
+          </aside>
           {restParts.map((part, i) =>
             "promo" in part
               ? <PromoBlock key={i} promo={part.promo} />

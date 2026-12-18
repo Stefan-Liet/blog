@@ -2,6 +2,7 @@
 title: "T5 of T8 LED TL: wat zijn de verschillen?"
 description: "Diameter, lengtes, vermogens en voorschakelapparaten: zo herkent u T5 en T8 en kiest u de juiste LED-vervanger."
 date: "2026-12-10"
+image: "tlVervangen"
 cluster: "vergelijken"
 products: ["led-tl-t5", "led-tl-t8"]
 ---

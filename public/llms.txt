@@ -1,0 +1,29 @@
+# Lampenwijzer
+
+> Lampenwijzer (lampenwijzer.nl) is een Nederlands kennisplatform over zakelijke verlichting van Lampgoedkoop Pro. Bedrijven maken er gratis een lichtplan voor hun pand volgens NEN-EN 12464-1, vergelijken LED-vervangers en lezen praktisch advies over TL en PL vervangen door LED. Alle prijzen zijn exclusief btw.
+
+## Lichtplan
+- [Gratis lichtplan maken](https://lampenwijzer.nl/lichtplan/): upload een plattegrond of teken ruimtes en werkplekken in; de tool berekent met de lumenmethode het aantal armaturen, de verlichtingssterkte per ruimte en per werkplek, het verbruik en een indicatieve offerte. Een specialist van Lampgoedkoop Pro controleert elk plan.
+
+## Richtwaarden (NEN-EN 12464-1)
+- Kantoor, beeldschermwerk: 500 lux, UGR ≤ 19, Ra ≥ 80
+- Werkplaats: 300–500 lux
+- Winkel, verkoopruimte: 300 lux
+- Magazijn, expeditie: 300 lux; opslag: 100–200 lux
+- Gangen en verkeersruimtes: 100 lux
+
+## Kennisbank
+- [TL vervangen door LED](https://lampenwijzer.nl/artikelen/tl-vervangen-door-led/)
+- [T5 of T8 LED TL](https://lampenwijzer.nl/artikelen/t5-of-t8-led-tl/)
+- [EM, HF of mains LED TL](https://lampenwijzer.nl/artikelen/em-hf-mains-led-tl/)
+- [PL-C of PL-S](https://lampenwijzer.nl/artikelen/pl-c-of-pl-s/)
+- [Lumen en lux uitgelegd](https://lampenwijzer.nl/artikelen/lumen-en-lux/)
+- [Terugverdientijd LED-verlichting](https://lampenwijzer.nl/artikelen/terugverdientijd-led-verlichting/)
+- [Werkplaatsverlichting](https://lampenwijzer.nl/artikelen/werkplaatsverlichting/)
+
+## Tools
+- [LED-besparingscalculator](https://lampenwijzer.nl/calculators/led-besparing/)
+- [LED-producten vergelijken](https://lampenwijzer.nl/producten/)
+
+## Over
+- [Over Lampenwijzer en hoe we werken](https://lampenwijzer.nl/over/)
