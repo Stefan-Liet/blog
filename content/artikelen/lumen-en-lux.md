@@ -13,9 +13,9 @@ Lumen (lm) is de **lichtstroom**: de totale hoeveelheid zichtbaar licht die een 
 
 ## Lux: wat er aankomt
 
-Lux (lx) is de **verlichtingssterkte**: hoeveel lumen er op één vierkante meter valt. 1 lux is 1 lumen per m². Lux meet je op het werkvlak, zoals een bureau, een werkbank of de vloer van een magazijn.
+Lux (lx) is de **verlichtingssterkte**: hoeveel lumen er op één vierkante meter valt. 1 lux is 1 lumen per m². Lux meet u op het werkvlak, zoals een bureau, een werkbank of de vloer van een magazijn.
 
-## Hoeveel lux heb je nodig?
+## Hoeveel lux heeft u nodig?
 
 De Europese norm NEN-EN 12464-1 geeft per ruimte en taak een richtwaarde voor de verlichtingssterkte. Een paar veelvoorkomende waarden:
 
@@ -28,11 +28,11 @@ De Europese norm NEN-EN 12464-1 geeft per ruimte en taak een richtwaarde voor de
 | Magazijn, opslag | 100 tot 200 lx |
 | Gangen en verkeersruimtes | 100 lx |
 
-Controleer voor je eigen project altijd de actuele norm en de specifieke taak.
+Controleer voor uw eigen project altijd de actuele norm en de specifieke taak.
 
 ## Van lux naar lumen: een snelle schatting
 
-Niet al het licht van een lamp komt op het werkvlak terecht. Een deel valt op muren en plafond, en lampen en armaturen worden in de loop der jaren minder efficiënt. Voor een eerste schatting werk je daarom met een correctiefactor van ongeveer 0,5:
+Niet al het licht van een lamp komt op het werkvlak terecht. Een deel valt op muren en plafond, en lampen en armaturen worden in de loop der jaren minder efficiënt. Voor een eerste schatting werkt u daarom met een correctiefactor van ongeveer 0,5:
 
 **benodigde lumen ≈ oppervlakte × gewenste lux ÷ 0,5**
 
@@ -40,10 +40,10 @@ Voorbeeld: een kantoor van 50 m² met 500 lux.
 
 50 × 500 ÷ 0,5 = **50.000 lumen**
 
-Met LED-panelen of TL-armaturen van elk zo'n 4.000 lumen kom je dan uit op ongeveer twaalf tot dertien lichtpunten.
+Met LED-panelen of TL-armaturen van elk zo'n 4.000 lumen komt u dan uit op ongeveer twaalf tot dertien lichtpunten.
 
-> Dit is een indicatie. Plafondhoogte, kleur van wanden en vloer, en de lichtverdeling van het armatuur maken veel uit. Voor een definitief lichtplan reken je met lichtberekeningssoftware.
+> Dit is een indicatie. Plafondhoogte, kleur van wanden en vloer, en de lichtverdeling van het armatuur maken veel uit. Voor een definitief lichtplan rekent u met lichtberekeningssoftware.
 
 ## Lumen per watt
 
-Deel de lumen door het vermogen en je weet hoe efficiënt een lamp is. Hoe hoger, hoe meer licht per euro stroom. Bij goede LED TL-buizen ligt dat ruim boven wat een TL-buis haalde.
+Deel de lumen door het vermogen en u weet hoe efficiënt een lamp is. Hoe hoger, hoe meer licht per euro stroom. Bij goede LED TL-buizen ligt dat ruim boven wat een TL-buis haalde.

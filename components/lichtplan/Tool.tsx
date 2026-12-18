@@ -189,17 +189,17 @@ function Start({ onImage, onBlank }: { onImage: (b: Bg) => void; onBlank: (w: nu
     <div className="lp-start">
       <div className="lp-card">
         <h2>Plattegrond uploaden</h2>
-        <p>Upload een tekening of foto van je plattegrond (JPG of PNG). Daarna geef je één bekende maat op, zodat we op schaal rekenen.</p>
+        <p>Upload een tekening of foto van uw plattegrond (JPG of PNG). Daarna geeft u één bekende maat op, zodat we op schaal rekenen.</p>
         <label className="btn btn--primary lp-file">
           {busy ? "Bezig met laden…" : "Kies een bestand"}
           <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} disabled={busy} />
         </label>
         {err && <p className="lp-error" role="alert">{err}</p>}
-        <p className="lp-muted lp-small">Je plattegrond gebruiken we alleen voor je lichtplan en offerte.</p>
+        <p className="lp-muted lp-small">Uw plattegrond gebruiken we alleen voor uw lichtplan en offerte.</p>
       </div>
       <div className="lp-card">
         <h2>Zonder plattegrond</h2>
-        <p>Teken je ruimtes op een raster. Geef op hoe groot het gebouw of de verdieping ongeveer is.</p>
+        <p>Teken uw ruimtes op een raster. Geef op hoe groot het gebouw of de verdieping ongeveer is.</p>
         <form
           className="lp-inline"
           onSubmit={(e) => {
@@ -243,7 +243,7 @@ function Scale({ bg, onBack, onDone }: { bg: Bg; onBack: () => void; onDone: (px
     <div className="lp-scale">
       <div className="lp-scale__intro">
         <h2>Zet de plattegrond op schaal</h2>
-        <p>Klik op het begin en het eind van een muur waarvan je de lengte weet, en vul die lengte in. Hoe langer de muur, hoe nauwkeuriger.</p>
+        <p>Klik op het begin en het eind van een muur waarvan u de lengte weet, en vul die lengte in. Hoe langer de muur, hoe nauwkeuriger.</p>
       </div>
       <div className="lp-canvas">
         <svg ref={svgRef} viewBox={`0 0 ${bg.widthPx} ${bg.heightPx}`} className="plan-svg plan-svg--room" onPointerDown={click} role="img" aria-label="Plattegrond: klik twee punten aan">
@@ -347,8 +347,8 @@ function Draw({
         <button type="button" onClick={() => confirm("Alles wissen en opnieuw beginnen?") && onReset()}>Opnieuw</button>
       </div>
       <p className="lp-hint" aria-live="polite">
-        {restored && input.rooms.length > 0 && "We hebben je vorige tekening teruggezet. "}
-        {mode === "room" && "Sleep een rechthoek over een ruimte. Een L-vormige ruimte teken je als twee rechthoeken."}
+        {restored && input.rooms.length > 0 && "We hebben uw vorige tekening teruggezet. "}
+        {mode === "room" && "Sleep een rechthoek over een ruimte. Een L-vormige ruimte tekent u als twee rechthoeken."}
         {mode === "werkplek" && "Klik op een plek voor een bureau (1,6 × 0,8 m), of sleep voor een werkbank of andere maat."}
         {mode === "select" && "Klik op een ruimte of werkplek om hem aan te passen. Sleep om te verplaatsen, sleep het hoekje om de maat te veranderen."}
       </p>
@@ -465,7 +465,7 @@ function Draw({
           <button type="button" className="btn btn--amber lp-go" disabled={!input.rooms.length || missingRetrofit} onClick={onDone}>
             Bereken mijn lichtplan →
           </button>
-          {missingRetrofit && <p className="lp-error lp-small">Vul bij de ruimtes die je ombouwt het aantal armaturen in.</p>}
+          {missingRetrofit && <p className="lp-error lp-small">Vul bij de ruimtes die u ombouwt het aantal armaturen in.</p>}
         </aside>
       </div>
     </div>
@@ -517,7 +517,7 @@ function Result({
     <div className="lp-result">
       <div className="lp-result__head">
         <div>
-          <h2>{unlocked ? "Je lichtplan" : "Je lichtplan is klaar"}</h2>
+          <h2>{unlocked ? "Uw lichtplan" : "Uw lichtplan is klaar"}</h2>
           <p className="lp-muted">
             {plan.rooms.length} {plan.rooms.length === 1 ? "ruimte" : "ruimtes"}, {Math.round(plan.rooms.reduce((s, r) => s + r.area, 0))} m²
           </p>
@@ -534,7 +534,7 @@ function Result({
         <PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} blurPlan={!unlocked} label="Lichtplan: armaturen op de plattegrond" />
         {!unlocked && (
           <div className="lp-lock">
-            <p><strong>{plan.totals.fixtures} armaturen en lampen</strong> ingepland. Vul je gegevens in om het volledige plan, de productlijst en de offerte te zien.</p>
+            <p><strong>{plan.totals.fixtures} armaturen en lampen</strong> ingepland. Vul uw gegevens in om het volledige plan, de productlijst en de offerte te zien.</p>
           </div>
         )}
       </div>
@@ -542,7 +542,7 @@ function Result({
       {!unlocked ? (
         <div className="lp-gate">
           <div>
-            <h3>Zo ziet je plan eruit</h3>
+            <h3>Zo ziet uw plan eruit</h3>
             <RoomSummary plan={plan} detail={false} />
           </div>
           <LeadForm busy={busy} err={err} onSubmit={submit} />
@@ -553,13 +553,13 @@ function Result({
             {unlocked.mailed ? (
               <p>We hebben het lichtplan en de indicatieve offerte gemaild naar <strong>{String(unlocked.lead.email)}</strong>.</p>
             ) : (
-              <p>Bedankt, {String(unlocked.lead.name)}. Hieronder staat je volledige lichtplan.</p>
+              <p>Bedankt, {String(unlocked.lead.name)}. Hieronder staat uw volledige lichtplan.</p>
             )}
-            <p>Een specialist van Lampgoedkoop Pro controleert het plan en stuurt je binnen één werkdag de definitieve offerte met projectprijzen.</p>
-            {unlocked.planUrl && <p><a href={unlocked.planUrl}>Bewaar de link naar je lichtplan</a></p>}
+            <p>Een specialist van Lampgoedkoop Pro controleert het plan en stuurt u binnen één werkdag de definitieve offerte met projectprijzen.</p>
+            {unlocked.planUrl && <p><a href={unlocked.planUrl}>Bewaar de link naar uw lichtplan</a></p>}
             {changedSinceSend && (
               <p>
-                Je hebt de tekening aangepast.{" "}
+                U heeft de tekening aangepast.{" "}
                 <button type="button" className="btn btn--primary" disabled={busy} onClick={() => submit(unlocked.lead)}>{busy ? "Versturen…" : "Bijgewerkte offerte aanvragen"}</button>
               </p>
             )}
@@ -598,7 +598,7 @@ function LeadForm({ busy, err, onSubmit }: { busy: boolean; err: string | null; 
         );
       }}
     >
-      <h3>Ontvang je lichtplan en offerte</h3>
+      <h3>Ontvang uw lichtplan en offerte</h3>
       <label>Naam <input name="name" required autoComplete="name" /></label>
       <label>Bedrijfsnaam <input name="company" required autoComplete="organization" /></label>
       <label>Zakelijk e-mailadres <input name="email" type="email" required autoComplete="email" /></label>

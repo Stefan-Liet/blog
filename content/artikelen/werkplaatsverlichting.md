@@ -1,6 +1,6 @@
 ---
 title: "De beste verlichting voor een werkplaats"
-description: "Lichtniveau, lichtkleur, kleurweergave en IP-waarde: waar je op let bij verlichting voor een werkplaats of garagebedrijf."
+description: "Lichtniveau, lichtkleur, kleurweergave en IP-waarde: waar u op let bij verlichting voor een werkplaats of garagebedrijf."
 date: "2026-12-08"
 cluster: "toepassingen"
 products: ["led-tl-t8"]
@@ -10,7 +10,7 @@ In een werkplaats is licht gereedschap. Te weinig licht maakt nauwkeurig werk la
 
 ## 1. Lichtniveau
 
-Voor algemene werkzaamheden in een werkplaats is 300 tot 500 lux op het werkvlak een gangbare richtwaarde. Voor fijn werk, zoals elektronica of spuitwerk, ligt dat hoger, vaak met extra taakverlichting boven de werkbank. Hoe je van lux naar het aantal lampen rekent, lees je in [lumen en lux](/artikelen/lumen-en-lux/).
+Voor algemene werkzaamheden in een werkplaats is 300 tot 500 lux op het werkvlak een gangbare richtwaarde. Voor fijn werk, zoals elektronica of spuitwerk, ligt dat hoger, vaak met extra taakverlichting boven de werkbank. Hoe u van lux naar het aantal lampen rekent, leest u in [lumen en lux](/artikelen/lumen-en-lux/).
 
 ## 2. Lichtkleur
 
@@ -18,7 +18,7 @@ Neutraal wit, **4000K**, is in werkplaatsen de standaard: helder en geconcentree
 
 ## 3. Kleurweergave
 
-De kleurweergave-index (CRI of Ra) zegt hoe natuurlijk kleuren eruitzien onder een lamp. Ra 80 is voldoende voor algemeen werk. Waar je kleur moet beoordelen, zoals bij spuitwerk of schadeherstel, kies je Ra 90 of hoger.
+De kleurweergave-index (CRI of Ra) zegt hoe natuurlijk kleuren eruitzien onder een lamp. Ra 80 is voldoende voor algemeen werk. Waar u kleur moet beoordelen, zoals bij spuitwerk of schadeherstel, kiest u Ra 90 of hoger.
 
 ## 4. Bescherming tegen stof en vocht
 

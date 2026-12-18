@@ -102,12 +102,12 @@ export default async function ArticlePage({ params }: Params) {
           )}
           {sidePromo && <PromoBlock promo={sidePromo} variant="zijbalk" />}
           <div className="aside aside--lichtplan">
-            <h2>Gratis lichtplan voor je pand</h2>
-            <p>Upload je plattegrond, teken ruimtes en werkplekken in en zie hoeveel armaturen je nodig hebt. Met offerte.</p>
+            <h2>Gratis lichtplan voor uw pand</h2>
+            <p>Upload uw plattegrond, teken ruimtes en werkplekken in en zie hoeveel armaturen u nodig heeft. Met offerte.</p>
             <Link className="btn btn--amber" href="/lichtplan/">Maak een lichtplan</Link>
           </div>
           <div className="aside">
-            <h2>Reken het door voor je eigen pand</h2>
+            <h2>Reken het door voor uw eigen pand</h2>
             <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>
             <Link className="btn btn--ghost-inverse" href="/calculators/led-besparing/">Naar de calculator</Link>
           </div>

@@ -44,18 +44,16 @@ a:hover { text-decoration-thickness: 2px; }
 .logo--inverse .logo__word { color: #fff; }
 .logo--inverse .logo__tag { color: var(--on-ink-muted); }
 
-/* ---------- Navigatie: witte kop + leigrijze menubalk ---------- */
-.nav { background: #fff; border-bottom: 1px solid var(--line); }
-.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 76px; flex-wrap: wrap; }
-.nav__brand { text-decoration: none; }
-.nav__tools { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
-.nav__tools a.nav__quiet { color: var(--ink); font-size: var(--step--1); font-weight: 600; text-decoration: none; }
-.nav__tools a.nav__quiet:hover { text-decoration: underline; }
-.menubar { background: var(--slate); }
-.nav__links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0; padding: 0; align-items: center; }
-.nav__links a { display: block; color: #fff; text-decoration: none; font-size: var(--step--1); font-weight: 600; padding-block: 0.8rem; border-bottom: 3px solid transparent; transition: border-color 160ms var(--ease); }
+/* ---------- Navigatie: één witte regel, redactioneel (geen webshop-menubalk) ---------- */
+.nav { background: #fff; border-bottom: 1px solid var(--line); position: relative; }
+.nav::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--amber); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-4); min-height: 84px; }
+.nav__brand { text-decoration: none; flex-shrink: 0; }
+.nav__menu { flex: 1; display: flex; justify-content: flex-end; min-width: 0; }
+.nav__links { list-style: none; display: flex; gap: var(--space-3); margin: 0; padding: 0; align-items: center; }
+.nav__links a { display: block; color: var(--ink); text-decoration: none; font-size: var(--step--1); font-weight: 600; padding-block: 0.4rem; border-bottom: 2px solid transparent; transition: border-color 160ms var(--ease); white-space: nowrap; }
 .nav__links a:hover, .nav__links a[aria-current="page"] { border-bottom-color: var(--amber); }
-.nav__cta { white-space: nowrap; }
+.nav__cta { flex-shrink: 0; white-space: nowrap; }
 
 /* ---------- Knoppen ---------- */
 .btn { white-space: nowrap;
@@ -478,13 +476,48 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .promo--band { grid-template-columns: 1fr; padding: var(--space-3); } .promo--band .promo__head { grid-row: auto; } }
 @media print { .promo { display: none; } }
 
-/* ---------- Kop en menubalk: centreren en mobiel ---------- */
-.menubar .nav__links { margin-inline: auto; }
+/* ---------- Kop mobiel ---------- */
+@media (max-width: 1080px) {
+  .nav__inner { flex-wrap: wrap; gap: 0 var(--space-3); min-height: 0; padding-top: var(--space-2); }
+  .nav__brand { order: 1; }
+  .nav__cta { order: 2; margin-left: auto; }
+  .nav__menu { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .nav__links { overflow-x: auto; scrollbar-width: none; padding-block: var(--space-1); }
+  .nav__links li { flex-shrink: 0; }
+}
 @media (max-width: 760px) {
-  .nav__inner { min-height: 64px; flex-wrap: nowrap; gap: var(--space-2); }
-  .nav .logo__tag, .nav__quiet { display: none; }
+  .nav .logo__tag { display: none; }
   .nav .logo__word { font-size: 1.3rem; }
   .nav .nav__cta { min-height: 40px; padding: 0 0.9rem; font-size: var(--step--1); }
-  .menubar .nav__links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .menubar .nav__links li { flex-shrink: 0; }
+}
+
+/* ---------- Eigen signatuur Lampenwijzer ---------- */
+/* Lichtstreep: korte oranje lijn boven sectiekoppen. */
+.section__head h2::before, .lux h2::before, .lp-faq h2::before { content: ""; display: block; width: 40px; height: 3px; background: var(--amber); margin-bottom: 0.9rem; }
+/* Plattegrondraster in de hero: verwijst naar het lichtplan. */
+.hero, .page-head, .article-head {
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, #fff 0, #fff 42%, rgba(255, 255, 255, 0.6) 62%, rgba(255, 255, 255, 0) 85%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+}
+.hero { border-bottom: 1px solid var(--line); }
+.hero h1, .page-head h1, .article-head h1 { letter-spacing: -0.025em; }
+@media (max-width: 760px) {
+  .hero, .page-head, .article-head { background-image: none; }
+}
+/* Artikelen als redactionele lijst, niet als winkeltegels. */
+.post { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: var(--space-2) 0 0; }
+.post h3 a:hover { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+/* Donkere voet in tekstgrijs, los van de leigrijze webshop. */
+.footer { background: var(--ink); border-top: 0; }
+.footer__mast, .footer__legal { border-color: #4a4a4a; }
+@media (max-width: 760px) {
+  .nav__inner { gap: 0 var(--space-1); }
+  .nav .logo { gap: 0.4rem; }
+  .nav .logo svg { width: 28px; height: 28px; }
+  .nav .logo__word { font-size: 1.15rem; }
 }

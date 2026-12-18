@@ -1,19 +1,19 @@
 ---
 title: "EM, HF en Mains LED TL uitgelegd"
-description: "Welke LED TL-buis werkt in welk armatuur, wat je aan de bedrading moet doen en welke keuze op lange termijn het voordeligst is."
+description: "Welke LED TL-buis werkt in welk armatuur, wat u aan de bedrading moet doen en welke keuze op lange termijn het voordeligst is."
 date: "2026-12-04"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
 ---
 
-Een LED TL-buis die niet bij het voorschakelapparaat past, brandt niet, flikkert of gaat snel stuk. Daarom eerst de vraag: wat zit er in je armatuur?
+Een LED TL-buis die niet bij het voorschakelapparaat past, brandt niet, flikkert of gaat snel stuk. Daarom eerst de vraag: wat zit er in uw armatuur?
 
-## Zo herken je het voorschakelapparaat
+## Zo herkent u het voorschakelapparaat
 
 - **Magnetisch (EM, ook wel conventioneel)**: een zwaar, langwerpig blok met een losse starter, een klein cilindertje dat in het armatuur draait. Herkenbaar aan het knipperen bij het aangaan.
 - **Elektronisch (HF)**: een plat, licht kastje zonder starter. De TL-buis springt direct aan.
 
-Twijfel je? Haal de afdekplaat eraf en lees de sticker op het apparaat.
+Twijfelt u? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 
 ## De drie typen naast elkaar
 
@@ -25,11 +25,11 @@ Twijfel je? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 | Afhankelijk van compatibiliteit | Weinig | Ja, controleer de lijst | Nee |
 | Levensduur bepaald door | Buis en oud apparaat | Buis en oud apparaat | Alleen de buis |
 
-## Wanneer kies je wat?
+## Wanneer kiest u wat?
 
 **EM** is de snelste en goedkoopste overstap in oudere armaturen met starter. Het oude voorschakelapparaat blijft wel stroom verbruiken en kan op termijn uitvallen.
 
-**HF** is plug and play in armaturen met een elektronisch apparaat. Handig als je snel wilt wisselen zonder installateur, maar alleen als het apparaat compatibel is. Bij een defect apparaat zit je alsnog met een reparatie.
+**HF** is plug and play in armaturen met een elektronisch apparaat. Handig als u snel wilt wisselen zonder installateur, maar alleen als het apparaat compatibel is. Bij een defect apparaat zit u alsnog met een reparatie.
 
 **Mains** is de schoonste oplossing op de lange termijn. Er zit geen oud apparaat meer tussen, het verbruik is het laagst en er is één onderdeel minder dat stuk kan. De ombouw vraagt wel een vakbekwaam installateur. Na de ombouw hoort er een label in het armatuur, zodat niemand er later een TL-buis in plaatst.
 
@@ -37,4 +37,4 @@ Twijfel je? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 
 ## Universele buizen
 
-Er bestaan ook buizen die zowel op EM als op Mains werken. Dat geeft flexibiliteit: je begint met alleen een starterwissel en bouwt later om, zonder de buizen opnieuw te kopen.
+Er bestaan ook buizen die zowel op EM als op Mains werken. Dat geeft flexibiliteit: u begint met alleen een starterwissel en bouwt later om, zonder de buizen opnieuw te kopen.

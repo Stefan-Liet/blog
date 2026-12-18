@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   if (typeof body.website === "string" && body.website.trim() !== "") return NextResponse.json({ ok: true, id: null });
 
   const lead = sanitizeLead(body.lead);
-  if (!lead) return NextResponse.json({ ok: false, error: "Vul je naam, bedrijfsnaam en een geldig e-mailadres in en ga akkoord met de privacyverklaring." }, { status: 400 });
+  if (!lead) return NextResponse.json({ ok: false, error: "Vul uw naam, bedrijfsnaam en een geldig e-mailadres in en ga akkoord met de privacyverklaring." }, { status: 400 });
   const input = sanitizeInput(body.input);
   if (!input) return NextResponse.json({ ok: false, error: "Teken minimaal één ruimte in." }, { status: 400 });
 
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     } catch (e) {
       console.error("lichtplan opslaan mislukt", e);
       if (String(e).includes("rate limit"))
-        return NextResponse.json({ ok: false, error: "Je hebt al veel plannen verstuurd. Probeer het over een uur opnieuw of mail ons." }, { status: 429 });
+        return NextResponse.json({ ok: false, error: "U heeft al veel plannen verstuurd. Probeer het over een uur opnieuw of mail ons." }, { status: 429 });
     }
   } else {
     console.warn("lichtplan: SUPABASE_URL/SUPABASE_ANON_KEY ontbreken, lead niet opgeslagen", lead.email);

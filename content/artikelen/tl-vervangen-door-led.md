@@ -1,6 +1,6 @@
 ---
 title: "TL vervangen door LED: de complete overstapgids"
-description: "Welke LED TL-buis past in je armatuur, wat er aan de bedrading verandert en hoe je de overstap voor een heel pand aanpakt."
+description: "Welke LED TL-buis past in uw armatuur, wat er aan de bedrading verandert en hoe u de overstap voor een heel pand aanpakt."
 date: "2026-12-14"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
@@ -10,9 +10,9 @@ TL-verlichting hangt nog in veel werkplaatsen, magazijnen, kantoren en trappenhu
 
 ## Stap 1: stel vast wat er nu hangt
 
-Kijk op de bestaande buis en in het armatuur. Je hebt vier gegevens nodig.
+Kijk op de bestaande buis en in het armatuur. U heeft vier gegevens nodig.
 
-| Gegeven | Waar je het vindt | Voorbeeld |
+| Gegeven | Waar u het vindt | Voorbeeld |
 |---|---|---|
 | Type buis | Opdruk op de buis | T8 of T5 |
 | Lengte | Opdruk of meten | 120 cm |
@@ -25,11 +25,11 @@ Een **T8**-buis heeft een diameter van 26 mm, een **T5**-buis 16 mm. Ze zijn dus
 
 Het voorschakelapparaat bepaalt welke LED-buis werkt. Er zijn drie hoofdtypen:
 
-- **EM-buis** voor armaturen met een magnetisch voorschakelapparaat en starter. Je vervangt de starter door een meegeleverde LED-starter of dummy. Geen bedradingswerk.
+- **EM-buis** voor armaturen met een magnetisch voorschakelapparaat en starter. U vervangt de starter door een meegeleverde LED-starter of dummy. Geen bedradingswerk.
 - **HF-buis** voor armaturen met een elektronisch voorschakelapparaat. Plug and play, mits het apparaat op de compatibiliteitslijst van de fabrikant staat.
 - **Mains- of direct-230V-buis**: het voorschakelapparaat wordt overbrugd en de buis krijgt rechtstreeks netspanning. Dit vraagt aanpassing van de bedrading.
 
-De verschillen, en wanneer je welke kiest, staan in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/).
+De verschillen, en wanneer u welke kiest, staan in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/).
 
 > Ombouwen naar Mains is werk voor een vakbekwaam installateur. Na de aanpassing hoort er een label in het armatuur dat aangeeft dat er geen TL-buis meer in mag.
 
@@ -52,11 +52,11 @@ Niet elk armatuur is een goede kandidaat. Vervang het armatuur liever helemaal a
 - de fittingen broos, verkleurd of los zijn;
 - de bedrading verbrand of verhard is;
 - het armatuur een spiegeloptiek heeft die op TL-licht is afgestemd en met LED gaat verblinden;
-- je toch een ander lichtniveau of een andere indeling wilt.
+- u toch een ander lichtniveau of een andere indeling wilt.
 
 ## Stap 5: reken het project door
 
-Voor één buis maakt het weinig uit. Voor honderd buizen wel. Met 100 buizen van 36 W naar 18 W, 3.000 branduren per jaar en een stroomprijs van € 0,25 per kWh scheelt dat 5.400 kWh, oftewel € 1.350 per jaar. Reken je eigen situatie door met de [LED-besparingscalculator](/calculators/led-besparing/) en lees hoe je de [terugverdientijd](/artikelen/terugverdientijd-led-verlichting/) bepaalt.
+Voor één buis maakt het weinig uit. Voor honderd buizen wel. Met 100 buizen van 36 W naar 18 W, 3.000 branduren per jaar en een stroomprijs van € 0,25 per kWh scheelt dat 5.400 kWh, oftewel € 1.350 per jaar. Reken uw eigen situatie door met de [LED-besparingscalculator](/calculators/led-besparing/) en lees hoe u de [terugverdientijd](/artikelen/terugverdientijd-led-verlichting/) bepaalt.
 
 ## Samengevat
 

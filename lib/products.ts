@@ -34,7 +34,7 @@ export const GROUP_INFO: Record<string, { intro: string; article?: { slug: strin
     article: { slug: "tl-vervangen-door-led", title: "TL vervangen door LED: de complete overstapgids" },
   },
   "led-tl-t5": {
-    intro: "Vervangers voor T5-TL-buizen met G5-fitting. Er zijn uitvoeringen voor netspanning en voor een elektronisch voorschakelapparaat (HF); kijk goed welke je nodig hebt.",
+    intro: "Vervangers voor T5-TL-buizen met G5-fitting. Er zijn uitvoeringen voor netspanning en voor een elektronisch voorschakelapparaat (HF); kijk goed welke u nodig heeft.",
     article: { slug: "t5-of-t8-led-tl", title: "T5 of T8 LED TL: wat zijn de verschillen?" },
   },
   "led-pl-c": {

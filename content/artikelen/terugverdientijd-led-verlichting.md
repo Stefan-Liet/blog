@@ -1,12 +1,12 @@
 ---
 title: "De terugverdientijd van LED-verlichting berekenen"
-description: "Zo bereken je in drie stappen hoe snel een overstap op LED zichzelf terugbetaalt, en waarom dat voor veel bedrijven ook een wettelijke vraag is."
+description: "Zo berekent u in drie stappen hoe snel een overstap op LED zichzelf terugbetaalt, en waarom dat voor veel bedrijven ook een wettelijke vraag is."
 date: "2026-11-21"
 cluster: "energie-besparen"
 products: ["led-tl-t8"]
 ---
 
-De vraag van de directie of de inkoper is bijna altijd dezelfde: wanneer hebben we het terugverdiend? Het antwoord reken je in drie stappen uit.
+De vraag van de directie of de inkoper is bijna altijd dezelfde: wanneer hebben we het terugverdiend? Het antwoord rekent u in drie stappen uit.
 
 ## Stap 1: jaarlijkse energiebesparing
 
@@ -18,7 +18,7 @@ Voorbeeld: 100 TL-buizen van 36 W worden LED-buizen van 18 W, en ze branden 3.00
 
 ## Stap 2: besparing in euro's
 
-Vermenigvuldig met je stroomprijs per kWh. Bij € 0,25 per kWh:
+Vermenigvuldig met uw stroomprijs per kWh. Bij € 0,25 per kWh:
 
 5.400 × 0,25 = **€ 1.350 per jaar**
 
@@ -30,7 +30,7 @@ Neem alle kosten mee: lampen, eventueel nieuwe armaturen, en montage of ombouw. 
 
 2.700 ÷ 1.350 = **2 jaar**
 
-Vul je eigen getallen in met de [LED-besparingscalculator](/calculators/led-besparing/).
+Vul uw eigen getallen in met de [LED-besparingscalculator](/calculators/led-besparing/).
 
 ## Wat de berekening mist
 

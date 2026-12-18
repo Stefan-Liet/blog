@@ -6,7 +6,7 @@ cluster: "overstappen-op-led"
 products: ["led-pl-c", "led-pl-s", "led-pl-l"]
 ---
 
-PL-lampen zitten in downlights, wandarmaturen, noodverlichting en trappenhuizen. Ze lijken op elkaar, maar de fitting bepaalt wat er past. Vergis je je, dan past de vervanger niet in de lampvoet.
+PL-lampen zitten in downlights, wandarmaturen, noodverlichting en trappenhuizen. Ze lijken op elkaar, maar de fitting bepaalt wat er past. Vergist u zich, dan past de vervanger niet in de lampvoet.
 
 ## De vier families
 
@@ -24,7 +24,7 @@ Het aantal pinnen zegt welk voorschakelapparaat er in het armatuur zit.
 - **2-pins** lampen hebben de starter ingebouwd in de lampvoet. Ze werken op een **magnetisch voorschakelapparaat (EM)**.
 - **4-pins** lampen hebben geen ingebouwde starter. Ze werken op een **elektronisch voorschakelapparaat (HF)** en zijn soms dimbaar.
 
-Bij een LED-vervanger moet je dus niet alleen de fitting, maar ook het voorschakelapparaat kennen. Er zijn LED PL-lampen voor EM, voor HF, voor directe netspanning, en universele varianten.
+Bij een LED-vervanger moet u dus niet alleen de fitting, maar ook het voorschakelapparaat kennen. Er zijn LED PL-lampen voor EM, voor HF, voor directe netspanning, en universele varianten.
 
 ## G24d-1, -2 en -3
 
@@ -40,7 +40,7 @@ Kijk dus altijd naar het nummer op de voet van de oude lamp, en bestel een verva
 
 ## Let op de inbouwmaat
 
-LED PL-lampen zijn soms iets langer of breder dan het origineel, vanwege de driver in de voet. In krappe downlights kan dat net niet passen. Meet de beschikbare ruimte als je twijfelt.
+LED PL-lampen zijn soms iets langer of breder dan het origineel, vanwege de driver in de voet. In krappe downlights kan dat net niet passen. Meet de beschikbare ruimte als u twijfelt.
 
 ## Samengevat
 

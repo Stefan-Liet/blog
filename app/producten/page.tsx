@@ -15,7 +15,7 @@ export default function Page() {
       <header className="page-head">
         <div className="wrap">
           <h1>Producten vergelijken</h1>
-          <p>Vervangers per lamptype naast elkaar, op specificaties die je kunt controleren.</p>
+          <p>Vervangers per lamptype naast elkaar, op specificaties die u kunt controleren.</p>
         </div>
       </header>
       <section className="section" style={{ paddingTop: 0 }}>

@@ -24,23 +24,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="nav">
           <div className="wrap nav__inner">
             <Link href="/" className="nav__brand" aria-label="Lampenwijzer, naar de homepage">
-              <Logo size={36} withTagline />
+              <Logo size={34} withTagline />
             </Link>
-            <div className="nav__tools">
-              <Link className="nav__quiet" href="/producten/">Producten vergelijken</Link>
-              <Link className="btn btn--amber nav__cta" href="/lichtplan/">Gratis lichtplan</Link>
-            </div>
+            <nav className="nav__menu" aria-label="Hoofdmenu">
+              <ul className="nav__links">
+                <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
+                <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
+                <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
+                <li><Link href="/producten/">Producten</Link></li>
+                <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
+              </ul>
+            </nav>
+            <Link className="btn btn--amber nav__cta" href="/lichtplan/">Gratis lichtplan</Link>
           </div>
-          <nav className="menubar" aria-label="Hoofdmenu">
-            <ul className="wrap nav__links">
-              <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
-              <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
-              <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
-              <li><Link href="/producten/">Producten</Link></li>
-              <li><Link href="/calculators/led-besparing/">Calculator</Link></li>
-              <li><Link href="/lichtplan/">Lichtplan</Link></li>
-            </ul>
-          </nav>
         </header>
 
         <main id="inhoud">{children}</main>

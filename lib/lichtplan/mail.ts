@@ -27,18 +27,18 @@ function planTable(plan: Plan) {
   const rows = plan.rooms
     .map(
       (r) => `<tr>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2">${esc(r.name)}<br><span style="color:#4c5a67;font-size:13px">${esc(r.typeLabel)}, ${r.area} m²</span></td>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2">${r.count}× ${esc(r.fixture?.name ?? "maatwerk")}</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2;white-space:nowrap">${r.achievedLux !== null ? `${r.achievedLux} lux (norm ${r.targetLux})` : r.mode === "ombouwen" ? "ombouw" : "-"}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${esc(r.name)}<br><span style="color:#55626a;font-size:13px">${esc(r.typeLabel)}, ${r.area} m²</span></td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${r.count}× ${esc(r.fixture?.name ?? "maatwerk")}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7;white-space:nowrap">${r.achievedLux !== null ? `${r.achievedLux} lux (norm ${r.targetLux})` : r.mode === "ombouwen" ? "ombouw" : "-"}</td>
       </tr>`,
     )
     .join("");
   const lines = plan.lines
     .map(
       (l) => `<tr>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2">${l.qty}×</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2">${esc(l.name)}${l.sku ? `<br><span style="color:#4c5a67;font-size:13px">art. ${esc(l.sku)}</span>` : ""}</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #d8d1c2;text-align:right;white-space:nowrap">${l.unitPrice !== null ? eur((l.unitPrice / 1.21) * l.qty) : "op aanvraag"}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${l.qty}×</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${esc(l.name)}${l.sku ? `<br><span style="color:#55626a;font-size:13px">art. ${esc(l.sku)}</span>` : ""}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7;text-align:right;white-space:nowrap">${l.unitPrice !== null ? eur((l.unitPrice / 1.21) * l.qty) : "op aanvraag"}</td>
       </tr>`,
     )
     .join("");
@@ -50,27 +50,27 @@ function planTable(plan: Plan) {
     <tr><td></td><td style="padding:8px;font-weight:bold">Totaal excl. btw${plan.totals.hasOnRequest ? " (zonder posten op aanvraag)" : ""}</td>
     <td style="padding:8px;text-align:right;font-weight:bold">${eur(plan.totals.priceExcl)}</td></tr>
   </table>
-  <p style="font-size:14px;color:#4c5a67">Verwacht verbruik: ${plan.totals.kwhPerYear.toLocaleString("nl-NL")} kWh per jaar (ca. ${eur(plan.totals.costPerYear)}).${
+  <p style="font-size:14px;color:#55626a">Verwacht verbruik: ${plan.totals.kwhPerYear.toLocaleString("nl-NL")} kWh per jaar (ca. ${eur(plan.totals.costPerYear)}).${
     plan.totals.savingPerYear ? ` Besparing door ombouw: ca. ${eur(plan.totals.savingPerYear)} per jaar.` : ""
   }</p>`;
 }
 
-const wrap = (body: string) => `<!doctype html><html><body style="margin:0;background:#f6f3ec;font-family:Arial,sans-serif;color:#0e2330">
+const wrap = (body: string) => `<!doctype html><html><body style="margin:0;background:#f6f3ec;font-family:Arial,sans-serif;color:#333333">
 <div style="max-width:640px;margin:0 auto;padding:24px;background:#fffdf8">
 <p style="font-size:22px;font-weight:bold;margin:0 0 16px">Lampen<span style="color:#ed9204">wijzer</span></p>
 ${body}
-<p style="font-size:12px;color:#4c5a67;margin-top:32px">Lampenwijzer is een initiatief van Lampgoedkoop Pro.</p>
+<p style="font-size:12px;color:#55626a;margin-top:32px">Lampenwijzer is een initiatief van Lampgoedkoop Pro.</p>
 </div></body></html>`;
 
 export async function sendCustomerMail(lead: Lead, plan: Plan, planUrl: string | null) {
   const html = wrap(`
   <p>Beste ${esc(lead.name)},</p>
-  <p>Bedankt voor het intekenen van je ruimte. Hieronder staat het indicatieve lichtplan voor ${esc(lead.company)}.
-  Een specialist van Lampgoedkoop Pro controleert het plan en stuurt je binnen één werkdag de definitieve offerte, met projectprijzen.</p>
-  ${planUrl ? `<p><a href="${planUrl}" style="display:inline-block;background:#0e2330;color:#f6f3ec;padding:12px 18px;border-radius:6px;text-decoration:none">Bekijk je lichtplan online</a></p>` : ""}
+  <p>Bedankt voor het intekenen van uw ruimte. Hieronder staat het indicatieve lichtplan voor ${esc(lead.company)}.
+  Een specialist van Lampgoedkoop Pro controleert het plan en stuurt u binnen één werkdag de definitieve offerte, met projectprijzen.</p>
+  ${planUrl ? `<p><a href="${planUrl}" style="display:inline-block;background:#f6931d;color:#ffffff;padding:12px 18px;border-radius:4px;text-decoration:none">Bekijk uw lichtplan online</a></p>` : ""}
   ${planTable(plan)}
-  <p style="font-size:13px;color:#4c5a67">Dit plan is een indicatie op basis van de lumenmethode en de norm NEN-EN 12464-1. Prijzen zijn indicatief.</p>`);
-  await send(lead.email, `Je lichtplan voor ${lead.company}`, html, { replyTo: SALES });
+  <p style="font-size:13px;color:#55626a">Dit plan is een indicatie op basis van de lumenmethode en de norm NEN-EN 12464-1. Prijzen zijn indicatief.</p>`);
+  await send(lead.email, `Uw lichtplan voor ${lead.company}`, html, { replyTo: SALES });
 }
 
 export async function sendSalesMail(lead: Lead, plan: Plan, planUrl: string | null, floorplan: Attachment | null) {

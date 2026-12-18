@@ -1,6 +1,6 @@
 ---
 title: "T5 of T8 LED TL: wat zijn de verschillen?"
-description: "Diameter, lengtes, vermogens en voorschakelapparaten: zo herken je T5 en T8 en kies je de juiste LED-vervanger."
+description: "Diameter, lengtes, vermogens en voorschakelapparaten: zo herkent u T5 en T8 en kiest u de juiste LED-vervanger."
 date: "2026-12-10"
 cluster: "vergelijken"
 products: ["led-tl-t5", "led-tl-t8"]
@@ -28,7 +28,7 @@ T5-buizen zijn iets korter dan hun T8-tegenhanger, ongeveer 55, 85, 115 en 145 c
 - **HE (high efficiency)**: bijvoorbeeld 14, 21, 28 en 35 W.
 - **HO (high output)**: bijvoorbeeld 24, 39, 54 en 80 W.
 
-Een T5 HO geeft per centimeter veel meer licht dan een T5 HE. Let er bij een LED-vervanger op dat de lichtstroom aansluit bij wat je had, anders wordt het donkerder.
+Een T5 HO geeft per centimeter veel meer licht dan een T5 HE. Let er bij een LED-vervanger op dat de lichtstroom aansluit bij wat u had, anders wordt het donkerder.
 
 ## Wat betekent dat voor LED?
 
@@ -37,6 +37,6 @@ Een T5 HO geeft per centimeter veel meer licht dan een T5 HE. Let er bij een LED
 
 Controleer bij HF-buizen altijd of het voorschakelapparaat in de compatibiliteitslijst van de fabrikant staat. Lees meer in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/).
 
-## Kun je van T5 naar T8 of andersom?
+## Kunt u van T5 naar T8 of andersom?
 
 Niet zonder ander armatuur of adapter. Adapters bestaan, maar ze veranderen de lengte, de warmteafvoer en de belasting op de fittingen. Bij een groter project is een nieuw armatuur of een directe LED-vervanger in hetzelfde formaat meestal de nettere oplossing.

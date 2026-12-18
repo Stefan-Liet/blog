@@ -103,7 +103,7 @@ export default function Home() {
           <div>
             <h2>Hoeveel licht heeft een ruimte nodig?</h2>
             <p className="lux__intro">
-              Richtwaarden voor de verlichtingssterkte op het werkvlak, afgeleid van NEN-EN 12464-1. Een startpunt voor je
+              Richtwaarden voor de verlichtingssterkte op het werkvlak, afgeleid van NEN-EN 12464-1. Een startpunt voor uw
               keuze, geen vervanging van een lichtplan.
             </p>
             <p className="lux__intro"><Link href="/artikelen/lumen-en-lux/">Lumen en lux uitgelegd</Link></p>
@@ -113,7 +113,7 @@ export default function Home() {
             <tbody>
               {LUX.map(([r, v]) => (<tr key={r}><td>{r}</td><td>{v}</td></tr>))}
             </tbody>
-            <caption>Controleer voor je project altijd de actuele norm en de specifieke taak.</caption>
+            <caption>Controleer voor uw project altijd de actuele norm en de specifieke taak.</caption>
           </table>
         </div>
       </section>
@@ -123,7 +123,7 @@ export default function Home() {
           <div>
             <h2>Een project met tientallen of honderden lampen?</h2>
             <p>
-              Teken je pand in en ontvang direct een lichtplan volgens de norm, met productlijst en een indicatieve offerte van{" "}
+              Teken uw pand in en ontvang direct een lichtplan volgens de norm, met productlijst en een indicatieve offerte van{" "}
               {site.owner}.
             </p>
           </div>

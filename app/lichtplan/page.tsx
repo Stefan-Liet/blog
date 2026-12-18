@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
 
 export const metadata: Metadata = {
-  title: "Gratis lichtplan voor je bedrijfspand",
+  title: "Gratis lichtplan voor uw bedrijfspand",
   description:
-    "Upload je plattegrond, teken ruimtes en werkplekken in en ontvang direct een lichtplan volgens NEN-EN 12464-1, met productlijst en offerte van Lampgoedkoop Pro.",
+    "Upload uw plattegrond, teken ruimtes en werkplekken in en ontvang direct een lichtplan volgens NEN-EN 12464-1, met productlijst en offerte van Lampgoedkoop Pro.",
   alternates: { canonical: "/lichtplan/" },
 };
 
 const STEPS = [
   ["Upload of teken", "Een plattegrond als JPG of PNG, of teken op een raster. Eén bekende maat is genoeg om op schaal te rekenen."],
-  ["Ruimtes en werkplekken", "Per ruimte het gebruik, de plafondhoogte en het soort plafond. Bureaus en werkbanken teken je erbij."],
+  ["Ruimtes en werkplekken", "Per ruimte het gebruik, de plafondhoogte en het soort plafond. Bureaus en werkbanken tekent u erbij."],
   ["Lichtplan en offerte", "Aantal en plaats van de armaturen, lux per ruimte en per werkplek, verbruik en een indicatieve offerte."],
 ];
 
@@ -19,9 +19,9 @@ export default function Page() {
     <>
       <header className="page-head lp-head">
         <div className="wrap">
-          <h1>Gratis lichtplan voor je bedrijfspand</h1>
+          <h1>Gratis lichtplan voor uw bedrijfspand</h1>
           <p>
-            Teken je ruimtes in en zie hoeveel armaturen je nodig hebt om aan de norm te voldoen. Je ontvangt het plan met
+            Teken uw ruimtes in en zie hoeveel armaturen u nodig heeft om aan de norm te voldoen. U ontvangt het plan met
             productlijst en een indicatieve offerte van Lampgoedkoop Pro.
           </p>
           <ol className="lp-how">
@@ -51,7 +51,7 @@ export default function Page() {
               levensduur.
             </p>
             <p>
-              De armaturen verdelen we in een regelmatig raster, zodat het licht gelijkmatig valt. Op elke werkplek die je
+              De armaturen verdelen we in een regelmatig raster, zodat het licht gelijkmatig valt. Op elke werkplek die u
               intekent controleren we apart of er genoeg licht valt; zo nodig plaatsen we extra armaturen.
             </p>
             <p>

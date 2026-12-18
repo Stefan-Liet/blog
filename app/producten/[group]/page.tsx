@@ -39,7 +39,7 @@ export default async function Page({ params }: Params) {
           {info && <p>{info.intro}</p>}
           {info?.article && (
             <p className="page-head__link">
-              Eerst uitzoeken wat je nodig hebt? Lees <Link href={`/artikelen/${info.article.slug}/`}>{info.article.title}</Link>.
+              Eerst uitzoeken wat u nodig heeft? Lees <Link href={`/artikelen/${info.article.slug}/`}>{info.article.title}</Link>.
             </p>
           )}
         </div>
@@ -58,7 +58,7 @@ export default async function Page({ params }: Params) {
             caption={`Specificaties en prijzen volgens ${productSource.replace("https://", "")} op ${formatDate(productsFetchedAt)}, omgerekend naar excl. btw. Lighto is het eigen merk van Lampgoedkoop Pro.`}
           />
           <p className="note">
-            Zakelijke staffelprijzen voor grotere aantallen? Die vraag je aan bij Lampgoedkoop Pro.
+            Zakelijke staffelprijzen voor grotere aantallen? Die vraagt u aan bij Lampgoedkoop Pro.
           </p>
         </div>
       </section>

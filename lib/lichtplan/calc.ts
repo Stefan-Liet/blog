@@ -169,7 +169,7 @@ export function calculate(input: ProjectInput): Plan {
       const watt = (tube?.watt ?? 0) * qty;
       const oldKwh = (RETROFIT_OLD_WATT[r.lamp] * qty * t.hours) / 1000;
       const kwh = (watt * t.hours) / 1000;
-      if (!tube) warnings.push(`Geen LED-vervanger gevonden voor ${RETROFIT_LABELS[r.lamp]}; we zoeken er een voor je uit.`);
+      if (!tube) warnings.push(`Geen LED-vervanger gevonden voor ${RETROFIT_LABELS[r.lamp]}; we zoeken er een voor u uit.`);
       if (r.lamp.startsWith("T5") || r.lamp.startsWith("PL")) warnings.push("Controleer het voorschakelapparaat (HF of ombouw naar netspanning); dat bepaalt de juiste LED-uitvoering.");
       if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url });
       rooms.push({

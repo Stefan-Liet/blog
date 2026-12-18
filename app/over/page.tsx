@@ -13,7 +13,7 @@ export default function Page() {
       <header className="page-head">
         <div className="wrap">
           <h1>Over Lampenwijzer</h1>
-          <p>Het platform dat je raadpleegt voordat je verlichting aanschaft.</p>
+          <p>Het platform dat u raadpleegt voordat u verlichting aanschaft.</p>
         </div>
       </header>
       <section className="section" style={{ paddingTop: 0 }}>

@@ -6,7 +6,7 @@ import { PrintButton } from "@/components/lichtplan/PrintButton";
 import { loadPlan } from "@/lib/lichtplan/store";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Je lichtplan", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Uw lichtplan", robots: { index: false, follow: false } };
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const { id } = await params;
@@ -19,7 +19,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <div className="wrap">
           <h1>Lichtplan niet gevonden</h1>
           <p>
-            Deze link klopt niet of is verlopen. Gebruik de link uit je e-mail, of <Link href="/lichtplan/">maak een nieuw lichtplan</Link>.
+            Deze link klopt niet of is verlopen. Gebruik de link uit uw e-mail, of <Link href="/lichtplan/">maak een nieuw lichtplan</Link>.
           </p>
         </div>
       </header>

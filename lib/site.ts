@@ -35,21 +35,21 @@ export const clusters: Cluster[] = [
     title: "Kennisbank",
     short: "Lumen, lux, Kelvin, CRI, IP",
     intro:
-      "De begrippen achter elke lampkeuze, uitgelegd zonder vakjargon en met de getallen die je nodig hebt.",
+      "De begrippen achter elke lampkeuze, uitgelegd zonder vakjargon en met de getallen die u nodig heeft.",
   },
   {
     slug: "vergelijken",
     title: "Verlichting vergelijken",
     short: "LED TL, spots en PL naast elkaar",
     intro:
-      "Productgroepen naast elkaar, op specificaties die je kunt controleren: lumen per watt, levensduur, garantie en compatibiliteit.",
+      "Productgroepen naast elkaar, op specificaties die u kunt controleren: lumen per watt, levensduur, garantie en compatibiliteit.",
   },
   {
     slug: "energie-besparen",
     title: "Energie besparen",
     short: "Verbruik, terugverdientijd, TCO",
     intro:
-      "Wat kost verlichting je bedrijf per jaar, en wanneer heb je een investering in LED terugverdiend.",
+      "Wat kost verlichting uw bedrijf per jaar, en wanneer heeft u een investering in LED terugverdiend.",
   },
 ];
 

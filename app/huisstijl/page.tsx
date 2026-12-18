@@ -75,6 +75,7 @@ export default function Page() {
           <div className="rules">
             <div><h3>Zakelijk en concreet</h3><p>We schrijven voor installateurs, facilitair managers en inkopers. Getallen boven bijvoeglijke naamwoorden.</p></div>
             <div><h3>Eerlijk over eigendom</h3><p>Lampenwijzer is van Lampgoedkoop Pro en zegt dat. Eigen producten zijn herkenbaar als eigen producten.</p></div>
+            <div><h3>Eigen gezicht binnen de familie</h3><p>Letter, kleuren en knoppen delen we met Lampgoedkoop Pro. Lampenwijzer is een kennisplatform, geen webshop: één witte kop zonder menubalk, een oranje lichtlijn bovenaan, het plattegrondraster in de kop, een korte oranje streep boven sectiekoppen en artikelen als redactionele lijst.</p></div>
             <div><h3>Laten zien, niet beweren</h3><p>Calculators, tabellen en metingen in plaats van claims. Beste alleen met een onderbouwde vergelijking.</p></div>
             <div><h3>Eén hoofdactie</h3><p>Oranje markeert de belangrijkste actie op een scherm, zoals het lichtplan of een offerte. Productacties zijn blauw.</p></div>
           </div>
