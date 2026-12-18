@@ -1,6 +1,6 @@
 export const site = {
   name: "Lampenwijzer",
-  url: "https://lampenwijzer.nl",
+  url: "https://www.lampenwijzer.nl",
   tagline: "De juiste verlichting. Een betere keuze.",
   description:
     "Praktisch verlichtingsadvies voor bedrijven: TL en PL vervangen door LED, verlichting per toepassing, kennisbank en besparingscalculators.",
