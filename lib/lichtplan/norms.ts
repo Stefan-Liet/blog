@@ -113,3 +113,19 @@ export const KIND_LABELS: Record<string, string> = {
   lichtlijn: "Lichtlijnen",
   highbay: "Highbays",
 };
+
+/**
+ * Huidige verlichting, om de besparing van een nieuw LED-plan te schatten. eff is het systeemrendement
+ * van het oude armatuur in lumen per watt (lamp, voorschakelapparaat en armatuurverlies samen).
+ * Het oude verbruik = de lichtstroom van het nieuwe plan / eff: zelfde licht, oude techniek.
+ */
+export const CURRENT_SYSTEMS: { key: string; label: string; eff: number | null }[] = [
+  { key: "onbekend", label: "Weet ik niet / nieuwbouw", eff: null },
+  { key: "tl-t8", label: "TL-armaturen T8 (oudere, conventionele)", eff: 48 },
+  { key: "tl-t5", label: "TL-armaturen T5 (HF)", eff: 65 },
+  { key: "hpi", label: "Hal-armaturen (HPI, metaalhalide, SON)", eff: 50 },
+  { key: "halogeen", label: "Halogeen- of gloeilampspots", eff: 12 },
+  { key: "led-oud", label: "Oudere LED (van voor 2018)", eff: 85 },
+];
+
+export const currentSystem = (key?: string) => CURRENT_SYSTEMS.find((c) => c.key === key) ?? CURRENT_SYSTEMS[0];

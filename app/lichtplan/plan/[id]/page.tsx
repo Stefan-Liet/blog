@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlanCanvas } from "@/components/lichtplan/PlanCanvas";
-import { Disclaimer, PlanTotals, Quote, RoomSummary, Warnings } from "@/components/lichtplan/PlanReport";
+import { Disclaimer, EbpNote, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "@/components/lichtplan/PlanReport";
 import { PrintButton } from "@/components/lichtplan/PrintButton";
 import { loadPlan } from "@/lib/lichtplan/store";
 
@@ -38,7 +38,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </header>
       <section className="section lp-section">
         <div className="wrap lp-result">
+          <PrintHeader title={`Lichtplan ${data.company}`} sub={`Indicatief lichtplan · ${date}`} />
           <PlanTotals plan={data.plan} />
+          <EbpNote plan={data.plan} />
           <div className="lp-canvas lp-canvas--result">
             <PlanCanvas input={data.input} mode="view" plan={data.plan} label="Lichtplan: armaturen op de plattegrond" />
           </div>
@@ -47,6 +49,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <h3>Indicatieve offerte</h3>
           <Quote plan={data.plan} />
           <Warnings plan={data.plan} />
+          <Method plan={data.plan} kwhPrice={data.input.settings.kwhPrice} current={data.input.settings.current} />
           <Disclaimer />
         </div>
       </section>

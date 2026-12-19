@@ -56,3 +56,20 @@ export const clusters: Cluster[] = [
 export function clusterBySlug(slug: string) {
   return clusters.find((c) => c.slug === slug);
 }
+
+/**
+ * Kerncijfers van Lampgoedkoop (Lampgoedkoop.nl B.V., Nijmegen), overgenomen van de over-ons-pagina van
+ * gloeilampgoedkoop.nl (december 2026). Pas ze hier aan; ze verschijnen overal waar de TrustBar staat.
+ * Bewust géén reviewscore of keurmerk: Trusted Shops toont het keurmerk nog als niet actief.
+ */
+export const trust = {
+  facts: [
+    { value: "Sinds 2012", label: "specialist in lampen en verlichting" },
+    { value: "237.000+", label: "klanten" },
+    { value: "800.000+", label: "bestellingen geleverd" },
+    { value: "± 2.000", label: "producten op voorraad in Nijmegen" },
+  ],
+  company: "Lampgoedkoop.nl B.V., Nijmegen · KvK 56951795",
+  /** Trusted Shops-ID (X…); zet NEXT_PUBLIC_TRUSTEDSHOPS_ID zodra het keurmerk actief is, dan verschijnt de trustbadge. */
+  trustedShopsId: process.env.NEXT_PUBLIC_TRUSTEDSHOPS_ID ?? "",
+};

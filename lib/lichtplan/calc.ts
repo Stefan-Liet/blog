@@ -8,6 +8,7 @@ import {
   CEILING_MOUNTS,
   RETROFIT_LABELS,
   RETROFIT_OLD_WATT,
+  currentSystem,
   maintenance,
   maxSpacingRatio,
   roomType,
@@ -148,6 +149,9 @@ export function inside(room: Room, w: Workstation) {
 
 export function calculate(input: ProjectInput): Plan {
   const { kwhPrice, kelvin } = input.settings;
+  const oldEff = currentSystem(input.settings.current).eff;
+  // Investering (materiaal excl. btw) van alleen de ruimtes waarvoor we een besparing kunnen berekenen.
+  let investExcl = 0;
   const rooms: RoomResult[] = [];
   const lines = new Map<string, QuoteLine>();
   const addLine = (key: string, line: QuoteLine) => {
@@ -171,10 +175,11 @@ export function calculate(input: ProjectInput): Plan {
       const kwh = (watt * t.hours) / 1000;
       if (!tube) warnings.push(`Geen LED-vervanger gevonden voor ${RETROFIT_LABELS[r.lamp]}; we zoeken er een voor u uit.`);
       if (r.lamp.startsWith("T5") || r.lamp.startsWith("PL")) warnings.push("Controleer het voorschakelapparaat (HF of ombouw naar netspanning); dat bepaalt de juiste LED-uitvoering.");
+      if (tube) investExcl += ((tube.price ?? 0) * qty) / 1.21;
       if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url });
       rooms.push({
         roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "ombouwen", targetLux: t.lux,
-        achievedLux: null, uniformity: null, ugrMax: t.ugr,
+        achievedLux: null, uniformity: null, ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra, ugrOk: null,
         fixture: tube ? { id: tube.sku, name: tube.name, sku: tube.sku, watt: tube.watt ?? 0, lumen: tube.lumen ?? 0, onRequest: false } : null,
         count: qty, positions: [], workstations: [], watt: round(watt), kwhPerYear: round(kwh), costPerYear: round(kwh * kwhPrice),
         oldKwhPerYear: round(oldKwh), warnings,
@@ -191,7 +196,7 @@ export function calculate(input: ProjectInput): Plan {
       warnings.push("Voor deze combinatie van hoogte en plafond hebben we geen standaardarmatuur; we maken een plan op maat.");
       rooms.push({
         roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "nieuw", targetLux: t.lux, achievedLux: null,
-        uniformity: null, ugrMax: t.ugr, fixture: null, count: 0, positions: [], workstations: [], watt: 0, kwhPerYear: 0,
+        uniformity: null, ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra, ugrOk: null, fixture: null, count: 0, positions: [], workstations: [], watt: 0, kwhPerYear: 0,
         costPerYear: 0, oldKwhPerYear: null, warnings,
       });
       continue;
@@ -216,19 +221,27 @@ export function calculate(input: ProjectInput): Plan {
     if (f.lumenEstimated) warnings.push("Lichtstroom van dit armatuur is geschat; de definitieve berekening gebruikt de fotometrische gegevens.");
     const watt = n * f.watt;
     const kwh = (watt * t.hours) / 1000;
+    // Zelfde lichtstroom met de huidige techniek: zo schatten we wat de oude installatie verbruikt.
+    const oldKwh = oldEff ? ((n * f.lumen) / oldEff) * t.hours / 1000 : null;
+    if (oldKwh !== null) investExcl += (n * (f.price ?? f.estimatePrice ?? 0)) / 1.21;
     addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url });
     rooms.push({
       roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "nieuw", targetLux: t.lux,
-      achievedLux: Math.round(l.avg), uniformity: round(l.u0, 2), ugrMax: t.ugr,
+      achievedLux: Math.round(l.avg), uniformity: round(l.u0, 2), ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra,
+      ugrOk: t.ugr >= 22 ? true : f.ugr19,
       fixture: { id: f.id, name: f.name, sku: f.sku, watt: f.watt, lumen: f.lumen, onRequest: f.onRequest },
       count: n, positions: l.positions, workstations: l.ws, watt: round(watt), kwhPerYear: round(kwh),
-      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: null, warnings,
+      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), warnings,
     });
   }
 
   const all = [...lines.values()];
   const priceIncl = all.reduce((s, l) => s + (l.unitPrice ?? 0) * l.qty, 0);
   const retro = rooms.filter((r) => r.oldKwhPerYear !== null);
+  const oldKwh = retro.length ? round(retro.reduce((s, r) => s + (r.oldKwhPerYear ?? 0), 0)) : null;
+  const saved = retro.length ? round(retro.reduce((s, r) => s + Math.max(0, (r.oldKwhPerYear ?? 0) - r.kwhPerYear), 0)) : null;
+  const saving = saved === null ? null : round(saved * kwhPrice);
+  const priceExcl = round(priceIncl / 1.21, 2);
   return {
     version: 1,
     rooms,
@@ -238,11 +251,12 @@ export function calculate(input: ProjectInput): Plan {
       watt: round(rooms.reduce((s, r) => s + r.watt, 0)),
       kwhPerYear: round(rooms.reduce((s, r) => s + r.kwhPerYear, 0)),
       costPerYear: round(rooms.reduce((s, r) => s + r.costPerYear, 0)),
-      savingPerYear: retro.length
-        ? round(retro.reduce((s, r) => s + ((r.oldKwhPerYear ?? 0) - r.kwhPerYear) * kwhPrice, 0))
-        : null,
+      savingPerYear: saving,
+      oldKwhPerYear: oldKwh,
+      kwhSavedPerYear: saved,
+      paybackYears: saving && saving > 0 && investExcl > 0 ? round(investExcl / saving, 1) : null,
       priceIncl: round(priceIncl, 2),
-      priceExcl: round(priceIncl / 1.21, 2),
+      priceExcl,
       hasOnRequest: all.some((l) => l.onRequest || l.unitPrice === null),
     },
   };

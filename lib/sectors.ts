@@ -1,0 +1,354 @@
+import { calculate } from "@/lib/lichtplan/calc";
+import type { Room } from "@/lib/lichtplan/types";
+// Sectorpagina's onder /lichtplan/<sector>/: per type bedrijfsruimte de normeisen, het advies en
+// een voor die ruimte ingestelde lichtplantool. Normwaarden komen uit lib/lichtplan/norms.ts
+// (NEN-EN 12464-1:2021), zodat tekst en rekenmodule nooit uit elkaar lopen.
+import type { ToolPreset } from "@/components/lichtplan/Tool";
+import type { PhotoKey } from "@/lib/images";
+
+export type Sector = {
+  slug: string;
+  /** Titel voor zoekmachines (zonder merknaam; die zet de layout erachter). */
+  title: string;
+  description: string;
+  h1: string;
+  eyebrow: string;
+  intro: string;
+  photo: PhotoKey;
+  /** Ruimtesoorten uit norms.ts die in de normtabel komen. */
+  normKeys: string[];
+  preset: ToolPreset;
+  /** Voorbeeldruimte die de server doorrekent met de echte rekenmodule. */
+  example: { w: number; d: number; text: string };
+  advice: [string, string][];
+  pitfalls: string[];
+  faq: [string, string][];
+  related: { href: string; label: string }[];
+};
+
+export const SECTORS: Sector[] = [
+  {
+    slug: "kantoor",
+    title: "Kantoorverlichting: lichtplan volgens de norm (500 lux, UGR 19)",
+    description:
+      "Lichtplan voor uw kantoor: 500 lux op het bureau, UGR 19 tegen verblinding en Ra 80. Reken gratis uit hoeveel LED-panelen u nodig heeft, met verbruik en terugverdientijd.",
+    h1: "Lichtplan en verlichting voor kantoren",
+    eyebrow: "Kantoorverlichting · NEN-EN 12464-1",
+    intro:
+      "Goede kantoorverlichting geeft genoeg licht op het bureau, verblindt niet op het beeldscherm en verbruikt weinig stroom. De norm is duidelijk; de vraag is hoeveel armaturen uw ruimte nodig heeft en waar ze komen. Dat rekent u hieronder in een paar minuten uit.",
+    photo: "kantoor",
+    normKeys: ["kantoor", "vergaderruimte", "receptie", "kantine", "gang", "sanitair"],
+    preset: {
+      label: "Kantoorruimte",
+      room: { type: "kantoor", ceilingHeight: 2.7, ceilingType: "systeemplafond" },
+      width: 12,
+      depth: 8,
+      kelvin: 4000,
+      current: "tl-t8",
+    },
+    example: { w: 12, d: 8, text: "Een kantoortuin van 12 × 8 meter met een systeemplafond op 2,7 meter, die nu verlicht wordt met oudere TL-armaturen." },
+    advice: [
+      ["LED-panelen 60 × 60 met UGR<19", "In een systeemplafond is een inlegpaneel de eenvoudigste keuze. Kies een paneel met een opaal of microprismatisch afdekscherm en een opgegeven UGR onder 19: dat voorkomt reflecties op beeldschermen."],
+      ["4000 K neutraal wit", "Neutraal wit houdt mensen alert zonder kil te ogen. In vergaderruimtes en de kantine kan 3000 K, maar houd één lichtkleur per ruimte aan."],
+      ["Kleurweergave Ra 80 of hoger", "Ra 80 is het minimum voor kantoren. Voor ruimtes waar kleur telt, zoals ontwerp of drukwerk, kiest u Ra 90."],
+      ["Aanwezigheid en daglicht regelen", "Een aanwezigheidssensor in vergaderruimtes, toiletten en gangen, en daglichtregeling langs de gevel, zorgen dat het licht alleen brandt of vol brandt als het nodig is. Hoeveel dat extra scheelt, hangt af van hoe vaak een ruimte leeg is: een vergaderruimte die de halve dag leeg staat, verbruikt dan ook ongeveer de helft minder."],
+    ],
+    pitfalls: [
+      "Panelen zonder UGR-opgave: goedkoop, maar vaak verblindend bij beeldschermwerk.",
+      "Alleen naar lumen per paneel kijken en het aantal schatten: rond het raster af op uw ruimte, anders ontstaan donkere randen bij de bureaus.",
+      "Gangen en toiletten zonder sensor: daar brandt het licht het langst voor niemand.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig op een kantoor?", "Voor lezen, schrijven en beeldschermwerk vraagt NEN-EN 12464-1 gemiddeld 500 lux op het werkvlak, met een gelijkmatigheid (U0) van minimaal 0,6. Vergaderruimtes ook 500 lux, een receptie 300 lux, een kantine 200 lux en gangen 100 lux."],
+      ["Wat betekent UGR 19?", "UGR is de maat voor verblinding door armaturen. Voor kantoorwerk geldt maximaal 19. Fabrikanten geven de UGR-waarde van een armatuur op; zonder die opgave weet u niet of het paneel geschikt is voor beeldschermwerk."],
+      ["Hoeveel LED-panelen heb ik nodig per m²?", "Als vuistregel ongeveer één paneel van 3.600 lumen per 7 tot 9 m² bij 500 lux en een plafond van 2,7 meter. Het precieze aantal hangt af van de vorm van de ruimte, de plafondhoogte en het paneel; de tool hierboven rekent het voor uw ruimte uit."],
+      ["Is LED in een kantoor verplicht?", "Niet als zodanig. Maar verbruikt uw locatie 50.000 kWh of 25.000 m³ aardgasequivalent per jaar of meer, dan valt u onder de energiebesparingsplicht. U moet dan maatregelen nemen die zich binnen vijf jaar terugverdienen. TL-buizen vervangen door LED staat op de erkende maatregelenlijst (bij meer dan 1.600 branduren per jaar). Daarnaast telt verlichting mee in het energielabel, en kantoren moeten minimaal label C hebben."],
+    ],
+    related: [
+      { href: "/artikelen/ugr-waarde/", label: "UGR-waarde: verblinding uitgelegd" },
+      { href: "/artikelen/nen-en-12464-1/", label: "NEN-EN 12464-1 in begrijpelijke taal" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+    ],
+  },
+  {
+    slug: "magazijn",
+    title: "Magazijnverlichting: lichtplan voor opslag en orderpicking",
+    description:
+      "Lichtplan voor uw magazijn: 150 lux in gangpaden, 300 lux bij orderpicking. Bereken gratis hoeveel LED-highbays u nodig heeft, inclusief verbruik en terugverdientijd.",
+    h1: "Lichtplan en verlichting voor magazijnen",
+    eyebrow: "Magazijnverlichting · highbays en lichtlijnen",
+    intro:
+      "In een magazijn draait de verlichting vaak twee ploegen of langer. Dat maakt het verschil tussen een goed en een matig lichtplan direct zichtbaar op de energierekening. En wie tussen stellingen picken moet, wil geen donkere vakken onderin.",
+    photo: "magazijn",
+    normKeys: ["opslag", "orderpick", "technisch", "gang"],
+    preset: {
+      label: "Magazijnhal",
+      room: { type: "orderpick", ceilingHeight: 8, ceilingType: "open" },
+      width: 40,
+      depth: 25,
+      kelvin: 5000,
+      current: "hpi",
+    },
+    example: { w: 40, d: 25, text: "Een magazijnhal van 40 × 25 meter met een open dakconstructie op 8 meter, met orderpicking, die nu verlicht wordt met HPI-armaturen." },
+    advice: [
+      ["Highbays boven open vloer, lichtlijnen boven gangpaden", "Op open vloer werkt een ronde highbay met brede bundel het best. Tussen hoge stellingen kiest u een lichtlijn of highbay met smalle, langwerpige bundel die het licht tot onder in de stelling brengt."],
+      ["Let op de verticale verlichting", "Bij orderpicking moet het etiket op het onderste vak leesbaar zijn. De norm rekent op de vloer; in de praktijk telt ook het licht op de stellingkant."],
+      ["5000 K en Ra 80 bij picken", "Koel wit licht helpt bij lezen en kleurcodes. Voor pure bulkopslag volstaat Ra 60, waar gepickt wordt kiest u Ra 80."],
+      ["Sensoren per gangpad", "Een highbay met aanwezigheidssensor die terugdimt naar 10 tot 20 procent in een leeg gangpad brandt in een gangpad waar zelden iemand loopt het grootste deel van de tijd gedimd. Dat is in de erkende maatregelenlijst ook een eigen maatregel (GF1)."],
+    ],
+    pitfalls: [
+      "Te weinig armaturen met veel lumen: genoeg lux gemiddeld, maar harde schaduwen tussen de stellingen.",
+      "Armaturen recht boven de stellingen in plaats van boven het gangpad.",
+      "Vergeten dat stof en heftruckverkeer om een hogere IP- en IK-klasse vragen.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een magazijn?", "NEN-EN 12464-1 vraagt 100 lux voor opslagruimtes, 150 lux in bemande gangpaden tussen stellingen en 300 lux bij orderpicking en verzending. Laadperrons en expeditie 150 tot 300 lux."],
+      ["Welke hoogte past bij een highbay?", "Highbays zijn bedoeld voor montagehoogtes vanaf ongeveer 5 meter. Lager dan dat kiest u een lichtlijn of waterdicht armatuur; daarboven bepaalt de bundelbreedte hoeveel u er nodig heeft."],
+      ["Wat bespaart LED in een magazijn?", "Wie overstapt van HPI of SON naar LED-highbays, verbruikt voor dezelfde lichtstroom ongeveer 60 procent minder: HPI haalt als systeem rond de 50 lm/W, een actuele LED-highbay 130 lm/W of meer. Met sensoren in gangpaden wordt dat meer. De tool rekent het uit met uw stroomprijs."],
+    ],
+    related: [
+      { href: "/lichtplan/bedrijfshal/", label: "Lichtplan voor een bedrijfshal" },
+      { href: "/artikelen/lumen-per-watt/", label: "Lumen per watt: zo vergelijkt u armaturen" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+    ],
+  },
+  {
+    slug: "bedrijfshal",
+    title: "Bedrijfshal en productiehal verlichten: lichtplan met LED-highbays",
+    description:
+      "Lichtplan voor uw bedrijfshal of productiehal: 300 lux algemeen, 500 lux bij montage. Reken gratis uit hoeveel LED-highbays u nodig heeft en wat de overstap oplevert.",
+    h1: "Lichtplan voor bedrijfshallen en productie",
+    eyebrow: "Bedrijfshalverlichting · LED-highbays",
+    intro:
+      "Een bedrijfshal is hoog, stoffig en vaak lang in gebruik. Het lichtplan bepaalt hoeveel highbays u ophangt, op welke hoogte en met welke bundel. Dat verschil loopt bij een grote hal snel op tot tientallen armaturen en duizenden euro's stroom per jaar.",
+    photo: "werkplaats",
+    normKeys: ["productiehal", "werkplaats", "fijnwerk", "opslag"],
+    preset: {
+      label: "Productiehal",
+      room: { type: "productiehal", ceilingHeight: 9, ceilingType: "open", environment: "vochtig" },
+      width: 50,
+      depth: 30,
+      kelvin: 5000,
+      current: "hpi",
+    },
+    example: { w: 50, d: 30, text: "Een productiehal van 50 × 30 meter met een open dak op 9 meter, die nu verlicht wordt met HPI-armaturen." },
+    advice: [
+      ["Kies de bundel bij de hoogte", "Tot ongeveer 8 meter werkt een brede bundel (90° tot 120°); daarboven een smallere (60°) zodat het licht de vloer bereikt zonder verlies op de wanden."],
+      ["IP65 en een goede koeling", "Stof, vocht en warmte onder het dak vragen om een gesloten armatuur. Een highbay met IP65 en een ruim koellichaam houdt zijn lichtstroom langer vast."],
+      ["Lokaal extra licht bij precisiewerk", "Voor montage en controle vraagt de norm 500 tot 750 lux op de werkplek. Dat haalt u efficiënter met werkplekverlichting dan door de hele hal op dat niveau te brengen."],
+      ["Denk aan noodverlichting", "Vluchtroutes en de uitgangen moeten bij stroomuitval verlicht blijven. Neem dat mee in hetzelfde plan, zodat de armaturen niet botsen met kraanbanen en sprinklers."],
+    ],
+    pitfalls: [
+      "Een paar zeer krachtige highbays op grote afstand: genoeg lux gemiddeld, maar een slechte gelijkmatigheid.",
+      "Geen rekening houden met kraanbanen, leidingen en lichtstraten in het dak.",
+      "Armaturen zonder dimbare driver: daardoor vervalt later de mogelijkheid om sensoren toe te voegen.",
+    ],
+    faq: [
+      ["Hoeveel lux heeft een productiehal nodig?", "Voor algemeen werk in een productiehal vraagt NEN-EN 12464-1 300 lux, met een gelijkmatigheid van 0,6 en Ra 80. Grof werk kan met 200 lux, fijn werk en montage vragen 500 tot 750 lux op de werkplek."],
+      ["Hoeveel watt highbay heb ik nodig?", "Dat hangt af van de hoogte en het oppervlak. Als vuistregel zit u bij 300 lux en 8 tot 10 meter hoogte op ongeveer 4 tot 6 watt per m² met moderne LED-highbays. De tool rekent het exacte aantal uit."],
+      ["Kan ik mijn oude HPI-armaturen ombouwen naar LED?", "Dat kan met een LED-retrofitlamp, maar u verliest dan veel van het rendement en de garantie op het armatuur. Bij een hal kiest u bijna altijd voor nieuwe LED-highbays."],
+    ],
+    related: [
+      { href: "/lichtplan/magazijn/", label: "Lichtplan voor een magazijn" },
+      { href: "/lichtplan/werkplaats/", label: "Lichtplan voor een werkplaats" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+    ],
+  },
+  {
+    slug: "werkplaats",
+    title: "Werkplaatsverlichting: lichtplan voor garage en werkplaats",
+    description:
+      "Lichtplan voor uw werkplaats of garage: 300 tot 500 lux, fijn werk 750 lux, IP65 en Ra 80. Reken gratis uit hoeveel LED-armaturen u nodig heeft.",
+    h1: "Lichtplan voor werkplaatsen en garages",
+    eyebrow: "Werkplaatsverlichting · IP65 en goede kleurweergave",
+    intro:
+      "In een werkplaats moet u details zien, kleuren goed kunnen beoordelen en mag stof of vocht de verlichting niet stilleggen. Het lichtplan zorgt voor genoeg licht op de werkbank en geen schaduw onder de auto of machine.",
+    photo: "werkplaats",
+    normKeys: ["werkplaats", "fijnwerk", "technisch", "opslag"],
+    preset: {
+      label: "Werkplaats",
+      room: { type: "werkplaats", ceilingHeight: 4.5, ceilingType: "beton", environment: "vochtig" },
+      width: 15,
+      depth: 10,
+      kelvin: 5000,
+      current: "tl-t8",
+    },
+    example: { w: 15, d: 10, text: "Een werkplaats van 15 × 10 meter met een betonplafond op 4,5 meter, die nu verlicht wordt met oudere TL-armaturen." },
+    advice: [
+      ["Waterdichte lichtlijnen of armaturen", "Een waterdicht armatuur (IP65) of een lichtlijn met gesloten kap is bestand tegen stof, olienevel en schoonmaak. Onder 5 meter is dat meestal beter dan een highbay."],
+      ["Ra 80, of 90 bij spuitwerk", "Voor algemeen werk is Ra 80 genoeg. Wie lakt, spuit of kleuren beoordeelt, kiest Ra 90 of hoger en 5000 tot 6500 K."],
+      ["Extra licht bij de werkbank", "Werkplekken waar gemeten, gemonteerd of gecontroleerd wordt, krijgen 500 tot 750 lux. Teken ze in de tool in, dan controleren we het licht daar apart."],
+      ["Flikkervrij bij draaiende machines", "Goedkope drivers kunnen stroboscopisch flikkeren, waardoor een draaiende as stil lijkt te staan. Kies een armatuur met flikkervrije driver."],
+    ],
+    pitfalls: [
+      "Een paar losse TL-armaturen boven de werkbank en verder niets: harde contrasten en vermoeide ogen.",
+      "Armaturen zonder IP-klasse in een stoffige of vochtige ruimte.",
+      "Te warm licht (3000 K) waardoor kleuren en details slecht te beoordelen zijn.",
+    ],
+    faq: [
+      ["Hoeveel lux heeft een werkplaats nodig?", "NEN-EN 12464-1 vraagt 300 lux voor algemeen werk in een werkplaats en 500 lux op de werkplek. Bij fijn werk, montage en controle 500 tot 750 lux. Een autogarage: 300 lux algemeen, 500 lux bij reparatie."],
+      ["Welke lichtkleur is het best voor een werkplaats?", "4000 K tot 5000 K. Koeler licht helpt bij detailwerk; bij spuitwerk en kleurbeoordeling 5000 tot 6500 K met Ra 90."],
+      ["Lichtlijn of highbay?", "Tot ongeveer 5 meter hoogte een lichtlijn of waterdicht armatuur, daarboven een highbay. De tool kiest automatisch wat past bij uw plafondhoogte."],
+    ],
+    related: [
+      { href: "/artikelen/werkplaatsverlichting/", label: "Werkplaatsverlichting: de complete gids" },
+      { href: "/lichtplan/bedrijfshal/", label: "Lichtplan voor een bedrijfshal" },
+      { href: "/artikelen/nen-en-12464-1/", label: "NEN-EN 12464-1 in begrijpelijke taal" },
+    ],
+  },
+  {
+    slug: "school",
+    title: "Schoolverlichting: lichtplan voor klaslokalen en trainingsruimtes",
+    description:
+      "Lichtplan voor scholen en trainingsruimtes: 300 tot 500 lux, UGR 19, goede verticale verlichting op het bord. Reken gratis uit hoeveel LED-armaturen een lokaal nodig heeft.",
+    h1: "Lichtplan voor scholen en trainingsruimtes",
+    eyebrow: "Schoolverlichting · klaslokaal en training",
+    intro:
+      "Leerlingen kijken afwisselend naar hun schrift, een scherm en het bord. Dat vraagt licht dat gelijkmatig is, niet verblindt en ook verticaal goed zit. Veel scholen hangen nog vol TL, waardoor de overstap naar LED zich snel terugverdient.",
+    photo: "tekentafel",
+    normKeys: ["klaslokaal", "vergaderruimte", "gang", "kantine", "sanitair"],
+    preset: {
+      label: "Klaslokaal",
+      room: { type: "klaslokaal", ceilingHeight: 3, ceilingType: "systeemplafond" },
+      width: 8,
+      depth: 7,
+      kelvin: 4000,
+      current: "tl-t8",
+    },
+    example: { w: 8, d: 7, text: "Een klaslokaal van 8 × 7 meter met een systeemplafond op 3 meter, dat nu verlicht wordt met oudere TL-armaturen." },
+    advice: [
+      ["UGR<19 en geen spiegelingen op het digibord", "Kies panelen of lichtlijnen met een opgegeven UGR onder 19 en houd de armaturen weg van de schijnwerperpositie boven het digibord."],
+      ["Aparte bordverlichting", "Een asymmetrisch armatuur boven het bord verlicht het verticale vlak gelijkmatig zonder de leerlingen te verblinden."],
+      ["Daglichtregeling langs de ramen", "In lokalen met veel glas dimt de rij armaturen langs de gevel automatisch terug. Dat scheelt verbruik en houdt het lichtniveau constant."],
+      ["4000 K, eventueel dynamisch", "Neutraal wit is de standaard. Sommige scholen kiezen tunable white dat 's ochtends koeler en 's middags warmer is; dat vraagt een duurder systeem."],
+    ],
+    pitfalls: [
+      "Panelen zonder UGR-opgave in een lokaal met veel schermwerk.",
+      "Het bord vergeten: horizontaal is het licht prima, maar op het bord valt te weinig.",
+      "Geen aanwezigheidsdetectie in lokalen die een deel van de dag leeg staan.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een klaslokaal?", "NEN-EN 12464-1 vraagt 300 lux in klaslokalen van basis- en voortgezet onderwijs, en 500 lux voor avondlessen, volwassenenonderwijs, practicum en ruimtes waar veel met beeldschermen wordt gewerkt. Onze tool rekent met 500 lux, zodat het lokaal voor elk gebruik voldoet."],
+      ["Wat kost LED-verlichting voor een school?", "Dat hangt af van het aantal lokalen en het type armatuur. Reken één lokaal door in de tool hierboven; het resultaat geeft het aantal armaturen, het verbruik en de terugverdientijd."],
+      ["Moet een school LED-verlichting nemen?", "Dat hangt af van het verbruik. Verbruikt de schoollocatie 50.000 kWh of 25.000 m³ aardgasequivalent per jaar of meer, dan geldt de energiebesparingsplicht. Maatregelen die zich binnen vijf jaar terugverdienen zijn dan verplicht. Bij TL-buizen die meer dan 1.600 uur per jaar branden is vervanging door LED een erkende maatregel."],
+    ],
+    related: [
+      { href: "/artikelen/ugr-waarde/", label: "UGR-waarde: verblinding uitgelegd" },
+      { href: "/lichtplan/kantoor/", label: "Lichtplan voor een kantoor" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+    ],
+  },
+  {
+    slug: "winkel",
+    title: "Winkelverlichting: lichtplan voor uw verkoopruimte",
+    description:
+      "Lichtplan voor uw winkel: 300 lux algemeen, 500 lux bij de kassa, Ra 80 of hoger. Bereken gratis de basisverlichting en zie wat de overstap naar LED oplevert.",
+    h1: "Lichtplan voor winkels en showrooms",
+    eyebrow: "Winkelverlichting · basis en accent",
+    intro:
+      "In een winkel verkoopt het licht mee. Een goed lichtplan begint met gelijkmatige basisverlichting en zet daarna producten in de spotlight. De basis rekent u hieronder uit; accentverlichting stemt u daarna af met onze specialist.",
+    photo: "winkel",
+    normKeys: ["winkel", "receptie", "opslag", "sanitair"],
+    preset: {
+      label: "Verkoopruimte",
+      room: { type: "winkel", ceilingHeight: 3, ceilingType: "gips" },
+      width: 15,
+      depth: 10,
+      kelvin: 3000,
+      current: "halogeen",
+    },
+    example: { w: 15, d: 10, text: "Een winkel van 15 × 10 meter met een gipsplafond op 3 meter, die nu verlicht wordt met halogeenspots." },
+    advice: [
+      ["Eerst de basis, dan accenten", "Basisverlichting zorgt voor 300 lux door de hele winkel. Spots en railverlichting zetten daar bovenop de presentatie in de schijnwerpers, met drie tot vijf keer zoveel licht op het product."],
+      ["Kleurweergave Ra 90 bij kleding en vers", "Hoe beter de kleurweergave, hoe natuurlijker het product. Voor mode, cosmetica en versproducten is Ra 90 de standaard."],
+      ["Lichtkleur bij uw formule", "3000 K voelt warm en luxe, 4000 K fris en zakelijk. Houd de lichtkleur van basis- en accentverlichting gelijk."],
+      ["Halogeen vervangen loont het snelst", "Halogeenspots verbruiken voor hetzelfde licht vijf tot tien keer zoveel als LED en geven veel warmte, wat de airco weer moet afvoeren."],
+    ],
+    pitfalls: [
+      "Alleen spots en geen basisverlichting: een onrustig beeld met donkere gangpaden.",
+      "Verschillende lichtkleuren door elkaar.",
+      "Spots die recht in de ogen van klanten schijnen bij de kassa of paskamer.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een winkel?", "NEN-EN 12464-1 vraagt 300 lux in kleine verkoopruimtes en 500 lux bij de kassa. Grote winkels en supermarkten werken vaak met 500 lux algemeen. Op uitgelichte producten komt daar accentverlichting bovenop."],
+      ["Welke lichtkleur is het best voor een winkel?", "Dat hangt af van uw producten en formule. Mode en interieur kiezen vaak 3000 K, elektronica en doe-het-zelf 4000 K. Belangrijker dan de lichtkleur is een hoge kleurweergave."],
+      ["Rekent de tool ook accentverlichting uit?", "Nee, de tool rekent de basisverlichting volgens de norm. De accentverlichting stemt onze specialist met u af bij de definitieve offerte."],
+    ],
+    related: [
+      { href: "/artikelen/lumen-en-lux/", label: "Lumen en lux uitgelegd" },
+      { href: "/artikelen/lumen-per-watt/", label: "Lumen per watt: zo vergelijkt u armaturen" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+    ],
+  },
+  {
+    slug: "parkeergarage",
+    title: "Parkeergarage verlichten: lichtplan met LED en sensoren",
+    description:
+      "Lichtplan voor uw parkeergarage of laaddock: 75 lux op rijbanen en parkeervakken, meer bij in- en uitritten. Reken gratis uit hoeveel waterdichte LED-armaturen u nodig heeft.",
+    h1: "Lichtplan voor parkeergarages en laaddocks",
+    eyebrow: "Parkeergarageverlichting · IP65 en sensoren",
+    intro:
+      "In een parkeergarage brandt het licht dag en nacht, terwijl er meestal niemand is. Daarom levert juist hier de combinatie van LED en sensoren veel op. Het lichtplan zorgt dat rijbanen, vakken en voetgangersroutes overal veilig verlicht zijn.",
+    photo: "magazijn",
+    normKeys: ["parkeergarage", "gang", "technisch"],
+    preset: {
+      label: "Parkeerlaag",
+      room: { type: "parkeergarage", ceilingHeight: 2.8, ceilingType: "beton", environment: "vochtig" },
+      width: 40,
+      depth: 30,
+      kelvin: 4000,
+      current: "tl-t8",
+    },
+    example: { w: 40, d: 30, text: "Een parkeerlaag van 40 × 30 meter met een betonplafond op 2,8 meter, die nu verlicht wordt met oudere TL-armaturen." },
+    advice: [
+      ["Waterdichte armaturen langs de rijbanen", "Een waterdicht LED-armatuur (IP65, IK08 of hoger) boven de rijbaan verlicht ook de koppen van de parkeervakken. Plaats ze in de lengterichting van de rijbaan."],
+      ["Sensoren met terugdimmen", "Armaturen die terugdimmen naar 10 tot 30 procent als er niemand is, en volledig opkomen bij een auto of voetganger, besparen extra in alle uren dat er niemand rijdt of loopt. Hoeveel, hangt af van de bezetting van uw garage."],
+      ["In- en uitritten extra licht", "Overdag is de overgang van buiten naar binnen groot. Bij in- en uitritten vraagt de norm daarom overdag meer licht (300 lux) dan 's nachts (75 lux)."],
+      ["Noodverlichting op vluchtroutes", "Trappenhuizen, voetgangersroutes en uitgangen hebben noodverlichting en vluchtwegaanduiding nodig. Neem die mee in hetzelfde plan."],
+    ],
+    pitfalls: [
+      "Armaturen dwars boven de parkeervakken, waardoor auto's schaduw geven op de rijbaan.",
+      "Geen sensoren: het licht brandt 8.760 uur per jaar op vol vermogen.",
+      "Armaturen met een lage IK-klasse op plekken waar busjes met een dakrek rijden.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een parkeergarage?", "NEN-EN 12464-1 vraagt 75 lux op rijbanen en parkeervakken, 300 lux overdag bij in- en uitritten (75 lux 's nachts) en 300 lux bij kassa's en betaalautomaten."],
+      ["Wat levert LED met sensoren op in een parkeergarage?", "Ten opzichte van oudere TL-armaturen (ca. 48 lm/W als systeem) verbruikt LED van 130 lm/W voor hetzelfde licht ongeveer 60 procent minder. Met sensoren die terugdimmen als er niemand is, bespaart u daarbovenop in alle lege uren. De tool rekent de LED-besparing voor uw garage uit."],
+      ["Is LED in een parkeergarage verplicht?", "Valt de locatie onder de energiebesparingsplicht (vanaf 50.000 kWh of 25.000 m³ aardgasequivalent per jaar), dan moet u maatregelen nemen die zich binnen vijf jaar terugverdienen. In een garage waar de verlichting dag en nacht brandt, haalt LED met aanwezigheidsdetectie die grens vaak ruim. Reken het voor uw eigen garage na met de tool hierboven."],
+    ],
+    related: [
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+      { href: "/artikelen/led-buis-of-nieuw-armatuur/", label: "LED-buis of nieuw armatuur?" },
+      { href: "/lichtplan/magazijn/", label: "Lichtplan voor een magazijn" },
+    ],
+  },
+];
+
+export const sectorBySlug = (slug: string) => SECTORS.find((s) => s.slug === slug);
+
+/** Rekent de voorbeeldruimte door met dezelfde module als de tool, zodat de getallen op de pagina kloppen. */
+export function sectorExample(s: Sector) {
+  const room: Room = {
+    id: "voorbeeld",
+    name: s.preset.label,
+    type: s.preset.room.type,
+    x: 1,
+    y: 1,
+    w: s.example.w,
+    h: s.example.d,
+    ceilingHeight: s.preset.room.ceilingHeight ?? 3,
+    ceilingType: s.preset.room.ceilingType ?? "systeemplafond",
+    environment: s.preset.room.environment ?? "normaal",
+    preference: "auto",
+    mode: "nieuw",
+  };
+  const plan = calculate({
+    version: 1,
+    canvas: { width: s.example.w + 2, height: s.example.d + 2 },
+    background: null,
+    settings: { kwhPrice: 0.25, kelvin: s.preset.kelvin ?? 4000, current: s.preset.current },
+    rooms: [room],
+    workstations: [],
+  });
+  return { plan, r: plan.rooms[0] };
+}

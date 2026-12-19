@@ -17,6 +17,7 @@ type Props = {
   plan?: Plan | null;
   blurPlan?: boolean;
   label?: string;
+  roomDefaults?: RoomDefaults;
 };
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -25,17 +26,20 @@ type Drag = { kind: "move" | "resize"; id: string; what: "room" | "ws"; ox: numb
 const snap = (v: number) => Math.round(v * 10) / 10;
 const uid = (p: string) => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
-export function newRoom(r: Rect, index: number): Room {
+export type RoomDefaults = Partial<Pick<Room, "type" | "ceilingHeight" | "ceilingType" | "environment" | "preference">>;
+
+export function newRoom(r: Rect, index: number, defaults: RoomDefaults = {}): Room {
   return {
     id: uid("r"),
     name: `Ruimte ${index}`,
     type: "kantoor",
-    ...r,
     ceilingHeight: 2.7,
     ceilingType: "systeemplafond",
     environment: "normaal",
     preference: "auto",
     mode: "nieuw",
+    ...defaults,
+    ...r,
   };
 }
 
@@ -43,7 +47,7 @@ export function newWorkstation(r: Rect, index: number): Workstation {
   return { id: uid("w"), label: `Werkplek ${index}`, ...r };
 }
 
-export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange, plan, blurPlan, label }: Props) {
+export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange, plan, blurPlan, label, roomDefaults }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [draft, setDraft] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const drag = useRef<Drag | null>(null);
@@ -117,7 +121,7 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
     setDraft(null);
     if (mode === "room") {
       if (w < 0.5 || h < 0.5) return;
-      const room = newRoom({ x, y, w: snap(w), h: snap(h) }, input.rooms.length + 1);
+      const room = newRoom({ x, y, w: snap(w), h: snap(h) }, input.rooms.length + 1, roomDefaults);
       onChange({ ...input, rooms: [...input.rooms, room] });
       onSelect?.(room.id);
     } else {

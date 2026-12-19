@@ -9,6 +9,9 @@ import { getArticles } from "@/lib/content";
 import { clusters, site } from "@/lib/site";
 import { PromoBlock } from "@/components/Promo";
 import { promosFor } from "@/lib/promos";
+import { SECTORS, sectorBySlug, sectorExample } from "@/lib/sectors";
+import { TrustBar } from "@/components/TrustBar";
+import { WhitepaperCta } from "@/components/WhitepaperCta";
 
 export const revalidate = 86400;
 
@@ -34,14 +37,15 @@ const STEPS = [
   ["Ontvang plan en offerte", "Aantal en plaats van de armaturen, lux per ruimte en per werkplek, verbruik en een offerte excl. btw."],
 ];
 
-const SPACES: { title: string; lux: string; text: string; photo: PhotoKey }[] = [
-  { title: "Kantoor", lux: "500 lx", text: "Beeldschermwerk zonder verblinding, UGR onder 19.", photo: "kantoor" },
-  { title: "Magazijn", lux: "150 – 300 lx", text: "Highbays tussen de stellingen, ook bij 10 meter hoogte.", photo: "magazijn" },
-  { title: "Werkplaats", lux: "300 – 500 lx", text: "Gelijkmatig licht op de werkbank, goede kleurweergave.", photo: "werkplaats" },
-  { title: "Winkel", lux: "300 lx", text: "Algemeen licht plus accent op de schappen.", photo: "winkel" },
+const SPACES: { title: string; lux: string; text: string; photo: PhotoKey; slug: string }[] = [
+  { title: "Kantoor", lux: "500 lx", text: "Beeldschermwerk zonder verblinding, UGR onder 19.", photo: "kantoor", slug: "kantoor" },
+  { title: "Magazijn", lux: "150 – 300 lx", text: "Highbays tussen de stellingen, ook bij 10 meter hoogte.", photo: "magazijn", slug: "magazijn" },
+  { title: "Werkplaats", lux: "300 – 500 lx", text: "Gelijkmatig licht op de werkbank, goede kleurweergave.", photo: "werkplaats", slug: "werkplaats" },
+  { title: "Winkel", lux: "300 lx", text: "Algemeen licht plus accent op de schappen.", photo: "winkel", slug: "winkel" },
 ];
 
 export default function Home() {
+  const heroEx = sectorExample(sectorBySlug("kantoor")!);
   const posts = getArticles().slice(0, 6);
   const picks = featuredPerGroup();
   const homePromo = promosFor("home")[0];
@@ -70,9 +74,9 @@ export default function Home() {
               <span className="hero__result-label">Voorbeeld · kantoor 12 × 8 m</span>
               <dl>
                 <div><dt>Norm</dt><dd>500 lx</dd></div>
-                <div><dt>Berekend</dt><dd>512 lx</dd></div>
-                <div><dt>Armaturen</dt><dd>25 × LED-paneel</dd></div>
-                <div><dt>Verbruik</dt><dd>0,8 kW</dd></div>
+                <div><dt>Berekend</dt><dd>{heroEx.r?.achievedLux} lx</dd></div>
+                <div><dt>Armaturen</dt><dd>{heroEx.r?.count} × LED-paneel</dd></div>
+                <div><dt>Vermogen</dt><dd>{((heroEx.r?.watt ?? 0) / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 2 })} kW</dd></div>
               </dl>
             </figcaption>
           </figure>
@@ -106,7 +110,7 @@ export default function Home() {
           </div>
           <div className="spaces">
             {SPACES.map((s) => (
-              <Link key={s.title} className="space" href="/lichtplan/">
+              <Link key={s.title} className="space" href={`/lichtplan/${s.slug}/`}>
                 <Image src={photos[s.photo].src} alt={photos[s.photo].alt} width={photos[s.photo].width} height={photos[s.photo].height} sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 300px" />
                 <span className="space__body">
                   <span className="space__title">{s.title}</span>
@@ -117,8 +121,22 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="sector-links">
+            Ook voor:{" "}
+            {SECTORS.filter((x) => !SPACES.some((sp) => sp.slug === x.slug)).map((x, i, a) => (
+              <span key={x.slug}><Link href={`/lichtplan/${x.slug}/`}>{x.slug}</Link>{i < a.length - 1 ? ", " : ""}</span>
+            ))}
+          </p>
         </div>
       </section>
+
+      <section className="section">
+        <div className="wrap">
+          <TrustBar />
+        </div>
+      </section>
+
+      <WhitepaperCta />
 
       <section className="section">
         <div className="wrap calc-band">

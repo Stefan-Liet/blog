@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Checklist verlichting &amp; energiebesparingsplicht 2027</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-400.woff2) format("woff2"); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-600.woff2) format("woff2"); }
+  @page { size: A4; margin: 0; }
+  :root { --amber: #f6931d; --amber-soft: #fff3e3; --ink: #14181b; --ink2: #3b444b; --muted: #66727a; --line: #dfe3e6; --steel: #f2f4f5; --slate: #1f272d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Poppins, system-ui, sans-serif; color: var(--ink2); font-size: 9.2pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 17mm 18mm 22mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { color: var(--ink); font-weight: 600; line-height: 1.2; margin: 0; }
+  h2 { font-size: 19pt; margin-bottom: 4mm; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 3mm; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 7.6pt; font-weight: 600; color: var(--amber); margin-bottom: 2mm; }
+  .lead { font-size: 11pt; color: var(--ink2); }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  .foot img { height: 4mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; }
+  th { text-align: left; font-weight: 600; color: var(--ink); background: var(--steel); padding: 1.6mm 2.5mm; }
+  td { padding: 1.5mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .check { list-style: none; padding: 0; margin: 0 0 4mm; }
+  .check li { position: relative; padding: 1.2mm 0 1.2mm 8mm; border-bottom: 1px solid var(--line); }
+  .check li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 3.6mm; height: 3.6mm; border: 1.3px solid var(--ink); border-radius: .8mm; }
+  .box { background: var(--amber-soft); border-left: 3px solid var(--amber); padding: 3mm 4.5mm; border-radius: 1mm; margin: 3.5mm 0; }
+  .box p:last-child { margin: 0; }
+  .note { font-size: 8pt; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .kpi { background: var(--steel); border-radius: 2mm; padding: 3mm 4mm; }
+  .kpi b { display: block; font-size: 14pt; color: var(--ink); font-weight: 600; line-height: 1.1; }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 600; background: var(--amber-soft); color: #9a5200; border-radius: 9pt; padding: 0 2mm; margin-left: 1mm; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 4mm 12mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--amber); color: #fff; font-weight: 600; display: grid; place-items: center; font-size: 9pt; }
+  .steps b { color: var(--ink); }
+  .form td { height: 8.6mm; }
+  /* Cover */
+  .cover { background: var(--slate); color: #e9edf0; padding: 22mm 20mm; }
+  .cover .logo { height: 11mm; }
+  .cover h1 { color: #fff; font-size: 31pt; margin: 38mm 0 6mm; max-width: 150mm; }
+  .cover h1 span { color: var(--amber); }
+  .cover .lead { color: #c9d1d6; font-size: 12pt; max-width: 140mm; }
+  .cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 22mm; display: flex; justify-content: space-between; font-size: 8.4pt; color: #9aa6ad; border-top: 1px solid #39444c; padding-top: 5mm; }
+  .cover .stripe { position: absolute; right: -30mm; top: 95mm; width: 140mm; height: 140mm; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(246,147,29,.45), rgba(246,147,29,0) 65%); }
+  .toc { list-style: none; padding: 0; margin: 10mm 0 0; max-width: 125mm; }
+  .toc li { display: flex; gap: 4mm; padding: 1.4mm 0; border-bottom: 1px solid #39444c; font-size: 9.4pt; color: #dfe5e9; }
+  .toc li span { color: var(--amber); font-weight: 600; width: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. Omslag -->
+<section class="page cover">
+  <img class="logo" src="lampenwijzer-logo-inverse.svg" alt="Lampenwijzer.nl">
+  <div class="stripe"></div>
+  <h1>Checklist verlichting &amp; <span>energiebesparingsplicht 2027</span></h1>
+  <p class="lead">Valt u eronder, welke verlichtingsmaatregelen moet u nemen en wat meldt u vóór 1 december 2027? Een praktische gids voor facility managers, ondernemers en installateurs.</p>
+  <ol class="toc">
+    <li><span>1</span>Valt u onder de energiebesparingsplicht?</li>
+    <li><span>2</span>Erkende maatregelen voor verlichting</li>
+    <li><span>3</span>Wat er in 2027 verandert</li>
+    <li><span>4</span>De informatieplicht in vijf stappen</li>
+    <li><span>5</span>Inventarisatieformulier verlichting</li>
+    <li><span>6</span>Rekenvoorbeeld en de afweging ledbuis of armatuur</li>
+    <li><span>7</span>Tijdlijn en bronnen</li>
+  </ol>
+  <div class="meta"><span>Lampenwijzer.nl · kennisplatform van Lampgoedkoop Pro</span><span>Stand van zaken: 19 december 2026</span></div>
+</section>
+
+<!-- 2. Valt u eronder -->
+<section class="page">
+  <p class="eyebrow">Stap 1</p>
+  <h2>Valt u onder de energiebesparingsplicht?</h2>
+  <p class="lead">De plicht geldt per locatie, niet per bedrijf. Kijk naar het verbruik van het laatste representatieve jaar.</p>
+  <div class="grid2">
+    <div class="kpi"><b>≥ 50.000 kWh</b>elektriciteit per jaar per locatie</div>
+    <div class="kpi"><b>≥ 25.000 m³</b>aardgasequivalent per jaar per locatie</div>
+  </div>
+  <p style="margin-top:4mm">Haalt u één van beide grenzen, dan moet u <b>alle energiebesparende maatregelen nemen die zich binnen vijf jaar terugverdienen</b>, en elke vier jaar rapporteren welke maatregelen u heeft genomen (de informatieplicht).</p>
+
+  <h3>Checklist</h3>
+  <ul class="check">
+    <li>Ik heb per locatie het elektriciteitsverbruik van het laatste volledige jaar opgezocht (jaarafrekening of maandfacturen).</li>
+    <li>Ik heb per locatie het gasverbruik (of het equivalent voor warmte) opgezocht.</li>
+    <li>Ik heb doorverkochte energie en brandstof voor voertuigen die het terrein verlaten niet meegeteld.</li>
+    <li>Ik weet wie op deze locatie de activiteiten uitvoert (gebruiker) en wie eigenaar is van het gebouw.</li>
+    <li>Ik heb gecontroleerd of een uitzondering geldt (zie hieronder).</li>
+    <li>Ik heb vastgesteld of de locatie boven de grens van de onderzoeksplicht ligt.</li>
+  </ul>
+
+  <h3>Wie is verantwoordelijk?</h3>
+  <p>Op één locatie kunnen twee partijen verantwoordelijk zijn. De organisatie die de activiteiten uitvoert, is verantwoordelijk voor maatregelen aan installaties en processen. De gebouweigenaar is verantwoordelijk voor maatregelen aan het gebouw. Verlichting valt onder de gebouwmaatregelen. Maak hierover afspraken in het huurcontract.</p>
+
+  <h3>Uitzonderingen</h3>
+  <table>
+    <tr><td>Locaties die alleen zelf opgewekte duurzame energie gebruiken</td><td>Vrijstaande gebouwen kleiner dan 50 m²</td></tr>
+    <tr><td>Woonfuncties en bouwwerken die geen gebouw zijn</td><td>Gebouwen die voor sloop zijn onteigend</td></tr>
+    <tr><td>Logiesgebouwen die minder dan 4 maanden per jaar in gebruik zijn</td><td>Gebouwen die maximaal 2 jaar worden gebruikt (wel melden)</td></tr>
+  </table>
+
+  <div class="box">
+    <p><b>Onderzoeksplicht.</b> Verbruikt een locatie meer dan 10 miljoen kWh of 170.000 m³ aardgasequivalent per jaar, en valt de activiteit onder de aangewezen sectoren, dan geldt een energiebesparingsonderzoek in plaats van de maatregelenlijst voor processen en installaties. Gebouwmaatregelen, zoals verlichting, blijven onder de informatieplicht vallen.</p>
+  </div>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 2</span></div>
+</section>
+
+<!-- 3. Maatregelen -->
+<section class="page">
+  <p class="eyebrow">Stap 2</p>
+  <h2>Erkende maatregelen voor verlichting</h2>
+  <p class="lead">De erkende maatregelenlijst (EML) noemt per activiteit de maatregelen die zich binnen vijf jaar terugverdienen. Voor elke maatregel die op u van toepassing is, voert u hem uit of neemt u een gelijkwaardig alternatief.</p>
+  <table>
+    <thead><tr><th style="width:12mm">Code</th><th>Maatregel</th><th style="width:58mm">Wanneer verplicht</th></tr></thead>
+    <tr><td><b>GF1</b></td><td>Pas een regeling toe op de verlichting, zodat deze buiten gebruikstijden niet onnodig brandt</td><td>Altijd (zelfstandig moment). Aanwezigheidsdetectie, tijdschakeling of centraal uit. In vochtige ruimten IP44/IP54.</td></tr>
+    <tr><td><b>GF2</b></td><td>Vervang TL8-buizen door ledbuizen (ook T12)</td><td>Bij meer dan 1.600 branduren per jaar, als de armaturen geschikt zijn voor ledbuizen.</td></tr>
+    <tr><td><b>GF3</b></td><td>Vervang TL5-fluorescentiebuizen door ledbuizen</td><td>Bij meer dan 6.100 branduren per jaar of bij grootschalige vervanging.</td></tr>
+    <tr><td><b>GF4</b></td><td>Vervang gloei-, halogeen- en spaarlampen door ledlampen</td><td>Bij meer dan 600 branduren per jaar, één-op-één.</td></tr>
+    <tr><td><b>GF5</b></td><td>Vervang gasontladingslampen door ledlampen</td><td>Bij meer dan 1.000 branduren per jaar.</td></tr>
+    <tr><td><b>GF7</b></td><td>Vervang spots met spaarlampen door ledspots</td><td>Zie de maatregelpagina bij RVO.</td></tr>
+    <tr><td><b>GF15</b></td><td>Vervang noodverlichting (vluchtwegaanduiding) met TL8 of spaarlampen door LED</td><td>Zie de maatregelpagina bij RVO.</td></tr>
+    <tr><td><b>GG1</b></td><td>Vervang buitenarmaturen met TL-buizen door ledarmaturen</td><td>Op een natuurlijk moment, zoals renovatie of vervanging.</td></tr>
+    <tr><td><b>FG1</b></td><td>Plaats een tijdklok samen met een daglichtregeling (terreinverlichting)</td><td>Voor verlichting van terreinen en parkeerplaatsen.</td></tr>
+    <tr><td><b>FG4/FG5</b></td><td>Vervang terreinverlichting (op mast of zonder mast) door LED</td><td>Zie de maatregelpagina's bij RVO.</td></tr>
+  </table>
+
+  <h3>Checklist</h3>
+  <ul class="check">
+    <li>Ik weet per ruimte welke lichtbron er hangt: TL8, TL5, halogeen, spaarlamp, gasontlading of LED.</li>
+    <li>Ik weet per ruimte hoeveel uur per jaar de verlichting brandt (zie formulier op pagina 6).</li>
+    <li>Voor TL8-armaturen heb ik gecontroleerd of ze geschikt zijn voor ledbuizen (voorschakelapparaat).</li>
+    <li>In ruimten die niet continu bezet zijn (toiletten, gangen, opslag, vergaderruimten) zit aanwezigheidsdetectie of een tijdschakeling.</li>
+    <li>De buiten- en terreinverlichting staat op een tijdklok met daglichtregeling.</li>
+  </ul>
+  <p class="note">Bron: RVO, erkende maatregelenlijsten en de maatregelpagina's GF1 t/m GF15, GG1, FG1. De EML wordt in 2027 vernieuwd; controleer de actuele lijst voordat u meldt.</p>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 3</span></div>
+</section>
+
+<!-- 4. 2027 -->
+<section class="page">
+  <p class="eyebrow">Stap 3</p>
+  <h2>Wat er in 2027 verandert</h2>
+  <p class="lead">Een deel staat vast, een deel is nog een voorstel. We geven per punt de status.</p>
+  <table>
+    <thead><tr><th>Wijziging</th><th style="width:34mm">Wanneer</th><th style="width:24mm">Status</th></tr></thead>
+    <tr><td><b>Deadline informatieplicht.</b> Uiterlijk dan meldt u opnieuw welke maatregelen u heeft genomen. Ook de onderzoeksplicht heeft deze deadline.</td><td>1 december 2027</td><td>Vast</td></tr>
+    <tr><td><b>Nieuwe erkende maatregelenlijst.</b> RVO publiceert eerst een concept en daarna de definitieve lijst in de Staatscourant.</td><td>Concept januari, definitief rond mei 2027</td><td>Verwacht</td></tr>
+    <tr><td><b>Nieuw meldportaal</b> bij RVO.</td><td>Rond april 2027</td><td>Verwacht</td></tr>
+    <tr><td><b>Terugverdientijd van vijf naar zeven jaar.</b> Meer maatregelen worden verplicht. Voor verlichting betekent dit dat ook duurdere oplossingen, zoals complete armaturen met sensoren, sneller onder de plicht vallen.</td><td>Beoogd 1 juli 2027</td><td>Voorstel</td></tr>
+    <tr><td><b>Huurders melden zelf.</b> Bij kleine, niet-industriële activiteiten (zoals winkels en kantoren) gaat de informatieplicht voor activiteitsmaatregelen van de verhuurder naar de huurder.</td><td>Beoogd 1 juli 2027</td><td>Voorstel</td></tr>
+    <tr><td><b>Onderzoeksplicht alleen voor aangewezen activiteiten.</b> Onder meer distributiecentra, ziekenhuizen en sport en recreatie vallen dan onder de maatregelenlijst en de informatieplicht.</td><td>Beoogd 1 juli 2027</td><td>Voorstel</td></tr>
+    <tr><td><b>Grenzen blijven gelijk.</b> Een eerder plan om de elektriciteitsgrens naar 100.000 kWh te verhogen is geschrapt.</td><td>-</td><td>Bevestigd</td></tr>
+  </table>
+  <div class="box">
+    <p><b>Wat betekent dit voor verlichting?</b> TL-verlichting die veel uren per jaar brandt, valt al onder de verplichte maatregelen (GF2, GF3). Daarbij komt dat T5- en T8-buizen mogen sinds 24 augustus 2023 niet meer op de Europese markt worden gebracht, zodat vervanging bij een defect steeds lastiger wordt. Neem de overstap mee in uw melding van 2027 in plaats van haar uit te stellen.</p>
+  </div>
+  <h3>Over de energie-investeringsaftrek (EIA)</h3>
+  <p>Op de Energielijst 2026 staat geen aparte code voor LED-verlichting in bedrijfsgebouwen. Efficiënte verlichting kan alleen meetellen in de algemene codes voor bestaande of nieuwe gebouwen, en daar moet de terugverdientijd tussen 5 en 25 jaar liggen. Een LED-overstap die zich sneller terugverdient, komt daar dus meestal niet voor in aanmerking. De Energielijst 2027 was bij het schrijven nog niet gepubliceerd.</p>
+  <h3>Kantoren: energielabel C</h3>
+  <p>Sinds 1 januari 2023 moeten kantoren minimaal energielabel C hebben. Verlichting telt mee in de berekening van het label van een utiliteitsgebouw, dus LED en aanwezigheidsdetectie helpen ook daarbij.</p>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 4</span></div>
+</section>
+
+<!-- 5. Informatieplicht -->
+<section class="page">
+  <p class="eyebrow">Stap 4</p>
+  <h2>De informatieplicht in vijf stappen</h2>
+  <p class="lead">Reken op enkele weken doorlooptijd, vooral als u meerdere locaties heeft of eerst offertes moet opvragen. Begin ruim vóór 1 december 2027.</p>
+  <ol class="steps">
+    <li><b>Regel eHerkenning.</b> U heeft eHerkenning niveau 2+ nodig met een machtiging voor RVO-diensten. Vraagt u dit pas aan in november, dan loopt u risico.</li>
+    <li><b>Verzamel het verbruik.</b> Per locatie de jaarafrekening of maandfacturen voor elektriciteit en gas. U voert deze gegevens in bij de melding.</li>
+    <li><b>Inventariseer de verlichting.</b> Gebruik het formulier op de volgende pagina: per ruimte de lichtbron, het aantal, het vermogen en de branduren. Zo ziet u direct welke erkende maatregelen gelden.</li>
+    <li><b>Neem de maatregelen, of plan ze.</b> Voor elke maatregel meldt u: uitgevoerd, niet uitgevoerd of een alternatief. Een plan met besparing en terugverdientijd helpt bij de interne besluitvorming. Met de gratis lichtplan-tool op lampenwijzer.nl rekent u dat per ruimte door.</li>
+    <li><b>Meld via het eLoket van RVO.</b> Heeft u meer dan vijf locaties, dan kunt u een XML-bestand uploaden met maximaal 100 locaties per bestand. Bewaar uw onderbouwing: de omgevingsdienst kan om aanvulling vragen.</li>
+  </ol>
+  <h3>Toezicht en handhaving</h3>
+  <p>Meestal is de gemeente het bevoegd gezag; de omgevingsdienst houdt namens haar toezicht. Die haalt de meldingen op bij RVO en kan om correctie of aanvulling vragen. Wordt een overtreding niet opgelost, dan kan na een waarschuwing een last onder dwangsom volgen.</p>
+  <div class="box">
+    <p><b>Tip voor meerdere locaties.</b> Leg per locatie één verantwoordelijke vast en gebruik voor alle panden hetzelfde inventarisatieformulier. Dat maakt de XML-upload en latere controles een stuk eenvoudiger.</p>
+  </div>
+  <h3>Checklist</h3>
+  <ul class="check">
+    <li>eHerkenning niveau 2+ met machtiging voor RVO is geregeld.</li>
+    <li>Verbruiksgegevens per locatie liggen klaar.</li>
+    <li>De verlichting is per ruimte geïnventariseerd.</li>
+    <li>Voor elke erkende maatregel is bekend: uitgevoerd, gepland of alternatief.</li>
+    <li>De melding is gedaan en de onderbouwing is bewaard.</li>
+  </ul>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 5</span></div>
+</section>
+
+<!-- 6. Formulier -->
+<section class="page">
+  <p class="eyebrow">Stap 5</p>
+  <h2>Inventarisatieformulier verlichting</h2>
+  <p>Eén regel per ruimte. Vul bij vermogen het vermogen per armatuur in, inclusief voorschakelapparaat als u dat weet. Branduren per jaar = uren per dag × dagen per jaar.</p>
+  <table class="form">
+    <thead><tr><th>Ruimte</th><th style="width:30mm">Lichtbron</th><th style="width:16mm">Aantal</th><th style="width:18mm">Watt / st.</th><th style="width:20mm">Branduren</th><th style="width:18mm">Sensor?</th><th style="width:22mm">Maatregel</th></tr></thead>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <h3>Zo bepaalt u de maatregel</h3>
+  <table>
+    <tr><td>TL8 / T12 en meer dan 1.600 uur</td><td><b>GF2</b></td><td>Halogeen, gloei- of spaarlamp en meer dan 600 uur</td><td><b>GF4</b></td></tr>
+    <tr><td>TL5 en meer dan 6.100 uur</td><td><b>GF3</b></td><td>Gasontlading (HPI, SON) en meer dan 1.000 uur</td><td><b>GF5</b></td></tr>
+    <tr><td>Geen sensor of tijdschakeling</td><td><b>GF1</b></td><td>Buiten- of terreinverlichting zonder tijdklok</td><td><b>FG1</b></td></tr>
+  </table>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 6</span></div>
+</section>
+
+<!-- 7. Rekenvoorbeeld -->
+<section class="page">
+  <p class="eyebrow">Stap 6</p>
+  <h2>Rekenvoorbeeld: TL8 naar LED</h2>
+  <p class="lead">Een magazijn met 100 TL8-armaturen die 2.500 uur per jaar branden. Zo rekent u de besparing en de terugverdientijd uit.</p>
+  <table>
+    <thead><tr><th>Uitgangspunt</th><th style="width:60mm">Waarde</th></tr></thead>
+    <tr><td>Vermogen per armatuur, 1 × 58 W TL8 met conventioneel voorschakelapparaat (aanname)</td><td>70 W</td></tr>
+    <tr><td>Vermogen LED bij gelijke lichtopbrengst (TL-systeem ca. 48 lm/W, LED 130 lm/W)</td><td>70 × 48 ÷ 130 ≈ 26 W</td></tr>
+    <tr><td>Branduren per jaar</td><td>2.500 uur</td></tr>
+    <tr><td>Stroomprijs excl. btw (aanname, vul uw eigen tarief in)</td><td>€ 0,25 per kWh</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="kpi"><b>17.500 kWh</b>verbruik nu: 100 × 70 W × 2.500 uur</div>
+    <div class="kpi"><b>6.500 kWh</b>verbruik met LED: 100 × 26 W × 2.500 uur</div>
+    <div class="kpi"><b>11.000 kWh</b>besparing per jaar</div>
+    <div class="kpi"><b>€ 2.750</b>besparing per jaar bij € 0,25 per kWh</div>
+  </div>
+  <h3>Terugverdientijd</h3>
+  <p>Terugverdientijd = investering ÷ besparing per jaar. Stel dat de investering in materiaal en montage samen <b>€ X</b> is, dan is de terugverdientijd X ÷ 2.750 jaar. Blijft die onder vijf jaar (of zeven jaar als het voorstel voor 2027 doorgaat), dan is de maatregel verplicht. De wettelijke toets rekent met vaste energieprijzen uit de Omgevingsregeling; voor uw eigen besluit is uw werkelijke tarief realistischer.</p>
+  <div class="box"><p>De lichtplan-tool op <b>lampenwijzer.nl/lichtplan</b> rekent dit per ruimte voor u uit, met lux volgens NEN-EN 12464-1, het aantal armaturen, de besparing en de terugverdientijd op basis van actuele prijzen.</p></div>
+
+  <h3>Ledbuis of nieuw armatuur?</h3>
+  <table>
+    <thead><tr><th></th><th>Ledbuis in bestaand armatuur</th><th>Nieuw LED-armatuur</th></tr></thead>
+    <tr><td><b>Investering</b></td><td>Laag</td><td>Hoger</td></tr>
+    <tr><td><b>Lichtkwaliteit</b></td><td>Afhankelijk van het oude armatuur (reflector, verblinding)</td><td>Ontworpen voor LED; lage UGR mogelijk</td></tr>
+    <tr><td><b>Sensoren en dimmen</b></td><td>Beperkt</td><td>Vaak ingebouwd of eenvoudig toe te voegen (GF1)</td></tr>
+    <tr><td><b>Geschikt als</b></td><td>Armaturen in goede staat, lichtniveau voldoet</td><td>Armaturen verouderd, lichtniveau of verblinding voldoet niet</td></tr>
+  </table>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 7</span></div>
+</section>
+
+<!-- 8. Tijdlijn en bronnen -->
+<section class="page">
+  <p class="eyebrow">Stap 7</p>
+  <h2>Tijdlijn en bronnen</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Datum</th><th>Gebeurtenis</th></tr></thead>
+    <tr><td>24 augustus 2023</td><td>T5- en T8-fluorescentiebuizen mogen niet meer op de EU-markt worden gebracht (RoHS). Voorraad mag nog worden verkocht.</td></tr>
+    <tr><td>1 december 2023</td><td>Vorige deadline informatieplicht. Te laat? Meld zo snel mogelijk.</td></tr>
+    <tr><td>januari 2027</td><td>Concept erkende maatregelenlijst 2027 <span class="tag">verwacht</span></td></tr>
+    <tr><td>april 2027</td><td>Nieuw meldportaal RVO <span class="tag">verwacht</span></td></tr>
+    <tr><td>mei 2027</td><td>Definitieve EML in de Staatscourant <span class="tag">verwacht</span></td></tr>
+    <tr><td>1 juli 2027</td><td>Terugverdientijd naar zeven jaar; huurders melden zelf <span class="tag">voorstel</span></td></tr>
+    <tr><td>1 december 2027</td><td>Uiterste datum informatieplicht en onderzoeksplicht</td></tr>
+  </table>
+  <h3>Bronnen</h3>
+  <table class="note">
+    <tr><td>RVO, Over de energiebesparingsplicht</td><td>rvo.nl/onderwerpen/energiebesparingsplicht</td></tr>
+    <tr><td>RVO, Informatieplicht energiebesparing</td><td>rvo.nl/onderwerpen/energiebesparingsplicht/informatieplicht-energiebesparing</td></tr>
+    <tr><td>RVO, Erkende maatregelenlijsten</td><td>rvo.nl/onderwerpen/energiebesparingsplicht/eml</td></tr>
+    <tr><td>RVO, maatregelpagina's GF1 t/m GF5</td><td>rvo.nl/energiemaatregelen/gf1 (enz.)</td></tr>
+    <tr><td>IPLO, Ontwikkelingen energiebesparingsplicht 2027</td><td>iplo.nl/thema/energiebesparing</td></tr>
+    <tr><td>Voorhang ontwerpbesluit, 1 september 2026</td><td>eerstekamer.nl</td></tr>
+    <tr><td>Gedelegeerde Richtlijn (EU) 2022/284 (RoHS, TL-buizen)</td><td>eur-lex.europa.eu</td></tr>
+    <tr><td>RVO, Energielijst 2026 (EIA)</td><td>rvo.nl/eia</td></tr>
+    <tr><td>RVO, Energielabel C kantoren</td><td>rvo.nl/onderwerpen/energielabel-c-kantoren</td></tr>
+  </table>
+  <div class="box" style="margin-top:5mm">
+    <p style="font-size:11pt;color:var(--ink)"><b>Hulp nodig bij uw overstap?</b></p>
+    <p>Maak gratis een lichtplan op <b>lampenwijzer.nl/lichtplan</b>: teken uw ruimten, en u krijgt direct het aantal armaturen, de besparing, de terugverdientijd en een indicatieve offerte. Of mail uw vraag naar <b>stefan@lampgoedkoop.nl</b>.</p>
+  </div>
+  <p class="note" style="margin-top:4mm">Deze checklist is met zorg samengesteld op basis van openbare bronnen, met de stand van zaken op 19 december 2026. Het is geen juridisch advies. Regels en de erkende maatregelenlijst kunnen wijzigen; controleer altijd de actuele informatie bij RVO. Lampenwijzer.nl is het kennisplatform van Lampgoedkoop Pro, onderdeel van Lampgoedkoop.nl B.V., Nijmegen (KvK 56951795).</p>
+  <div class="foot"><img src="lampenwijzer-logo-default.svg" alt=""><span>Checklist verlichting &amp; energiebesparingsplicht 2027 · 8</span></div>
+</section>
+
+</body>
+</html>

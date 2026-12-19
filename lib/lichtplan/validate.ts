@@ -54,6 +54,7 @@ export function sanitizeInput(raw: unknown): ProjectInput | null {
     settings: {
       kwhPrice: n(r.settings?.kwhPrice, 0, 2, 0.25),
       kelvin: ([3000, 4000, 5000, 6500] as const).find((k) => k === Number(r.settings?.kelvin)) ?? 4000,
+      current: (["onbekend", "tl-t8", "tl-t5", "hpi", "halogeen", "led-oud"] as const).find((c) => c === r.settings?.current) ?? "onbekend",
     },
     rooms,
     workstations,

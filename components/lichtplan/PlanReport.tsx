@@ -1,8 +1,13 @@
+import Link from "next/link";
+import { Mark } from "@/components/Logo";
+import { CURRENT_SYSTEMS, maintenance } from "@/lib/lichtplan/norms";
 import type { Plan } from "@/lib/lichtplan/types";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const eur0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
+const dec1 = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dec2 = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function PlanTotals({ plan }: { plan: Plan }) {
   const t = plan.totals;
@@ -11,8 +16,67 @@ export function PlanTotals({ plan }: { plan: Plan }) {
       <div><dt>Armaturen en lampen</dt><dd>{num.format(t.fixtures)}</dd></div>
       <div><dt>Totaal vermogen</dt><dd>{num.format(t.watt)} W</dd></div>
       <div><dt>Stroomkosten per jaar</dt><dd>{eur0.format(t.costPerYear)}</dd></div>
-      {t.savingPerYear !== null && <div><dt>Besparing door ombouw</dt><dd>{eur0.format(t.savingPerYear)} per jaar</dd></div>}
+      {t.savingPerYear !== null && t.savingPerYear > 0 && <div><dt>Besparing per jaar</dt><dd>{eur0.format(t.savingPerYear)}<small> · {num.format(t.kwhSavedPerYear ?? 0)} kWh</small></dd></div>}
+      {t.paybackYears != null && <div><dt>Terugverdientijd</dt><dd>{dec1.format(t.paybackYears)} jaar</dd></div>}
     </dl>
+  );
+}
+
+/** Koppeling met de energiebesparingsplicht: LED met een terugverdientijd tot 5 jaar is daar een verplichte maatregel. */
+export function EbpNote({ plan }: { plan: Plan }) {
+  const y = plan.totals.paybackYears;
+  if (y == null) return null;
+  return (
+    <p className={`lp-ebp${y <= 5 ? " is-ok" : ""}`}>
+      {y <= 5 ? (
+        <>
+          <strong>Terugverdientijd binnen 5 jaar.</strong> Valt uw bedrijf onder de{" "}
+          <Link href="/energiebesparingsplicht/">energiebesparingsplicht</Link>, dan is deze overstap een maatregel die u moet nemen.
+        </>
+      ) : (
+        <>
+          De terugverdientijd is langer dan 5 jaar. Lees bij de <Link href="/energiebesparingsplicht/">energiebesparingsplicht</Link> wanneer
+          verlichting toch verplicht is.
+        </>
+      )}
+    </p>
+  );
+}
+
+/** Kop die alleen in de PDF (afdruk) verschijnt. */
+export function PrintHeader({ title, sub }: { title: string; sub?: string }) {
+  const date = new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <div className="print-only lp-print-head">
+      <div className="lp-print-head__brand">
+        <Mark size={36} />
+        <span>Lampenwijzer<span className="logo__tld">.nl</span></span>
+      </div>
+      <div>
+        <strong>{title}</strong>
+        <span>{sub ?? `Indicatief lichtplan · ${date}`}</span>
+      </div>
+    </div>
+  );
+}
+
+/** De uitgangspunten van de berekening: wat een lichtadviseur of installateur wil kunnen controleren. */
+export function Method({ plan, kwhPrice, current }: { plan: Plan; kwhPrice?: number; current?: string }) {
+  const cur = CURRENT_SYSTEMS.find((c) => c.key === current);
+  return (
+    <details className="lp-method" open>
+      <summary>Uitgangspunten van de berekening</summary>
+      <ul>
+        <li><strong>Norm:</strong> NEN-EN 12464-1:2021, verlichting van werkplekken binnen. Per ruimte de eisen voor verlichtingssterkte (Ēm), gelijkmatigheid (U0), verblinding (UGR) en kleurweergave (Ra).</li>
+        <li><strong>Methode:</strong> lumenmethode voor het aantal armaturen, regelmatig raster met maximale onderlinge afstand van 1,0 tot 1,5 × de nuttige hoogte, en een puntberekening (direct licht) voor gelijkmatigheid en werkplekken.</li>
+        <li><strong>Rekenraster:</strong> op werkvlakhoogte (0,75 m kantoor, 0,85 m werkplaats, vloer bij opslag en verkeersruimtes), met een randzone van 0,5 m.</li>
+        <li><strong>Onderhoudsfactor:</strong> {dec2.format(maintenance(false))} voor schone ruimtes, {dec2.format(maintenance(true))} voor werkplaatsen, productie en parkeergarages.</li>
+        <li><strong>Reflecties:</strong> 70/50/20 (plafond/wand/vloer) in kantoren, 50/30/20 in industriële ruimtes.</li>
+        <li><strong>Verbruik:</strong> branduren per ruimtesoort (bijvoorbeeld 2.500 uur voor kantoor, 3.500 uur voor orderpicking){kwhPrice ? `, stroomprijs € ${dec2.format(kwhPrice)} per kWh excl. btw` : ""}.</li>
+        {cur?.eff && <li><strong>Besparing:</strong> vergeleken met de huidige verlichting ({cur.label.toLowerCase()}, circa {cur.eff} lm/W inclusief voorschakelapparaat en armatuur) bij dezelfde hoeveelheid licht.</li>}
+        {plan.totals.paybackYears != null && <li><strong>Terugverdientijd:</strong> materiaalkosten excl. btw gedeeld door de besparing per jaar, zonder installatiekosten.</li>}
+      </ul>
+    </details>
   );
 }
 
@@ -36,7 +100,12 @@ export function RoomSummary({ plan, detail }: { plan: Plan; detail: boolean }) {
                 <br />
                 <span className="lp-muted">{r.typeLabel}, {num.format(r.area)} m²</span>
               </td>
-              <td>{r.targetLux} lux</td>
+              <td>
+                {r.targetLux} lux
+                {detail && r.u0Target != null && (
+                  <span className="lp-muted lp-norm"><br />U0 ≥ {dec2.format(r.u0Target)} · UGR ≤ {r.ugrMax} · Ra ≥ {r.raMin}</span>
+                )}
+              </td>
               <td>
                 {r.mode === "ombouwen" ? (
                   <>Ombouw: {r.count} LED-lampen</>
@@ -44,6 +113,12 @@ export function RoomSummary({ plan, detail }: { plan: Plan; detail: boolean }) {
                   <>
                     <span className={r.achievedLux >= r.targetLux ? "lp-ok" : "lp-low"}>{r.achievedLux >= r.targetLux ? "✓" : "!"}</span>{" "}
                     {detail ? `${r.achievedLux} lux, ${r.count} stuks` : "voldoet aan de norm"}
+                    {detail && r.uniformity != null && (
+                      <span className="lp-muted lp-norm">
+                        <br />U0 {dec2.format(r.uniformity)}
+                        {r.ugrOk != null && <> · {r.ugrOk ? `UGR ≤ ${r.ugrMax} ✓` : "UGR hoger dan 19"}</>}
+                      </span>
+                    )}
                   </>
                 ) : (
                   "maatwerk"

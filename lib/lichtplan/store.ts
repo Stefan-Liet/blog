@@ -62,3 +62,12 @@ export async function loadPlan(id: string, token: string): Promise<StoredPlan | 
     return null;
   }
 }
+
+export async function saveDownload(args: { lead: Lead; document: string; role: string; locations: string; source: string }) {
+  return rpc<{ id: string }>("submit_download", {
+    p_lead: args.lead,
+    p_document: args.document,
+    p_meta: { role: args.role, locations: args.locations },
+    p_source: args.source.slice(0, 300),
+  });
+}

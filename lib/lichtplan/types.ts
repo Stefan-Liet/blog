@@ -4,6 +4,7 @@ export type CeilingType = "systeemplafond" | "gips" | "beton" | "open";
 export type Environment = "normaal" | "vochtig";
 export type FixtureKind = "paneel" | "downlight" | "waterdicht" | "lichtlijn" | "highbay";
 export type Preference = "auto" | FixtureKind;
+export type CurrentSystem = "onbekend" | "tl-t8" | "tl-t5" | "hpi" | "halogeen" | "led-oud";
 export type RetrofitLamp = "T8-60" | "T8-120" | "T8-150" | "T5-55" | "T5-85" | "T5-115" | "T5-145" | "PL-C" | "PL-L";
 
 export type Room = {
@@ -28,7 +29,7 @@ export type ProjectInput = {
   version: 1;
   canvas: { width: number; height: number };
   background?: { widthPx: number; heightPx: number; pxPerM: number } | null;
-  settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500 };
+  settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500; current?: CurrentSystem };
   rooms: Room[];
   workstations: Workstation[];
 };
@@ -70,6 +71,10 @@ export type RoomResult = {
   achievedLux: number | null;
   uniformity: number | null;
   ugrMax: number;
+  /** Normeisen en uitkomst voor gelijkmatigheid, verblinding en kleurweergave (sinds versie 2 van de rapportage). */
+  u0Target?: number;
+  raMin?: number;
+  ugrOk?: boolean | null;
   fixture: { id: string; name: string; sku: string | null; watt: number; lumen: number; onRequest: boolean } | null;
   count: number;
   positions: PlacedFixture[];
@@ -100,6 +105,11 @@ export type Plan = {
     kwhPerYear: number;
     costPerYear: number;
     savingPerYear: number | null;
+    /** Verbruik van de huidige verlichting, als de bezoeker die heeft opgegeven. */
+    oldKwhPerYear?: number | null;
+    kwhSavedPerYear?: number | null;
+    /** Terugverdientijd in jaren op basis van de materiaalkosten excl. btw. */
+    paybackYears?: number | null;
     priceIncl: number;
     priceExcl: number;
     hasOnRequest: boolean;

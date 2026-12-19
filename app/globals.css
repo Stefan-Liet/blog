@@ -446,6 +446,12 @@ a:hover { text-decoration-thickness: 2px; }
   .lp-totals dt { color: var(--muted); }
   .plan-svg { max-height: none; }
   .lp-table tr, .lp-canvas { break-inside: avoid; }
+  /* Alleen het rapport afdrukken: alle andere blokken op de pagina vallen weg. */
+  body:has(.lp-result) main > *:not(:has(.lp-result)), .sticky-cta, .sticky-cta-spacer, .lp-result__head, .lp-lock { display: none !important; }
+  .print-only { display: flex !important; }
+  .lp-method { break-inside: avoid; }
+  .lp-method summary { list-style: none; }
+  @page { margin: 14mm; }
 }
 
 /* ---------- Reclameblokken Lampgoedkoop Pro ---------- */
@@ -613,3 +619,94 @@ a:hover { text-decoration-thickness: 2px; }
   .nav .logo svg { width: 24px; height: 24px; }
   .nav .nav__cta { padding: 0 0.7rem; }
 }
+
+/* Lichtplan-rapport: printkop, uitgangspunten en energiebesparingsplicht */
+.print-only { display: none; }
+.lp-print-head { justify-content: space-between; align-items: center; gap: var(--space-3); border-bottom: 3px solid var(--amber); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
+.lp-print-head__brand { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; color: var(--ink); }
+.lp-print-head > div:last-child { display: grid; text-align: right; font-size: var(--step--1); color: var(--muted); }
+.lp-print-head > div:last-child strong { color: var(--ink); font-size: var(--step-0); }
+.lp-totals dd small { font-size: var(--step--1); font-weight: 400; opacity: 0.8; }
+.lp-norm { font-size: var(--step--1); }
+.lp-ebp { margin: var(--space-2) 0 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--line); background: var(--steel); font-size: var(--step--1); }
+.lp-ebp.is-ok { border-left-color: var(--success); background: #eef7f0; }
+.lp-method { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); font-size: var(--step--1); }
+.lp-method summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.lp-method ul { margin: var(--space-2) 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--muted); }
+.lp-start--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-card--quick { border-color: var(--amber); box-shadow: inset 0 3px 0 var(--amber); }
+@media (max-width: 960px) { .lp-start--3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Vertrouwensblok met kerncijfers */
+.trustbar { border: 1px solid var(--line); border-radius: var(--radius-2); background: #fff; padding: var(--space-3) var(--space-4); }
+.trustbar dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.trustbar dt { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); color: var(--ink); line-height: 1.1; }
+.trustbar dd { margin: 0.2rem 0 0; color: var(--muted); font-size: var(--step--1); }
+.trustbar__lead { margin: 0 0 var(--space-2); font-size: var(--step--1); color: var(--ink-2); font-weight: 600; }
+.trustbar__company { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--muted); }
+.trustbar--compact { border: 0; background: none; padding: 0; margin-top: var(--space-4); }
+.trustbar--compact dl { grid-template-columns: repeat(4, max-content); gap: var(--space-2) var(--space-5); }
+.trustbar--compact dt { font-size: var(--step-1); }
+@media (max-width: 760px) {
+  .trustbar dl, .trustbar--compact dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Sectorpagina's */
+nav.crumbs { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: var(--space-2); }
+nav.crumbs a { color: var(--muted); }
+.example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0; }
+.example div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); }
+.example dt { font-size: var(--step--1); color: var(--muted); }
+.example dd { margin: 0.15rem 0 0; font-weight: 600; color: var(--ink); }
+.advice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.advice > div { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--amber); border-radius: var(--radius-2); padding: var(--space-3) var(--space-4); }
+.advice h3 { font-size: var(--step-1); margin: 0 0 var(--space-1); }
+.advice p { margin: 0; color: var(--ink-2); }
+.pitfalls__head { margin-top: var(--space-5); }
+.pitfalls { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--ink-2); max-width: 75ch; }
+.related { margin-top: var(--space-6); }
+.related h2 { font-size: var(--step-2); }
+.related ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.related a { display: block; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-2); text-decoration: none; font-weight: 600; color: var(--ink); }
+.related a:hover { border-color: var(--amber); }
+.eyebrow--inverse { color: var(--amber); }
+@media (max-width: 960px) { .advice, .example, .related ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Check energiebesparingsplicht */
+.ebp { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2); padding: var(--space-4); }
+.ebp__step { font-size: var(--step-0); margin: 0 0 var(--space-2); }
+.ebp__step:not(:first-child) { margin-top: var(--space-4); }
+.ebp .calc__input select { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 0.65rem 0.75rem; }
+.ebp__result { display: grid; gap: var(--space-2); background: var(--steel); border-radius: var(--radius-2); padding: var(--space-4); }
+.ebp__verdict { font-family: var(--font-display, inherit); font-size: var(--step-2); font-weight: 700; line-height: 1.2; margin: 0; color: var(--ink); }
+.ebp__verdict.is-yes { color: var(--amber-ink, #b45f00); }
+.ebp__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.timeline { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
+.timeline li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.timeline time { font-weight: 700; color: var(--ink); }
+.timeline .tag { display: inline-block; font-size: var(--step--1); background: var(--steel); border-radius: 999px; padding: 0 .5rem; margin-left: .4rem; color: var(--muted); }
+.sources { font-size: var(--step--1); color: var(--muted); }
+.sources a { color: var(--muted); word-break: break-word; }
+@media (max-width: 960px) { .ebp { grid-template-columns: minmax(0, 1fr); } .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Whitepaper */
+.wp-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.wp-contents { display: grid; gap: .45rem; padding-left: 1.3rem; margin: var(--space-2) 0 var(--space-4); }
+.wp-contents li::marker { color: var(--amber); font-weight: 700; }
+.lp-lead select { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--surface); }
+.wp-done { display: grid; gap: var(--space-2); justify-items: start; }
+@media (max-width: 960px) { .wp-grid { grid-template-columns: minmax(0, 1fr); } }
+.sector-links { margin-top: var(--space-3); color: var(--muted); }
+.sector-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-2); }
+.sector-grid a { display: grid; gap: .15rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-2); text-decoration: none; color: var(--ink); background: var(--surface); }
+.sector-grid a:hover { border-color: var(--amber); }
+.sector-grid span { font-size: var(--step--1); color: var(--muted); }
+.wp-band h2 { max-width: 24ch; font-size: var(--step-2); hyphens: manual; overflow-wrap: normal; }
+.page-head h1.h1--long { max-width: 26ch; font-size: var(--step-3); }
+.ebp .calc__field, .ebp .calc__input { min-width: 0; }
+.ebp .calc__input select { width: 100%; text-overflow: ellipsis; }
+@media (max-width: 560px) { .ebp .calc__fields { grid-template-columns: minmax(0, 1fr); } .ebp { padding: var(--space-3); } }
+.ebp__result { min-width: 0; }
+.ebp__actions .btn { white-space: normal; text-align: center; }
+@media (max-width: 560px) { .ebp__actions { flex-direction: column; align-items: stretch; } .ebp__result { padding: var(--space-3); } }
+.wp-grid .trustbar--compact dl { grid-template-columns: repeat(2, max-content); }

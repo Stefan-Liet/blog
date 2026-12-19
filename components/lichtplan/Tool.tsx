@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calculate, inside } from "@/lib/lichtplan/calc";
-import { CEILING_LABELS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
+import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
 import type { Plan, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
-import { type Mode, PlanCanvas, newRoom } from "./PlanCanvas";
-import { Disclaimer, PlanTotals, Quote, RoomSummary, Warnings } from "./PlanReport";
+import { type Mode, PlanCanvas, type RoomDefaults, newRoom } from "./PlanCanvas";
+import { Disclaimer, EbpNote, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "./PlanReport";
 
 type Step = "start" | "schaal" | "tekenen" | "resultaat";
 type Bg = { url: string; widthPx: number; heightPx: number };
@@ -39,7 +39,17 @@ async function readImage(file: File): Promise<Bg> {
   return { url: c.toDataURL("image/jpeg", 0.82), widthPx: c.width, heightPx: c.height };
 }
 
-export function LichtplanTool() {
+/** Voorinstelling voor een sectorpagina: ruimtesoort, plafond en een voorbeeldmaat. */
+export type ToolPreset = {
+  label: string;
+  room: RoomDefaults & { type: string };
+  width: number;
+  depth: number;
+  kelvin?: 3000 | 4000 | 5000 | 6500;
+  current?: ProjectInput["settings"]["current"];
+};
+
+export function LichtplanTool({ preset }: { preset?: ToolPreset } = {}) {
   const [step, setStep] = useState<Step>("start");
   const [input, setInput] = useState<ProjectInput>(emptyInput());
   const [bg, setBg] = useState<Bg | null>(null);
@@ -99,6 +109,15 @@ export function LichtplanTool() {
 
       {step === "start" && (
         <Start
+          preset={preset}
+          onQuick={(w, d) => {
+            setBg(null);
+            const base = emptyInput(Math.max(w + 2, 10), Math.max(d + 2, 8));
+            const room = newRoom({ x: 1, y: 1, w, h: d }, 1, preset?.room);
+            room.name = preset?.label ?? room.name;
+            setInput({ ...base, settings: { ...base.settings, kelvin: preset?.kelvin ?? 4000, current: preset?.current ?? "onbekend" }, rooms: [room] });
+            go("tekenen");
+          }}
           onImage={(b) => {
             setBg(b);
             setInput({ ...emptyInput(), background: null });
@@ -133,6 +152,7 @@ export function LichtplanTool() {
           bgUrl={bg?.url ?? null}
           restored={restored}
           onChange={setInput}
+          roomDefaults={preset?.room}
           onReset={reset}
           onRescale={bg ? () => go("schaal") : undefined}
           onDone={() => go("resultaat")}
@@ -154,11 +174,23 @@ export function LichtplanTool() {
 
 /* ---------- Stap 1 ---------- */
 
-function Start({ onImage, onBlank }: { onImage: (b: Bg) => void; onBlank: (w: number, h: number) => void }) {
+function Start({
+  preset,
+  onQuick,
+  onImage,
+  onBlank,
+}: {
+  preset?: ToolPreset;
+  onQuick: (w: number, d: number) => void;
+  onImage: (b: Bg) => void;
+  onBlank: (w: number, h: number) => void;
+}) {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [w, setW] = useState("30");
   const [h, setH] = useState("20");
+  const [qw, setQw] = useState(String(preset?.width ?? 12));
+  const [qd, setQd] = useState(String(preset?.depth ?? 8));
 
   const onFile = async (f: File | undefined) => {
     setErr(null);
@@ -186,7 +218,24 @@ function Start({ onImage, onBlank }: { onImage: (b: Bg) => void; onBlank: (w: nu
   };
 
   return (
-    <div className="lp-start">
+    <div className={`lp-start${preset ? " lp-start--3" : ""}`}>
+      {preset && (
+        <div className="lp-card lp-card--quick">
+          <h2>Snel rekenen: {preset.label.toLowerCase()}</h2>
+          <p>Geef de maat van de ruimte op. We vullen het gebruik, de plafondhoogte en het plafondtype alvast in; u kunt alles aanpassen.</p>
+          <form
+            className="lp-inline"
+            onSubmit={(e) => {
+              e.preventDefault();
+              onQuick(Math.min(300, Math.max(2, nf(qw))), Math.min(300, Math.max(2, nf(qd))));
+            }}
+          >
+            <label>Lengte <span className="lp-unit"><input inputMode="decimal" value={qw} onChange={(e) => setQw(e.target.value)} /> m</span></label>
+            <label>Breedte <span className="lp-unit"><input inputMode="decimal" value={qd} onChange={(e) => setQd(e.target.value)} /> m</span></label>
+            <button className="btn btn--amber" type="submit">Reken direct</button>
+          </form>
+        </div>
+      )}
       <div className="lp-card">
         <h2>Plattegrond uploaden</h2>
         <p>Upload een tekening of foto van uw plattegrond (JPG of PNG). Daarna geeft u één bekende maat op, zodat we op schaal rekenen.</p>
@@ -290,6 +339,7 @@ function Draw({
   bgUrl,
   restored,
   onChange,
+  roomDefaults,
   onReset,
   onRescale,
   onDone,
@@ -298,6 +348,7 @@ function Draw({
   bgUrl: string | null;
   restored: boolean;
   onChange: (i: ProjectInput) => void;
+  roomDefaults?: RoomDefaults;
   onReset: () => void;
   onRescale?: () => void;
   onDone: () => void;
@@ -326,7 +377,7 @@ function Draw({
 
   const addByForm = () => {
     const y = input.rooms.reduce((m, r) => Math.max(m, r.y + r.h), 0);
-    const r = newRoom({ x: 0, y: y + 0.5 > input.canvas.height - 3 ? 0 : y + (input.rooms.length ? 0.5 : 0), w: Math.min(6, input.canvas.width), h: Math.min(4, input.canvas.height) }, input.rooms.length + 1);
+    const r = newRoom({ x: 0, y: y + 0.5 > input.canvas.height - 3 ? 0 : y + (input.rooms.length ? 0.5 : 0), w: Math.min(6, input.canvas.width), h: Math.min(4, input.canvas.height) }, input.rooms.length + 1, roomDefaults);
     onChange({ ...input, rooms: [...input.rooms, r] });
     setSel(r.id);
     setMode("select");
@@ -355,7 +406,7 @@ function Draw({
 
       <div className="lp-draw__grid">
         <div className="lp-canvas">
-          <PlanCanvas input={input} bgUrl={bgUrl} mode={mode} selectedId={sel} onSelect={setSel} onChange={onChange} />
+          <PlanCanvas input={input} bgUrl={bgUrl} mode={mode} selectedId={sel} onSelect={setSel} onChange={onChange} roomDefaults={roomDefaults} />
         </div>
 
         <aside className="lp-panel" aria-label="Eigenschappen">
@@ -458,6 +509,12 @@ function Draw({
                   <option value={6500}>6500 K daglicht (magazijn, productie)</option>
                 </select>
               </label>
+              <label>
+                Huidige verlichting <span className="lp-muted">(voor de besparing)</span>
+                <select value={input.settings.current ?? "onbekend"} onChange={(e) => onChange({ ...input, settings: { ...input.settings, current: e.target.value as "onbekend" } })}>
+                  {CURRENT_SYSTEMS.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+                </select>
+              </label>
               <label>Stroomprijs <span className="lp-unit"><input inputMode="decimal" defaultValue={input.settings.kwhPrice} onBlur={(e) => onChange({ ...input, settings: { ...input.settings, kwhPrice: Math.min(2, Math.max(0, nf(e.target.value))) } })} /> €/kWh</span></label>
             </div>
           )}
@@ -528,7 +585,9 @@ function Result({
         </div>
       </div>
 
+      {unlocked && <PrintHeader title={`Lichtplan ${String(unlocked.lead.company ?? "")}`.trim()} />}
       <PlanTotals plan={plan} />
+      <EbpNote plan={plan} />
 
       <div className={`lp-canvas lp-canvas--result${unlocked ? "" : " is-locked"}`}>
         <PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} blurPlan={!unlocked} label="Lichtplan: armaturen op de plattegrond" />
@@ -570,6 +629,7 @@ function Result({
           <h3>Indicatieve offerte</h3>
           <Quote plan={plan} />
           <Warnings plan={plan} />
+          <Method plan={plan} kwhPrice={input.settings.kwhPrice} current={input.settings.current} />
           <Disclaimer />
         </>
       )}

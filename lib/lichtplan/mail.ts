@@ -92,3 +92,33 @@ export async function sendSalesMail(lead: Lead, plan: Plan, planUrl: string | nu
     attachments: floorplan ? [floorplan] : undefined,
   });
 }
+
+export async function sendDownloadMails(lead: Lead, doc: { title: string; url: string }, meta: { role: string; locations: string }) {
+  await send(
+    lead.email,
+    doc.title,
+    wrap(`
+  <p>Beste ${esc(lead.name)},</p>
+  <p>Bedankt voor uw interesse. Hier is uw download:</p>
+  <p><a href="${doc.url}" style="display:inline-block;background:#f6931d;color:#14181b;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:bold">${esc(doc.title)} (PDF)</a></p>
+  <p>Wilt u weten wat de overstap voor uw eigen pand oplevert? Maak een gratis lichtplan met besparing en terugverdientijd op <a href="https://www.lampenwijzer.nl/lichtplan/">lampenwijzer.nl/lichtplan</a>, of beantwoord deze mail met uw vraag.</p>`),
+    { replyTo: SALES },
+  );
+  await send(
+    SALES,
+    `Download: ${lead.company} (${doc.title})`,
+    wrap(`
+  <p style="font-size:18px;font-weight:bold">Nieuwe download</p>
+  <table style="font-size:14px">
+    <tr><td style="padding-right:12px">Document</td><td>${esc(doc.title)}</td></tr>
+    <tr><td style="padding-right:12px">Naam</td><td>${esc(lead.name)}</td></tr>
+    <tr><td style="padding-right:12px">Bedrijf</td><td>${esc(lead.company)}</td></tr>
+    <tr><td style="padding-right:12px">E-mail</td><td><a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a></td></tr>
+    <tr><td style="padding-right:12px">Telefoon</td><td>${esc(lead.phone || "-")}</td></tr>
+    <tr><td style="padding-right:12px">Functie</td><td>${esc(meta.role || "-")}</td></tr>
+    <tr><td style="padding-right:12px">Aantal locaties</td><td>${esc(meta.locations || "-")}</td></tr>
+    <tr><td style="padding-right:12px">Nieuwsbrief</td><td>${lead.marketing ? "ja" : "nee"}</td></tr>
+  </table>`),
+    { replyTo: lead.email },
+  );
+}

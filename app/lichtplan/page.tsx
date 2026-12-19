@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SECTORS } from "@/lib/sectors";
+import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
 import { photos } from "@/lib/images";
 import { site } from "@/lib/site";
@@ -96,6 +98,24 @@ export default function Page() {
           <LichtplanTool />
         </div>
       </section>
+      <section className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Snel starten per type ruimte</h2>
+            <p>De tool staat daar al ingesteld op de juiste norm, plafondhoogte en huidige verlichting.</p>
+          </div>
+          <ul className="sector-grid">
+            {SECTORS.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/lichtplan/${x.slug}/`}>
+                  <strong>{x.slug.charAt(0).toUpperCase() + x.slug.slice(1)}</strong>
+                  <span>{x.preset.label}, {x.preset.room.ceilingHeight} m</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section className="section section--steel">
         <div className="wrap">
           <h2>In drie stappen naar uw lichtplan</h2>
@@ -150,6 +170,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <WhitepaperCta />
     </>
   );
 }
