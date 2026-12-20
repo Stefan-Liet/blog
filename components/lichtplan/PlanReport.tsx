@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import fixturesData from "@/content/fixtures.json";
 import { Mark } from "@/components/Logo";
 import { CURRENT_SYSTEMS, maintenance } from "@/lib/lichtplan/norms";
-import type { Plan } from "@/lib/lichtplan/types";
+import type { Plan, RoomResult } from "@/lib/lichtplan/types";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const eur0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -40,44 +42,6 @@ export function EbpNote({ plan }: { plan: Plan }) {
         </>
       )}
     </p>
-  );
-}
-
-/** Kop die alleen in de PDF (afdruk) verschijnt. */
-export function PrintHeader({ title, sub }: { title: string; sub?: string }) {
-  const date = new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
-  return (
-    <div className="print-only lp-print-head">
-      <div className="lp-print-head__brand">
-        <Mark size={36} />
-        <span>Lampenwijzer<span className="logo__tld">.nl</span></span>
-      </div>
-      <div>
-        <strong>{title}</strong>
-        <span>{sub ?? `Indicatief lichtplan · ${date}`}</span>
-      </div>
-    </div>
-  );
-}
-
-/** De uitgangspunten van de berekening: wat een lichtadviseur of installateur wil kunnen controleren. */
-export function Method({ plan, kwhPrice, current }: { plan: Plan; kwhPrice?: number; current?: string }) {
-  const cur = CURRENT_SYSTEMS.find((c) => c.key === current);
-  return (
-    <details className="lp-method" open>
-      <summary>Uitgangspunten van de berekening</summary>
-      <ul>
-        <li><strong>Norm:</strong> NEN-EN 12464-1:2021, verlichting van werkplekken binnen. Per ruimte de eisen voor verlichtingssterkte (Ēm), gelijkmatigheid (U0), verblinding (UGR) en kleurweergave (Ra).</li>
-        <li><strong>Methode:</strong> lumenmethode voor het aantal armaturen, regelmatig raster met maximale onderlinge afstand van 1,0 tot 1,5 × de nuttige hoogte, en een puntberekening (direct licht) voor gelijkmatigheid en werkplekken.</li>
-        {plan.rooms.some((r) => r.install?.obstacles) && <li><strong>Muren en objecten:</strong> ingetekende muren, kasten en stellingen houden het directe licht tegen tot hun hoogte. Punten onder een object tellen niet mee; het gemiddelde zakt naar rato van het tegengehouden licht.</li>}
-        <li><strong>Rekenraster:</strong> op werkvlakhoogte (0,75 m kantoor, 0,85 m werkplaats, vloer bij opslag en verkeersruimtes), met een randzone van 0,5 m.</li>
-        <li><strong>Onderhoudsfactor:</strong> {dec2.format(maintenance(false))} voor schone ruimtes, {dec2.format(maintenance(true))} voor werkplaatsen, productie en parkeergarages.</li>
-        <li><strong>Reflecties:</strong> 70/50/20 (plafond/wand/vloer) in kantoren, 50/30/20 in industriële ruimtes.</li>
-        <li><strong>Verbruik:</strong> branduren per ruimtesoort (bijvoorbeeld 2.500 uur voor kantoor, 3.500 uur voor orderpicking){kwhPrice ? `, stroomprijs € ${dec2.format(kwhPrice)} per kWh excl. btw` : ""}.</li>
-        {cur?.eff && <li><strong>Besparing:</strong> vergeleken met de huidige verlichting ({cur.label.toLowerCase()}, circa {cur.eff} lm/W inclusief voorschakelapparaat en armatuur) bij dezelfde hoeveelheid licht.</li>}
-        {plan.totals.paybackYears != null && <li><strong>Terugverdientijd:</strong> materiaalkosten excl. btw gedeeld door de besparing per jaar, zonder installatiekosten.</li>}
-      </ul>
-    </details>
   );
 }
 
@@ -134,61 +98,345 @@ export function RoomSummary({ plan, detail }: { plan: Plan; detail: boolean }) {
   );
 }
 
-export function Quote({ plan }: { plan: Plan }) {
+/* ------------------------------------------------------------------------------------------------
+ * Het lichtplan als document: op het scherm na het invullen van de gegevens, op de planpagina en als PDF
+ * (afdrukken). Opbouw zoals een adviesrapport: kop met gegevens, inleiding, genummerde hoofdstukken.
+ * ---------------------------------------------------------------------------------------------- */
+
+type DocProps = {
+  plan: Plan;
+  company: string;
+  contact?: string;
+  date: string;
+  reference?: string;
+  kwhPrice?: number;
+  kelvin?: number;
+  current?: string;
+  /** De plattegrond met armaturen (PlanCanvas). */
+  canvas: ReactNode;
+};
+
+const exVat = (incl: number | null) => (incl === null ? null : incl / 1.21);
+const KELVIN_LABEL: Record<number, string> = { 3000: "3000 K (warm wit)", 4000: "4000 K (neutraal wit)", 5000: "5000 K (koel wit)", 6500: "6500 K (daglicht)" };
+
+function Chapter({ n, title, children, id }: { n: number; title: string; children: ReactNode; id?: string }) {
   return (
-    <div className="lp-table-wrap">
-      <table className="lp-table lp-quote">
-        <thead>
-          <tr>
-            <th scope="col">Aantal</th>
-            <th scope="col">Product</th>
-            <th scope="col" className="lp-num">Per stuk</th>
-            <th scope="col" className="lp-num">Totaal excl. btw</th>
-          </tr>
-        </thead>
-        <tbody>
-          {plan.lines.map((l, i) => (
-            <tr key={i}>
-              <td>{l.qty}×</td>
-              <td>
-                {l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}</a> : l.name}
-                {l.sku && <span className="lp-muted"> · art. {l.sku}</span>}
-                {l.onRequest && <span className="lp-tag">op aanvraag</span>}
-                {!l.onRequest && l.inStock === false && <span className="lp-tag">levertijd op aanvraag</span>}
-              </td>
-              <td className="lp-num">{l.unitPrice !== null ? eur.format(l.unitPrice / 1.21) : "op aanvraag"}</td>
-              <td className="lp-num">{l.unitPrice !== null ? eur.format((l.unitPrice / 1.21) * l.qty) : "op aanvraag"}</td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr>
-            <td></td>
-            <th scope="row">Indicatief totaal excl. btw{plan.totals.hasOnRequest ? ", zonder posten op aanvraag" : ""}</th>
-            <td></td>
-            <td className="lp-num"><strong>{eur.format(plan.totals.priceExcl)}</strong></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+    <section className="lp-doc__chapter" id={id}>
+      <h2><span className="lp-doc__num">{n}</span>{title}</h2>
+      {children}
+    </section>
   );
 }
 
-/** Installatie per ruimte: kabelgoot, schakelgroepen, stopcontacten. Alleen als de bezoeker die intekende. */
-export function Installation({ plan }: { plan: Plan }) {
+export function PlanDocument({ plan, company, contact, date, reference, kwhPrice, kelvin, current, canvas }: DocProps) {
+  const t = plan.totals;
+  const area = plan.rooms.reduce((s, r) => s + r.area, 0);
+  const newRooms = plan.rooms.filter((r) => r.mode === "nieuw" && r.achievedLux !== null);
+  const meets = newRooms.filter((r) => (r.achievedLux ?? 0) >= r.targetLux).length;
+  const options = plan.rooms.filter((r) => r.option);
+  const install = plan.rooms.some((r) => r.install && (r.install.trayCableMeters !== null || r.install.switches.length || r.install.sockets));
+  const notes = plan.rooms.flatMap((r) => [...new Set(r.warnings)].map((w) => ({ room: r.name, w })));
+  const onRequestRooms = plan.rooms.filter((r) => r.sourcing && r.sourcing !== "assortiment");
+  const kinds = new Set(plan.rooms.map((r) => FIXTURE_KIND[r.fixture?.id ?? ""]).filter(Boolean) as string[]);
+  let n = 0;
+
+  return (
+    <article className="lp-doc">
+      <header className="lp-doc__head">
+        <div className="lp-doc__brand">
+          <Mark size={34} />
+          <div>
+            <span className="lp-doc__brandname">Lampenwijzer<span className="logo__tld">.nl</span></span>
+            <span className="lp-doc__brandsub">in samenwerking met Lampgoedkoop Pro</span>
+          </div>
+        </div>
+        <dl className="lp-doc__meta">
+          <div><dt>Opdrachtgever</dt><dd>{company || "–"}</dd></div>
+          {contact && <div><dt>Contactpersoon</dt><dd>{contact}</dd></div>}
+          <div><dt>Datum</dt><dd>{date}</dd></div>
+          {reference && <div><dt>Referentie</dt><dd>{reference}</dd></div>}
+        </dl>
+      </header>
+
+      <div className="lp-doc__title">
+        <p className="lp-doc__kind">Indicatief lichtplan</p>
+        <h1>{company ? `Verlichting ${company}` : "Uw lichtplan"}</h1>
+      </div>
+
+      <div className="lp-doc__intro">
+        <p>
+          Dit lichtplan geeft een onderbouwd eerste ontwerp voor de verlichting van {plan.rooms.length === 1 ? "de ruimte" : `${plan.rooms.length} ruimtes`} met
+          een totale oppervlakte van {num.format(area)} m². Per ruimte is bepaald hoeveel licht nodig is volgens de Europese norm voor
+          werkplekverlichting, NEN-EN 12464-1, en welke armaturen dat licht leveren met zo weinig mogelijk energie.
+        </p>
+        <p>
+          We kiezen eerst armaturen uit het eigen assortiment van Lampgoedkoop Pro, zodat u snel kunt bestellen en de prijzen vastliggen.
+          Alleen als u zelf om een ander type vraagt, of als het technisch nodig is, adviseren we een armatuur dat we op aanvraag leveren.
+          Een specialist van Lampgoedkoop Pro controleert dit plan en stuurt u een definitieve offerte met projectprijzen.
+        </p>
+        <p className="lp-doc__toc">
+          Inhoud: samenvatting · plattegrond · resultaten per ruimte{options.length ? " · optie railverlichting" : ""} · productoverzicht
+          {install ? " · installatie" : ""}{notes.length ? " · aandachtspunten" : ""} · uitgangspunten · begrippen · vervolg
+        </p>
+      </div>
+
+      <Chapter n={++n} title="Samenvatting">
+        <p>
+          {newRooms.length > 0 && (
+            <>
+              In {meets === newRooms.length ? "alle" : `${meets} van de ${newRooms.length}`} {newRooms.length === 1 ? "ruimte" : "ruimtes"} met
+              een nieuw ontwerp haalt het plan de verlichtingssterkte die de norm vraagt.{" "}
+            </>
+          )}
+          Het plan omvat {num.format(t.fixtures)} armaturen en lampen met samen {num.format(t.watt)} watt.
+          {t.savingPerYear != null && t.savingPerYear > 0 && <> Ten opzichte van de huidige verlichting bespaart u ongeveer {num.format(t.kwhSavedPerYear ?? 0)} kWh per jaar.</>}
+        </p>
+        <table className="lp-doc__figures">
+          <tbody>
+            <tr><th scope="row">Armaturen en lampen</th><td>{num.format(t.fixtures)}</td></tr>
+            <tr><th scope="row">Geïnstalleerd vermogen</th><td>{num.format(t.watt)} W</td></tr>
+            <tr><th scope="row">Verbruik per jaar</th><td>{num.format(t.kwhPerYear)} kWh</td></tr>
+            <tr><th scope="row">Stroomkosten per jaar</th><td>{eur0.format(t.costPerYear)}{kwhPrice ? <span className="lp-muted"> bij € {dec2.format(kwhPrice)} per kWh</span> : null}</td></tr>
+            {t.savingPerYear != null && t.savingPerYear > 0 && <tr><th scope="row">Besparing per jaar</th><td>{eur0.format(t.savingPerYear)} ({num.format(t.kwhSavedPerYear ?? 0)} kWh)</td></tr>}
+            {t.paybackYears != null && <tr><th scope="row">Terugverdientijd</th><td>{dec1.format(t.paybackYears)} jaar</td></tr>}
+            <tr><th scope="row">Indicatieve investering materiaal</th><td>{eur.format(t.priceExcl)} excl. btw{t.hasOnRequest ? <span className="lp-muted">, zonder posten op aanvraag</span> : null}</td></tr>
+          </tbody>
+        </table>
+        <EbpNote plan={plan} />
+      </Chapter>
+
+      <Chapter n={++n} title="Plattegrond met armaturen">
+        <p>De plattegrond toont de ruimtes zoals u ze heeft ingetekend, met de voorgestelde positie van elk armatuur. Werkplekken en objecten die licht tegenhouden zijn meegenomen in de berekening.</p>
+        <div className="lp-doc__figure">{canvas}</div>
+        {kinds.size > 0 && (
+          <ul className="lp-doc__legend" aria-label="Legenda">
+            {[...kinds].filter((k, i, all) => all.findIndex((o) => (LEGEND[o] ?? o) === (LEGEND[k] ?? k)) === i).map((k) => <li key={k}><LegendMark kind={k} /> {LEGEND[k] ?? k}</li>)}
+          </ul>
+        )}
+      </Chapter>
+
+      <Chapter n={++n} title="Resultaten per ruimte">
+        <p>
+          De norm stelt per soort ruimte eisen aan de gemiddelde verlichtingssterkte (Ēm), de gelijkmatigheid (U0), de verblinding (UGR) en de
+          kleurweergave (Ra). Hieronder staan de eisen naast de berekende waarden. De begrippen staan uitgelegd onder Begrippen, achter in dit plan.
+        </p>
+        <div className="lp-table-wrap">
+          <table className="lp-doc__table">
+            <thead>
+              <tr>
+                <th scope="col">Ruimte</th>
+                <th scope="col" className="lp-num">m²</th>
+                <th scope="col" className="lp-num">Ēm eis</th>
+                <th scope="col" className="lp-num">Ēm berekend</th>
+                <th scope="col" className="lp-num">U0 eis</th>
+                <th scope="col" className="lp-num">U0 berekend</th>
+                <th scope="col" className="lp-num">UGR max.</th>
+                <th scope="col" className="lp-nowrap">Voldoet</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.rooms.map((r) => (
+                <tr key={r.roomId}>
+                  <td><strong>{r.name}</strong><br /><span className="lp-muted">{r.typeLabel}</span></td>
+                  <td className="lp-num">{num.format(r.area)}</td>
+                  <td className="lp-num">{r.targetLux} lx</td>
+                  <td className="lp-num">{r.achievedLux !== null ? `${r.achievedLux} lx` : r.mode === "ombouwen" ? "ombouw" : "–"}</td>
+                  <td className="lp-num">{r.u0Target != null ? dec2.format(r.u0Target) : "–"}</td>
+                  <td className="lp-num">{r.uniformity != null ? dec2.format(r.uniformity) : "–"}</td>
+                  <td className="lp-num">{r.ugrMax}</td>
+                  <td className="lp-nowrap">{verdict(r)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Gekozen armaturen per ruimte</h3>
+        <div className="lp-table-wrap">
+          <table className="lp-doc__table">
+            <thead>
+              <tr>
+                <th scope="col">Ruimte</th>
+                <th scope="col">Armatuur</th>
+                <th scope="col" className="lp-num">Aantal</th>
+                <th scope="col" className="lp-num">Vermogen</th>
+                <th scope="col" className="lp-num">kWh per jaar</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.rooms.map((r) => (
+                <tr key={r.roomId}>
+                  <td>{r.name}</td>
+                  <td>
+                    {r.fixture?.name ?? "Maatwerk; de specialist neemt contact met u op"}
+                    {r.sourcing === "op-aanvraag-wens" && <span className="lp-muted"><br />Op aanvraag, op uw verzoek</span>}
+                    {r.sourcing === "op-aanvraag-techniek" && <span className="lp-muted"><br />Op aanvraag, technisch noodzakelijk</span>}
+                  </td>
+                  <td className="lp-num">{r.count}</td>
+                  <td className="lp-num">{num.format(r.watt)} W</td>
+                  <td className="lp-num">{num.format(r.kwhPerYear)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {onRequestRooms.length > 0 && (
+          <p className="lp-small">
+            {onRequestRooms.map((r) => r.name).join(", ")}: hier adviseren we een armatuur dat niet in onze webshop staat.
+            Prijs en levertijd ontvangt u bij de definitieve offerte.
+          </p>
+        )}
+      </Chapter>
+
+      {options.length > 0 && (
+        <Chapter n={++n} title="Optie: railverlichting">
+          <p>
+            Railverlichting geeft een ruimte een verzorgde, flexibele uitstraling. De spots klikken op een stroomrail en zijn te verschuiven
+            en te richten, zodat u producten, een balie of een tafel gericht kunt aanlichten. We rekenen met de Lighto 1-fase rail van 1 meter
+            met voeding en twee Lighto railspots met een LED-spot van 4 W (345 lumen) in warm wit.
+          </p>
+          <div className="lp-table-wrap">
+            <table className="lp-doc__table">
+              <thead>
+                <tr>
+                  <th scope="col">Ruimte</th>
+                  <th scope="col">Toepassing</th>
+                  <th scope="col" className="lp-num">Rails</th>
+                  <th scope="col" className="lp-num">Spots</th>
+                  <th scope="col" className="lp-num">Ēm berekend</th>
+                  <th scope="col" className="lp-num">Materiaal excl. btw</th>
+                </tr>
+              </thead>
+              <tbody>
+                {options.map((r) => {
+                  const o = r.option!;
+                  return (
+                    <tr key={r.roomId}>
+                      <td>{r.name}</td>
+                      <td>{o.role === "alternatief" ? "In plaats van het hoofdplan; haalt de norm" : "Als sfeer- en accentlicht naast het hoofdplan"}</td>
+                      <td className="lp-num">{o.count}</td>
+                      <td className="lp-num">{o.count * 2}</td>
+                      <td className="lp-num">{o.achievedLux !== null ? `${o.achievedLux} lx` : "–"}</td>
+                      <td className="lp-num">{eur.format(o.priceExcl)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="lp-small lp-muted">
+            De optie is niet opgenomen in de totalen en het productoverzicht. Bij aanvulling rekenen we één rail van 1 meter per circa 12 m².
+            Rails zijn te koppelen tot langere lijnen; de specialist werkt de indeling uit als u voor deze optie kiest.
+          </p>
+        </Chapter>
+      )}
+
+      <Chapter n={++n} title="Productoverzicht en indicatieve offerte">
+        <p>Alle producten in dit plan met artikelnummer, aantal en webshopprijs, omgerekend naar excl. btw. Projectprijzen volgen in de definitieve offerte.</p>
+        <div className="lp-table-wrap">
+          <table className="lp-doc__table lp-doc__products">
+            <thead>
+              <tr>
+                <th scope="col">Artikelnummer</th>
+                <th scope="col">Omschrijving</th>
+                <th scope="col" className="lp-num">Aantal</th>
+                <th scope="col" className="lp-num">Prijs per stuk</th>
+                <th scope="col" className="lp-num">Totaal</th>
+                <th scope="col">Levering</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.lines.map((l, i) => {
+                const unit = exVat(l.unitPrice);
+                return (
+                  <tr key={i}>
+                    <td className="lp-doc__sku">{l.sku ?? "–"}</td>
+                    <td>{l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}</a> : l.name}</td>
+                    <td className="lp-num">{num.format(l.qty)}</td>
+                    <td className="lp-num">{unit !== null ? eur.format(unit) : "op aanvraag"}</td>
+                    <td className="lp-num">{unit !== null ? eur.format(unit * l.qty) : "op aanvraag"}</td>
+                    <td>{l.onRequest || l.unitPrice === null ? "Op aanvraag" : l.inStock === false ? "Levertijd op aanvraag" : "Uit voorraad"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colSpan={4}>Indicatief totaal excl. btw{t.hasOnRequest ? ", zonder posten op aanvraag" : ""}</th>
+                <td className="lp-num"><strong>{eur.format(t.priceExcl)}</strong></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p className="lp-small lp-muted">Exclusief installatie, bekabeling en verzendkosten. Prijzen zijn de webshopprijzen van {fetchedAt ? `${fetchedAt}` : "de dag van berekening"}, gedeeld door 1,21.</p>
+      </Chapter>
+
+      {install && (
+        <Chapter n={++n} title="Installatie">
+          <InstallTable plan={plan} />
+        </Chapter>
+      )}
+
+      {notes.length > 0 && (
+        <Chapter n={++n} title="Aandachtspunten">
+          <ul className="lp-doc__list">
+            {notes.map((x, i) => <li key={i}><strong>{x.room}.</strong> {x.w}</li>)}
+          </ul>
+        </Chapter>
+      )}
+
+      <Chapter n={++n} title="Uitgangspunten en rekenmethode">
+        <MethodList plan={plan} kwhPrice={kwhPrice} kelvin={kelvin} current={current} />
+      </Chapter>
+
+      <Chapter n={++n} title="Begrippen">
+        <dl className="lp-doc__glossary">
+          {GLOSSARY.map(([term, text]) => (
+            <div key={term}><dt>{term}</dt><dd>{text}</dd></div>
+          ))}
+        </dl>
+      </Chapter>
+
+      <Chapter n={++n} title="Vervolg">
+        <ol className="lp-doc__list">
+          <li>Een specialist van Lampgoedkoop Pro controleert dit plan, meestal binnen één werkdag.</li>
+          <li>U ontvangt een definitieve offerte met projectprijzen. Wilt u de berekening laten bevestigen met fotometrische gegevens van de fabrikant, dan maken we die erbij.</li>
+          <li>Na akkoord leveren we uit voorraad; producten op aanvraag volgen met de afgesproken levertijd.</li>
+        </ol>
+        <p className="lp-small lp-muted">
+          Dit is een indicatief lichtplan, berekend met de lumenmethode en een puntberekening van het directe licht volgens de eisen uit
+          NEN-EN 12464-1. Het vervangt geen lichtberekening met fotometrische bestanden. Aan dit document kunnen geen rechten worden ontleend.
+        </p>
+      </Chapter>
+    </article>
+  );
+}
+
+function verdict(r: RoomResult) {
+  if (r.mode === "ombouwen") return "Ombouw";
+  if (r.achievedLux === null) return "Maatwerk";
+  const lux = r.achievedLux >= r.targetLux;
+  const u0 = r.uniformity == null || r.u0Target == null || r.uniformity >= r.u0Target * 0.9;
+  const ugr = r.ugrOk !== false;
+  if (lux && u0 && ugr) return "Ja";
+  if (lux && !ugr) return "Ja, behalve UGR";
+  if (lux) return "Ja, gelijkmatigheid krap";
+  return "Nee";
+}
+
+function InstallTable({ plan }: { plan: Plan }) {
   const rows = plan.rooms.filter((r) => r.install && (r.install.trayCableMeters !== null || r.install.switches.length || r.install.sockets));
-  if (!rows.length) return null;
   return (
     <>
-      <h3>Installatie</h3>
       <div className="lp-table-wrap">
-        <table className="lp-table">
+        <table className="lp-doc__table">
           <thead>
             <tr>
               <th scope="col">Ruimte</th>
               <th scope="col">Kabelgoot</th>
               <th scope="col">Schakelgroepen</th>
-              <th scope="col">Stopcontacten</th>
+              <th scope="col" className="lp-num">Stopcontacten</th>
             </tr>
           </thead>
           <tbody>
@@ -196,46 +444,84 @@ export function Installation({ plan }: { plan: Plan }) {
               const i = r.install!;
               return (
                 <tr key={r.roomId}>
-                  <td><strong>{r.name}</strong></td>
+                  <td>{r.name}</td>
                   <td>
                     {i.trayCableMeters === null
                       ? "–"
                       : <>{i.onTray} van {r.count} aan de goot{i.trayCableMeters > 0 && <span className="lp-muted"><br />ca. {num.format(i.trayCableMeters)} m kabel van goot naar armatuur</span>}</>}
                   </td>
                   <td>{i.switches.length ? i.switches.map((s) => `${s.label}: ${s.fixtures}`).join(", ") : "–"}</td>
-                  <td>{i.sockets || "–"}</td>
+                  <td className="lp-num">{i.sockets || "–"}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="lp-muted lp-small">Kabellengte horizontaal gemeten, zonder afdaling en aansluiting. Schakelgroepen: elk armatuur bij de dichtstbijzijnde schakelaar; de installateur bepaalt de definitieve indeling.</p>
+      <p className="lp-small lp-muted">Kabellengte horizontaal gemeten, zonder afdaling en aansluiting. Elk armatuur is ingedeeld bij de dichtstbijzijnde schakelaar; de installateur bepaalt de definitieve indeling.</p>
     </>
   );
 }
 
-export function Warnings({ plan }: { plan: Plan }) {
-  const items = plan.rooms.flatMap((r) => [...new Set(r.warnings)].map((w) => ({ room: r.name, w })));
-  if (!items.length) return null;
+function MethodList({ plan, kwhPrice, kelvin, current }: { plan: Plan; kwhPrice?: number; kelvin?: number; current?: string }) {
+  const cur = CURRENT_SYSTEMS.find((c) => c.key === current);
   return (
-    <div className="lp-notes">
-      <h3>Aandachtspunten</h3>
-      <ul>
-        {items.map((x, i) => (
-          <li key={i}><strong>{x.room}:</strong> {x.w}</li>
-        ))}
-      </ul>
-    </div>
+    <dl className="lp-doc__glossary">
+      <div><dt>Norm</dt><dd>NEN-EN 12464-1:2021, verlichting van werkplekken binnen. Per ruimte de eisen voor verlichtingssterkte, gelijkmatigheid, verblinding en kleurweergave.</dd></div>
+      <div><dt>Methode</dt><dd>Lumenmethode voor het aantal armaturen, een regelmatig raster met een onderlinge afstand van ten hoogste 1,0 tot 1,5 keer de nuttige hoogte, en een puntberekening van het directe licht voor gelijkmatigheid en werkplekken.</dd></div>
+      {plan.rooms.some((r) => r.install?.obstacles) && <div><dt>Muren en objecten</dt><dd>Ingetekende muren, kasten en stellingen houden het directe licht tegen tot hun hoogte. Punten onder een object tellen niet mee.</dd></div>}
+      <div><dt>Rekenvlak</dt><dd>Op werkvlakhoogte: 0,75 m in kantoren, 0,85 m in werkplaatsen, de vloer bij opslag en verkeersruimtes. Randzone 0,5 m.</dd></div>
+      <div><dt>Onderhoudsfactor</dt><dd>{dec2.format(maintenance(false))} voor schone ruimtes, {dec2.format(maintenance(true))} voor werkplaatsen, productie en parkeergarages.</dd></div>
+      <div><dt>Reflecties</dt><dd>Plafond, wand en vloer 70/50/20 procent in kantoren en 50/30/20 procent in industriële ruimtes.</dd></div>
+      {kelvin && <div><dt>Lichtkleur</dt><dd>{KELVIN_LABEL[kelvin] ?? `${kelvin} K`}, zoals gekozen. Is een product niet in deze kleur leverbaar, dan staat dat bij de aandachtspunten.</dd></div>}
+      <div><dt>Verbruik</dt><dd>Branduren per soort ruimte, bijvoorbeeld 2.500 uur per jaar voor een kantoor{kwhPrice ? `, en een stroomprijs van € ${dec2.format(kwhPrice)} per kWh excl. btw` : ""}.</dd></div>
+      {cur?.eff && <div><dt>Besparing</dt><dd>Vergeleken met de huidige verlichting ({cur.label.toLowerCase()}, circa {cur.eff} lumen per watt inclusief voorschakelapparaat en armatuur) bij dezelfde hoeveelheid licht.</dd></div>}
+      {plan.totals.paybackYears != null && <div><dt>Terugverdientijd</dt><dd>Materiaalkosten excl. btw gedeeld door de besparing per jaar, zonder installatiekosten.</dd></div>}
+      <div><dt>Productkeuze</dt><dd>Eerst armaturen uit het assortiment van Lampgoedkoop Pro. Een armatuur op aanvraag alleen op uw verzoek of als geen eigen armatuur de norm haalt of bij de hoogte, het plafond of de omgeving past.</dd></div>
+    </dl>
   );
 }
 
-export function Disclaimer() {
+const GLOSSARY: [string, string][] = [
+  ["Verlichtingssterkte (lux, lx)", "De hoeveelheid licht die op een vlak valt: lumen per vierkante meter. Ēm is het gemiddelde over het werkvlak dat de norm minimaal vraagt gedurende de hele levensduur."],
+  ["Lichtstroom (lumen, lm)", "De totale hoeveelheid licht die een lamp of armatuur uitstraalt."],
+  ["Gelijkmatigheid (U0)", "De laagste verlichtingssterkte gedeeld door de gemiddelde. Bij 0,60 krijgt het donkerste punt 60 procent van het gemiddelde. Hoe hoger, hoe rustiger het licht."],
+  ["Verblinding (UGR)", "Unified Glare Rating: een maat voor hinderlijke verblinding door armaturen in het gezichtsveld. Lager is beter. Voor beeldschermwerk is 19 het maximum."],
+  ["Kleurweergave (Ra)", "Hoe natuurlijk kleuren eruitzien onder de verlichting, op een schaal tot 100. Voor kantoren en winkels is minimaal 80 de eis."],
+  ["Kleurtemperatuur (kelvin, K)", "De kleur van het licht: 3000 K is warm wit, 4000 K neutraal wit en 6500 K koel daglicht."],
+  ["Onderhoudsfactor", "Correctie voor lichtafname door veroudering en vervuiling. Het plan rekent met het licht dat na jaren gebruik nog over is."],
+  ["Werkvlak", "De hoogte waarop het licht wordt berekend, bijvoorbeeld de hoogte van een bureau (0,75 m)."],
+  ["IP-waarde", "Bescherming tegen stof (eerste cijfer) en water (tweede cijfer). IP65 is stofdicht en bestand tegen waterstralen, geschikt voor vochtige en stoffige ruimtes."],
+  ["Lumenmethode", "Rekenmethode die uit oppervlakte, gewenste verlichtingssterkte, lichtstroom per armatuur en benuttingsfactor het benodigde aantal armaturen bepaalt."],
+  ["Geïnstalleerd vermogen", "Het totale elektrische vermogen van alle armaturen samen, in watt. Vermenigvuldigd met de branduren geeft dit het verbruik in kWh."],
+  ["Railverlichting (1-fase)", "Een stroomrail op 230 volt waarop spots worden geklikt. Alle spots op de rail schakelen tegelijk en zijn verschuifbaar en richtbaar."],
+  ["Op aanvraag", "Een product dat (nog) niet in de webshop staat. Prijs en levertijd ontvangt u bij de definitieve offerte."],
+];
+
+const LEGEND: Record<string, string> = {
+  paneel: "LED-paneel",
+  downlight: "Downlight of inbouwspot",
+  spot: "Downlight of inbouwspot",
+  waterdicht: "Lijnarmatuur (TL-armatuur of lichtlijn)",
+  lichtlijn: "Lijnarmatuur (TL-armatuur of lichtlijn)",
+  highbay: "Highbay (halverlichting)",
+  rail: "Rail van 1 meter met twee spots",
+};
+
+const FIXTURE_KIND: Record<string, string> = Object.fromEntries((fixturesData.fixtures as { id: string; kind: string }[]).map((f) => [f.id, f.kind]));
+const fetchedAt = (fixturesData as { fetchedAt?: string }).fetchedAt
+  ? new Date((fixturesData as { fetchedAt: string }).fetchedAt).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })
+  : null;
+
+function LegendMark({ kind }: { kind: string }) {
+  const s = { fill: "#fff6dc", stroke: "#0e2330", strokeWidth: 1.2 };
   return (
-    <p className="lp-muted lp-small">
-      Indicatief lichtplan, berekend met de lumenmethode en de eisen uit NEN-EN 12464-1. Een specialist van Lampgoedkoop Pro
-      controleert het plan en maakt de definitieve berekening en offerte met projectprijzen. Prijzen zijn webshopprijzen, omgerekend
-      naar excl. btw.
-    </p>
+    <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" className="lp-doc__mark">
+      {kind === "paneel" && <rect x="5" y="1" width="12" height="12" {...s} />}
+      {(kind === "waterdicht" || kind === "lichtlijn") && <rect x="1" y="5" width="20" height="4" rx="2" {...s} />}
+      {kind === "highbay" && <><circle cx="11" cy="7" r="6" {...s} /><circle cx="11" cy="7" r="2" fill="#0e2330" /></>}
+      {kind === "rail" && <><rect x="1" y="6" width="20" height="2" fill="#0e2330" /><circle cx="6" cy="7" r="3" {...s} /><circle cx="16" cy="7" r="3" {...s} /></>}
+      {(kind === "downlight" || kind === "spot") && <circle cx="11" cy="7" r="4" {...s} />}
+    </svg>
   );
 }

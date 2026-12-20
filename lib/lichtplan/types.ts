@@ -109,6 +109,10 @@ export type RoomResult = {
   costPerYear: number;
   oldKwhPerYear: number | null;
   warnings: string[];
+  /** Alternatief naast het hoofdplan, bijvoorbeeld railverlichting in een winkel of kantoor. Telt niet mee in de totalen. */
+  option?: RoomOption;
+  /** Het gekozen armatuur komt niet uit ons assortiment (op aanvraag) en waarom. */
+  sourcing?: "assortiment" | "op-aanvraag-wens" | "op-aanvraag-techniek";
   /** Installatie-informatie als de bezoeker kabelgoten, schakelaars of stopcontacten intekende. */
   install?: RoomInstall;
 };
@@ -121,6 +125,19 @@ export type RoomInstall = {
   switches: { label: string; fixtures: number }[];
   sockets: number;
   obstacles: number;
+};
+
+export type RoomOption = {
+  kind: "rail";
+  /** alternatief: vervangt het hoofdplan en haalt de norm. aanvulling: sfeer- en accentlicht naast het hoofdplan. */
+  role: "alternatief" | "aanvulling";
+  fixtureName: string;
+  count: number;
+  achievedLux: number | null;
+  uniformity: number | null;
+  watt: number;
+  priceExcl: number;
+  lines: QuoteLine[];
 };
 
 export type QuoteLine = {

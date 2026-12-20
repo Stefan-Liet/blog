@@ -759,3 +759,70 @@ nav.crumbs a { color: var(--muted); }
 .photo-band--spaced { margin-top: var(--space-4); }
 .photo-band__item { text-decoration: none; color: inherit; }
 .photo-band__item:hover figcaption { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Lichtplan als adviesdocument (scherm en PDF) ---------- */
+.lp-doc { background: #fff; border: 1px solid var(--line); padding: clamp(1.25rem, 4vw, 3.5rem); max-width: 60rem; width: 100%; margin-inline: auto; color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
+.lp-doc__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--ink); }
+.lp-doc__brand { display: flex; align-items: center; gap: 0.75rem; }
+.lp-doc__brand > div { display: grid; line-height: 1.2; }
+.lp-doc__brandname { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+.lp-doc__brandsub { font-size: 0.8rem; color: var(--muted); }
+.lp-doc__meta { display: grid; grid-template-columns: auto auto; gap: 0.15rem 1.25rem; margin: 0; font-size: 0.85rem; }
+.lp-doc__meta div { display: contents; }
+.lp-doc__meta dt { color: var(--muted); }
+.lp-doc__meta dd { margin: 0; font-weight: 600; }
+.lp-doc__title { padding: 2.5rem 0 1rem; }
+.lp-doc__kind { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.9rem; }
+.lp-doc__title h1 { margin: 0; font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+.lp-doc__intro { max-width: 46rem; }
+.lp-doc__intro p { margin: 0 0 0.8rem; }
+.lp-doc__toc { color: var(--muted); font-size: 0.85rem; border-left: 3px solid var(--amber); padding-left: 0.8rem; }
+.lp-doc__chapter { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+.lp-doc__chapter h2 { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 0.9rem; font-size: 1.35rem; line-height: 1.25; }
+.lp-doc__chapter h2::before { content: none; }
+.lp-doc__num { font-family: var(--font-display); font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; min-width: 1.4rem; }
+.lp-doc__chapter h3 { font-size: 1rem; margin: 1.6rem 0 0.6rem; }
+.lp-doc__chapter > p { max-width: 46rem; margin: 0 0 0.9rem; }
+.lp-doc__figures { border-collapse: collapse; width: 100%; max-width: 34rem; margin: 0.4rem 0 1rem; font-variant-numeric: tabular-nums; }
+.lp-doc__figures th, .lp-doc__figures td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+.lp-doc__figures td { text-align: right; font-weight: 600; }
+.lp-doc__figures td .lp-muted { font-weight: 400; }
+.lp-doc__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.lp-doc__table th, .lp-doc__table td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lp-doc__table th:first-child, .lp-doc__table td:first-child { padding-left: 0; }
+.lp-doc__table thead th { font-weight: 600; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.lp-doc__table .lp-num { text-align: right; white-space: nowrap; }
+.lp-doc__table tfoot th, .lp-doc__table tfoot td { border-bottom: 0; border-top: 1px solid var(--ink); padding-top: 0.7rem; }
+.lp-doc__table tfoot th { text-align: right; font-weight: 400; }
+.lp-doc__table a { color: inherit; text-decoration-color: var(--line); }
+.lp-doc__table a:hover { text-decoration-color: var(--ink); }
+.lp-doc__sku { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-doc__figure { margin: 0.5rem 0 0.75rem; }
+.lp-doc__figure .lp-canvas { border: 1px solid var(--line); }
+.lp-doc__legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.85rem; color: var(--muted); }
+.lp-doc__legend li { display: flex; align-items: center; gap: 0.45rem; }
+.lp-doc__list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; max-width: 46rem; }
+.lp-doc__list + p { margin-top: 1rem; }
+.lp-nowrap { white-space: nowrap; }
+.lp-doc__glossary { margin: 0; display: grid; gap: 0; }
+.lp-doc__glossary div { display: grid; grid-template-columns: minmax(10rem, 15rem) 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.lp-doc__glossary dt { font-weight: 600; }
+.lp-doc__glossary dd { margin: 0; color: var(--ink); }
+.lp-doc .lp-ebp { margin: 0; }
+@media (max-width: 640px) {
+  .lp-doc__glossary div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+/* Kerncijfers in de teaser: licht en rustig in plaats van donkere tegels. */
+.lp-totals div { background: #fff; color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--amber); }
+.lp-totals dt { color: var(--muted); }
+@media print {
+  .lp-doc { border: 0; padding: 0; max-width: none; font-size: 9.5pt; }
+  .lp-doc__title { padding-top: 1.5rem; }
+  .lp-doc__chapter { break-inside: auto; }
+  .lp-doc__chapter h2, .lp-doc__chapter h3 { break-after: avoid; }
+  .lp-doc__table tr, .lp-doc__glossary div, .lp-doc__figure { break-inside: avoid; }
+  .lp-doc__table a { text-decoration: none; }
+  .lp-doc__table { font-size: 8.5pt; }
+  .lp-doc .lp-small { font-size: 8pt; }
+  .lp-done, .lp-result__head { display: none !important; }
+}

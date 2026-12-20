@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlanCanvas } from "@/components/lichtplan/PlanCanvas";
-import { Disclaimer, EbpNote, Installation, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "@/components/lichtplan/PlanReport";
+import { PlanDocument } from "@/components/lichtplan/PlanReport";
 import { PrintButton } from "@/components/lichtplan/PrintButton";
 import { loadPlan } from "@/lib/lichtplan/store";
 
@@ -38,20 +38,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </header>
       <section className="section lp-section">
         <div className="wrap lp-result">
-          <PrintHeader title={`Lichtplan ${data.company}`} sub={`Indicatief lichtplan · ${date}`} />
-          <PlanTotals plan={data.plan} />
-          <EbpNote plan={data.plan} />
-          <div className="lp-canvas lp-canvas--result">
-            <PlanCanvas input={data.input} mode="view" plan={data.plan} label="Lichtplan: armaturen op de plattegrond" />
-          </div>
-          <h3>Lichtplan per ruimte</h3>
-          <RoomSummary plan={data.plan} detail />
-          <Installation plan={data.plan} />
-          <h3>Indicatieve offerte</h3>
-          <Quote plan={data.plan} />
-          <Warnings plan={data.plan} />
-          <Method plan={data.plan} kwhPrice={data.input.settings.kwhPrice} current={data.input.settings.current} />
-          <Disclaimer />
+          <PlanDocument
+            plan={data.plan}
+            company={data.company}
+            contact={data.name}
+            date={date}
+            reference={`LW-${id.slice(0, 8).toUpperCase()}`}
+            kwhPrice={data.input.settings.kwhPrice}
+            kelvin={data.input.settings.kelvin}
+            current={data.input.settings.current}
+            canvas={<div className="lp-canvas lp-canvas--result"><PlanCanvas input={data.input} mode="view" plan={data.plan} label="Lichtplan: armaturen op de plattegrond" /></div>}
+          />
         </div>
       </section>
     </>

@@ -22,7 +22,7 @@ export const ROOM_TYPES: RoomType[] = [
   { key: "kantoor", label: "Kantoor (bureauwerk)", lux: 500, task: 500, ugr: 19, ra: 80, u0: 0.6, workplane: 0.75, reflect: "licht", hours: 2500, defaultCeiling: 2.7 },
   { key: "vergaderruimte", label: "Vergaderruimte", lux: 500, task: 500, ugr: 19, ra: 80, u0: 0.6, workplane: 0.75, reflect: "licht", hours: 1500, defaultCeiling: 2.7 },
   { key: "receptie", label: "Receptie / balie", lux: 300, task: 300, ugr: 22, ra: 80, u0: 0.6, workplane: 0.75, reflect: "licht", hours: 2500, defaultCeiling: 2.7 },
-  { key: "kantine", label: "Kantine / pantry", lux: 200, task: 200, ugr: 22, ra: 80, u0: 0.4, workplane: 0.75, reflect: "licht", hours: 2000, defaultCeiling: 2.7 },
+  { key: "kantine", label: "Kantine, pantry of horeca (zelfbediening)", lux: 200, task: 200, ugr: 22, ra: 80, u0: 0.4, workplane: 0.75, reflect: "licht", hours: 2000, defaultCeiling: 2.7 },
   { key: "klaslokaal", label: "Klaslokaal / trainingsruimte", lux: 500, task: 500, ugr: 19, ra: 80, u0: 0.6, workplane: 0.75, reflect: "licht", hours: 1800, defaultCeiling: 3 },
   { key: "winkel", label: "Winkel / verkoopruimte", lux: 300, task: 500, ugr: 22, ra: 80, u0: 0.4, workplane: 0.85, reflect: "licht", hours: 3000, defaultCeiling: 3 },
   { key: "keuken", label: "Bedrijfskeuken (horeca)", lux: 500, task: 500, ugr: 22, ra: 80, u0: 0.6, workplane: 0.85, reflect: "licht", hours: 3000, defaultCeiling: 2.7 },
@@ -106,6 +106,9 @@ export const CEILING_MOUNTS: Record<string, string[]> = {
   beton: ["opbouw"],
   open: ["pendel", "opbouw"],
 };
+
+/** Ruimtes waar we railverlichting als extra optie laten zien: winkels, kantoren, horeca en ontvangst. */
+export const RAIL_OPTION_TYPES = ["kantoor", "vergaderruimte", "receptie", "kantine", "winkel", "showroom"];
 
 export const KIND_LABELS: Record<string, string> = {
   auto: "Automatisch (beste keuze)",

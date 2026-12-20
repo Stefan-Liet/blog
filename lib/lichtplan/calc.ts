@@ -7,6 +7,8 @@ import { getGroup, type Product } from "@/lib/products";
 import { tubeForRetrofit } from "@/lib/tl";
 import {
   CEILING_MOUNTS,
+  KIND_LABELS,
+  RAIL_OPTION_TYPES,
   RETROFIT_LABELS,
   RETROFIT_OLD_WATT,
   currentSystem,
@@ -15,7 +17,7 @@ import {
   roomType,
   utilisation,
 } from "./norms";
-import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomInstall, RoomResult, Workstation, WorkstationResult } from "./types";
+import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomInstall, RoomOption, RoomResult, Workstation, WorkstationResult } from "./types";
 
 export const FIXTURES = (fixturesData as { fixtures: Fixture[] }).fixtures;
 
@@ -313,6 +315,30 @@ export function inside(room: Room, w: Workstation) {
   return cx >= room.x && cx <= room.x + room.w && cy >= room.y && cy <= room.y + room.h;
 }
 
+/** Railverlichting als extra optie in winkels, kantoren, horeca en ontvangstruimtes. */
+function railOption(room: Room, ws: Workstation[], bs: Blocker[], kelvin: number): RoomOption | undefined {
+  if (!RAIL_OPTION_TYPES.includes(room.type)) return undefined;
+  const rail = candidates({ ...room, preference: "rail" }).find((f) => !f.onRequest);
+  if (!rail) return undefined;
+  const l = layoutFor(room, rail, ws, bs);
+  const area = room.w * room.h;
+  // Haalt railverlichting de norm met een redelijk aantal rails, dan is het een volwaardig alternatief.
+  // Anders (bijvoorbeeld 500 lux op kantoor) tonen we rails als sfeer- en accentverlichting naast het hoofdplan:
+  // een rail van 1 meter per circa 12 m², zonder claim op de verlichtingssterkte.
+  const full = l.positions.length <= area / 1.5;
+  const n = full ? l.positions.length : Math.max(1, Math.round(area / 12));
+  const lines: QuoteLine[] = (rail.parts ?? []).map((p) => {
+    const v = p.variants?.[String(kelvin)] ?? p;
+    return { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock };
+  });
+  const incl = lines.reduce((s, x) => s + (x.unitPrice ?? 0) * x.qty, 0);
+  return {
+    kind: "rail", role: full ? "alternatief" : "aanvulling", fixtureName: rail.name, count: n,
+    achievedLux: full ? Math.round(l.avg) : null, uniformity: full ? round(l.u0, 2) : null,
+    watt: round(n * rail.watt), priceExcl: round(incl / 1.21, 2), lines,
+  };
+}
+
 export function calculate(input: ProjectInput): Plan {
   const { kwhPrice, kelvin } = input.settings;
   const oldEff = currentSystem(input.settings.current).eff;
@@ -369,20 +395,33 @@ export function calculate(input: ProjectInput): Plan {
       continue;
     }
 
-    // Kies het armatuur met de laagste kosten over vijf jaar (aanschaf + stroom), met een toeslag
-    // als het verblindingsniveau niet past bij de ruimte (UGR 19 voor beeldschermwerk).
-    // De keuze gebeurt zonder schaduw (snel); daarna rekenen we het gekozen armatuur door met muren en kasten.
-    let best: { f: Fixture; l: Layout; score: number } | null = null;
-    for (const f of options) {
+    // Keuze: eerst wat we zelf leveren (niet "op aanvraag"). Een armatuur op aanvraag adviseren we alleen
+    // als de klant dat type zelf kiest, of als geen armatuur uit ons assortiment hier technisch past of de norm haalt.
+    // Binnen een groep: de laagste kosten over vijf jaar (aanschaf + stroom). Zonder schaduw (snel); daarna
+    // rekenen we het gekozen armatuur door met muren en kasten.
+    const meetsNorm = (l: Layout) => l.avg >= t.lux * 0.98 && l.u0 >= t.u0 * 0.9 && l.ws.every((w) => w.ok);
+    const scored = options.map((f) => {
       const l = layoutFor(room, f, ws);
       const n = l.positions.length;
       let score = n * unitCost(f) + ((n * f.watt * t.hours) / 1000) * kwhPrice * 5;
-      if (t.ugr <= 19 && !f.ugr19) score *= 1.35;
-      if (f.onRequest) score *= 1.05;
+      if (t.ugr <= 19 && !f.ugr19) score *= 1.15;
+      // Praktisch: meer dan één armatuur per 1,5 m² is onrustig en duur om te installeren.
+      if (n > (room.w * room.h) / 1.5) score *= 1.6;
       // Bij vrijwel gelijke kosten gaat een leverbaar armatuur voor.
-      else if (!f.inStock) score *= 1.08;
-      if (!best || score < best.score) best = { f, l, score };
-    }
+      if (!f.onRequest && !f.inStock) score *= 1.08;
+      return { f, l, score, ok: meetsNorm(l) };
+    });
+    const cheapest = (list: typeof scored) => list.reduce<(typeof scored)[number] | null>((b, x) => (!b || x.score < b.score ? x : b), null);
+    const own = scored.filter((x) => !x.f.onRequest);
+    const best = cheapest(own.filter((x) => x.ok)) ?? cheapest(scored.filter((x) => x.ok)) ?? cheapest(own) ?? cheapest(scored);
+    const chosenByCustomer = room.preference !== "auto" && best!.f.kind === room.preference;
+    const sourcing: RoomResult["sourcing"] = !best!.f.onRequest ? "assortiment" : chosenByCustomer ? "op-aanvraag-wens" : "op-aanvraag-techniek";
+    if (sourcing === "op-aanvraag-wens")
+      warnings.push(`U koos ${KIND_LABELS[best!.f.kind]?.toLowerCase() ?? best!.f.kind}. Dit type staat nog niet in onze webshop; we leveren het op aanvraag.`);
+    if (sourcing === "op-aanvraag-techniek")
+      warnings.push(own.length
+        ? "Met armaturen uit ons assortiment halen we hier de norm niet. Daarom adviseren we een armatuur dat we op aanvraag leveren."
+        : "Voor deze hoogte, dit plafond of deze omgeving hebben we geen armatuur in ons assortiment. Daarom adviseren we een armatuur dat we op aanvraag leveren.");
     const f = best!.f;
     let l: Layout = best!.l;
     const bs = blockersFor(room, objects, t.workplane);
@@ -405,7 +444,7 @@ export function calculate(input: ProjectInput): Plan {
       warnings.push("Kabelgoten zijn ingetekend, maar het gekozen armatuur wordt niet aan een goot gemonteerd.");
     const install = installFor(room, objects, l.positions, trays, aligned);
     const n = l.positions.length;
-    if (t.ugr <= 19 && !f.ugr19) warnings.push("Voor beeldschermwerk adviseren we armaturen met UGR<19 (weinig verblinding).");
+    if (t.ugr <= 19 && !f.ugr19) warnings.push("Voor beeldschermwerk vraagt de norm armaturen met UGR 19 of lager (weinig verblinding). Het gekozen armatuur heeft geen opgegeven UGR-waarde; een LED-paneel met UGR<19 leveren we op aanvraag.");
     if (l.u0 < t.u0 * 0.9) warnings.push("De lichtverdeling is wat ongelijkmatig; bij de definitieve berekening verfijnen we de plaatsing.");
     if (bs.length && l.avg < t.lux * 0.98) warnings.push("Door schaduw van muren of kasten halen we hier met een regelmatig raster het normniveau niet; de specialist kijkt naar een aangepaste plaatsing.");
     if (l.ws.some((w) => !w.ok)) warnings.push("Niet elke werkplek haalt het aanbevolen niveau; overweeg extra werkplekverlichting.");
@@ -429,7 +468,8 @@ export function calculate(input: ProjectInput): Plan {
       ugrOk: t.ugr >= 22 ? true : f.ugr19,
       fixture: { id: f.id, name: f.name, sku: f.sku, watt: f.watt, lumen: f.lumen, onRequest: f.onRequest },
       count: n, positions: l.positions, workstations: l.ws, watt: round(watt), kwhPerYear: round(kwh),
-      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), warnings, install,
+      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), warnings, install, sourcing,
+      option: f.kind === "rail" ? undefined : railOption(room, ws, bs, kelvin),
     });
   }
 

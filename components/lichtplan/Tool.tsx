@@ -6,7 +6,7 @@ import { calculate, inside } from "@/lib/lichtplan/calc";
 import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
 import type { ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
 import { type Mode, PlanCanvas, type RoomDefaults, newRoom } from "./PlanCanvas";
-import { Disclaimer, EbpNote, Installation, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "./PlanReport";
+import { EbpNote, PlanDocument, PlanTotals, RoomSummary } from "./PlanReport";
 
 type Step = "start" | "schaal" | "tekenen" | "resultaat";
 type Bg = { url: string; widthPx: number; heightPx: number };
@@ -667,18 +667,18 @@ function Result({
         </div>
       </div>
 
-      {unlocked && <PrintHeader title={`Lichtplan ${String(unlocked.lead.company ?? "")}`.trim()} />}
-      <PlanTotals plan={plan} />
-      <EbpNote plan={plan} />
-
-      <div className={`lp-canvas lp-canvas--result${unlocked ? "" : " is-locked"}`}>
-        <PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} blurPlan={!unlocked} label="Lichtplan: armaturen op de plattegrond" />
-        {!unlocked && (
-          <div className="lp-lock">
-            <p><strong>{plan.totals.fixtures} armaturen en lampen</strong> ingepland. Vul uw gegevens in om het volledige plan, de productlijst en de offerte te zien.</p>
+      {!unlocked && (
+        <>
+          <PlanTotals plan={plan} />
+          <EbpNote plan={plan} />
+          <div className="lp-canvas lp-canvas--result is-locked">
+            <PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} blurPlan label="Lichtplan: armaturen op de plattegrond" />
+            <div className="lp-lock">
+              <p><strong>{plan.totals.fixtures} armaturen en lampen</strong> ingepland. Vul uw gegevens in om het volledige plan, de productlijst en de offerte te zien.</p>
+            </div>
           </div>
-        )}
-      </div>
+        </>
+      )}
 
       {!unlocked ? (
         <div className="lp-gate">
@@ -706,14 +706,16 @@ function Result({
             )}
             {err && <p className="lp-error">{err}</p>}
           </div>
-          <h3>Lichtplan per ruimte</h3>
-          <RoomSummary plan={plan} detail />
-          <Installation plan={plan} />
-          <h3>Indicatieve offerte</h3>
-          <Quote plan={plan} />
-          <Warnings plan={plan} />
-          <Method plan={plan} kwhPrice={input.settings.kwhPrice} current={input.settings.current} />
-          <Disclaimer />
+          <PlanDocument
+            plan={plan}
+            company={String(unlocked.lead.company ?? "")}
+            contact={String(unlocked.lead.name ?? "")}
+            date={new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}
+            kwhPrice={input.settings.kwhPrice}
+            kelvin={input.settings.kelvin}
+            current={input.settings.current}
+            canvas={<div className="lp-canvas lp-canvas--result"><PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} label="Lichtplan: armaturen op de plattegrond" /></div>}
+          />
         </>
       )}
     </div>
