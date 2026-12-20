@@ -4,6 +4,7 @@
 // Indicatief: een medewerker controleert elk plan voordat de definitieve offerte uitgaat.
 import fixturesData from "@/content/fixtures.json";
 import { getGroup, type Product } from "@/lib/products";
+import { tubeForRetrofit } from "@/lib/tl";
 import {
   CEILING_MOUNTS,
   RETROFIT_LABELS,
@@ -14,7 +15,7 @@ import {
   roomType,
   utilisation,
 } from "./norms";
-import type { Fixture, Plan, PlacedFixture, ProjectInput, QuoteLine, Room, RoomResult, Workstation, WorkstationResult } from "./types";
+import type { Fixture, Plan, PlacedFixture, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomResult, Workstation, WorkstationResult } from "./types";
 
 export const FIXTURES = (fixturesData as { fixtures: Fixture[] }).fixtures;
 
@@ -125,13 +126,12 @@ function layoutFor(room: Room, f: Fixture, ws: Workstation[]) {
 
 const unitCost = (f: Fixture) => f.price ?? f.estimatePrice ?? 100;
 
-function retrofitTube(lamp: string, kelvin: number): Product | null {
-  const [family, len] = lamp.split("-");
-  const group = getGroup(family === "T8" ? "led-tl-t8" : family === "T5" ? "led-tl-t5" : family === "PL" && len === "C" ? "led-pl-c" : "led-pl-l");
+function retrofitTube(lamp: RetrofitLamp, kelvin: number): Product | null {
+  // TL-buizen: dezelfde keuze als de TL-naar-LED-keuzehulp (op 'vervangt … W', niet op de soms foute lengte).
+  if (lamp.startsWith("T")) return tubeForRetrofit(lamp, kelvin);
+  const group = getGroup(lamp === "PL-C" ? "led-pl-c" : "led-pl-l");
   if (!group) return null;
-  const wanted = Number(len);
-  const pool = group.products.filter((p) => p.lumen && (!Number.isFinite(wanted) || (p.length && Math.abs(p.length - wanted) <= 4)));
-  const sorted = [...(pool.length ? pool : group.products)].sort(
+  const sorted = [...group.products.filter((p) => p.lumen)].sort(
     (a, b) =>
       Number(b.inStock) - Number(a.inStock) ||
       Number(b.kelvin === kelvin) - Number(a.kelvin === kelvin) ||

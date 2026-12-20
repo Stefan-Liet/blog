@@ -129,11 +129,19 @@ export default async function ArticlePage({ params }: Params) {
             <p>Upload uw plattegrond, teken ruimtes en werkplekken in en zie hoeveel armaturen u nodig heeft. Met offerte.</p>
             <Link className="btn btn--amber" href="/lichtplan/">Maak een lichtplan</Link>
           </div>
-          <div className="aside">
-            <h2>Reken het door voor uw eigen pand</h2>
-            <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>
-            <Link className="btn btn--ghost-inverse" href="/calculators/led-besparing/">Naar de calculator</Link>
-          </div>
+          {groups.some((g) => g.slug.startsWith("led-tl")) ? (
+            <div className="aside">
+              <h2>LED-buis of nieuw armatuur?</h2>
+              <p>Vul in wat er nu hangt en zie welke LED-buis past, wat elke route kost en wanneer die zich terugverdient.</p>
+              <Link className="btn btn--ghost-inverse" href="/tl-naar-led/">Naar de TL-keuzehulp</Link>
+            </div>
+          ) : (
+            <div className="aside">
+              <h2>Reken het door voor uw eigen pand</h2>
+              <p>Vul aantal lampen, vermogen en branduren in en zie direct de jaarlijkse besparing.</p>
+              <Link className="btn btn--ghost-inverse" href="/calculators/led-besparing/">Naar de calculator</Link>
+            </div>
+          )}
         </aside>
       </div>
       {groups.length > 0 && (

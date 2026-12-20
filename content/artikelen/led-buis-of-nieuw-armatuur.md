@@ -9,6 +9,8 @@ products: ["led-tl-t8", "led-tl-t5"]
 
 Wie van TL af wil, heeft twee routes. U zet **LED-buizen** in de bestaande armaturen, of u vervangt de armaturen door **nieuwe LED-armaturen**. Allebei tellen ze voor de [energiebesparingsplicht](/energiebesparingsplicht/): de erkende maatregel GF2 spreekt letterlijk over het vervangen van TL8-buizen door ledbuizen. Toch is het niet om het even welke route u kiest.
 
+**Snel weten wat bij u past?** Vul uw situatie in bij de [TL naar LED keuzehulp](/tl-naar-led/): u ziet direct welke LED-buis past en wat een buis, ombouw of nieuw armatuur kost en oplevert.
+
 Hoe u een LED-buis technisch aansluit (EM, HF of mains) leest u in [EM, HF of mains: welke LED TL-buis past?](/artikelen/em-hf-mains-led-tl/). Dit artikel gaat over de keuze daarvóór.
 
 ## De afweging in één tabel

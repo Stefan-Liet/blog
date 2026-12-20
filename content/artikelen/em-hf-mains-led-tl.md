@@ -9,6 +9,8 @@ products: ["led-tl-t8", "led-tl-t5"]
 
 Een LED TL-buis die niet bij het voorschakelapparaat past, brandt niet, flikkert of gaat snel stuk. Daarom eerst de vraag: wat zit er in uw armatuur?
 
+**Snel weten wat bij u past?** Vul uw situatie in bij de [TL naar LED keuzehulp](/tl-naar-led/): u ziet direct welke LED-buis past en wat een buis, ombouw of nieuw armatuur kost en oplevert.
+
 ## Zo herkent u het voorschakelapparaat
 
 - **Magnetisch (EM, ook wel conventioneel)**: een zwaar, langwerpig blok met een losse starter, een klein cilindertje dat in het armatuur draait. Herkenbaar aan het knipperen bij het aangaan.

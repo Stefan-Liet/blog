@@ -148,6 +148,10 @@ export default function Page() {
                 definitieve berekening en offerte, met projectprijzen. Meer over de begrippen leest u in{" "}
                 <Link href="/artikelen/lumen-en-lux/">lumen en lux uitgelegd</Link>.
               </p>
+              <p>
+                Wilt u alleen bestaande TL-buizen vervangen? Gebruik dan de{" "}
+                <Link href="/tl-naar-led/">TL naar LED keuzehulp</Link>: die vergelijkt LED-buis, ombouw en nieuw armatuur.
+              </p>
             </div>
           </div>
           <figure className="cover">

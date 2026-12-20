@@ -710,3 +710,27 @@ nav.crumbs a { color: var(--muted); }
 .ebp__actions .btn { white-space: normal; text-align: center; }
 @media (max-width: 560px) { .ebp__actions { flex-direction: column; align-items: stretch; } .ebp__result { padding: var(--space-3); } }
 .wp-grid .trustbar--compact dl { grid-template-columns: repeat(2, max-content); }
+
+/* TL naar LED keuzehulp */
+.tl { display: grid; gap: var(--space-5); }
+.tl__hint { font-size: var(--step--1); color: var(--muted); }
+.tl__info { font-size: var(--step--1); color: var(--muted); align-self: end; margin: 0; }
+.tl__reason { color: var(--ink); }
+.tl__rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl__routes h2 { margin-bottom: var(--space-1); }
+.tl__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.tl__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2); padding: var(--space-3); display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.tl__card.is-best { border: 2px solid var(--amber, #ed9204); box-shadow: 0 6px 24px rgb(0 0 0 / 0.06); }
+.tl__card h3 { margin: 0; font-size: var(--step-1); }
+.tl__badge { justify-self: start; margin: 0; font-size: var(--step--1); font-weight: 700; background: var(--amber-soft); color: var(--ink); padding: 0.15rem 0.6rem; border-radius: 999px; }
+.tl__product { margin: 0; font-size: var(--step--1); overflow-wrap: anywhere; }
+.tl__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-2); margin: 0; }
+.tl__facts div { border-top: 1px solid var(--line); padding-top: 0.35rem; }
+.tl__facts dt { font-size: var(--step--1); color: var(--muted); }
+.tl__facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl__more { justify-self: start; background: none; border: 0; padding: 0; font: inherit; font-size: var(--step--1); font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.tl__detail h4 { margin: var(--space-2) 0 0.25rem; font-size: var(--step-0); }
+.tl__detail ol, .tl__detail ul { margin: 0; padding-left: 1.2rem; font-size: var(--step--1); }
+.tl__lead { max-width: 40rem; scroll-margin-top: 6rem; }
+@media (max-width: 560px) { .tl__rows, .tl__facts { grid-template-columns: minmax(0, 1fr); } }
+.tl .calc__field { align-content: start; }

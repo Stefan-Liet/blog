@@ -9,6 +9,8 @@ products: ["led-tl-t8", "led-tl-t5"]
 
 TL-verlichting hangt nog in veel werkplaatsen, magazijnen, kantoren en trappenhuizen. Sinds 2023 mogen de meeste T5- en T8-fluorescentiebuizen in de EU niet meer op de markt worden gebracht. Wat er nog in de schappen ligt is restvoorraad. Wie nu moet vervangen, kiest dus vrijwel altijd voor LED. De vraag is alleen: welke?
 
+**Snel weten wat bij u past?** Vul uw situatie in bij de [TL naar LED keuzehulp](/tl-naar-led/): u ziet direct welke LED-buis past en wat een buis, ombouw of nieuw armatuur kost en oplevert.
+
 ## Stap 1: stel vast wat er nu hangt
 
 Kijk op de bestaande buis en in het armatuur. U heeft vier gegevens nodig.

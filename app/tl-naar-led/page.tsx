@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { TlAdvies } from "@/components/TlAdvies";
+import { TrustBar } from "@/components/TrustBar";
+import { site } from "@/lib/site";
+
+const TITLE = "TL naar LED: keuzehulp en rekenmodule voor LED-buis of armatuur";
+const DESC =
+  "Welke LED-buis past in uw TL-armatuur, of is een nieuw armatuur slimmer? Vul uw situatie in en vergelijk LED-buis, ombouw en nieuw armatuur op besparing en terugverdientijd.";
+const URL = "/tl-naar-led/";
+const UPDATED = "2026-12-20";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: URL },
+  openGraph: { title: TITLE, description: DESC },
+};
+
+const FAQ: [string, string][] = [
+  [
+    "Kan ik een TL-buis zomaar vervangen door een LED-buis?",
+    "Bij T8 met een starter (magnetisch voorschakelapparaat) meestal wel: u plaatst de LED-buis en vervangt de starter door een LED-starter. Bij een elektronisch voorschakelapparaat (HF) werkt alleen een HF-ledbuis die met dat apparaat compatibel is, of u laat het armatuur ombouwen naar netspanning.",
+  ],
+  [
+    "Hoe zie ik of ik T8 of T5 heb?",
+    "Een T8-buis is 26 mm dik en heeft een G13-fitting, een T5-buis is 16 mm dik met een G5-fitting. De lengtes verschillen ook: T8 is 60, 120 of 150 cm, T5 is 55, 85, 115 of 145 cm.",
+  ],
+  [
+    "Wat is beter: een LED-buis of een nieuw armatuur?",
+    "Een LED-buis is goedkoper en snel geplaatst, en verdient zich vaak binnen een jaar terug. Een nieuw armatuur verbruikt het minst, geeft nieuwe garantie en is de betere keuze als de armaturen verouderd zijn, de ruimte vochtig is of als er aan beeldschermen wordt gewerkt.",
+  ],
+  [
+    "Wat betekent ombouwen naar netspanning?",
+    "Een installateur verwijdert het voorschakelapparaat en sluit de fittingen direct op 230 V aan. Daarna passen alleen nog LED-buizen voor netspanning. Wie een armatuur ombouwt, is verantwoordelijk voor de veiligheid ervan; markeer het armatuur daarom duidelijk.",
+  ],
+  [
+    "Is TL naar LED verplicht?",
+    "Valt uw locatie onder de energiebesparingsplicht, dan is TL8 vervangen door LED een erkende maatregel bij meer dan 1.600 branduren per jaar (GF2). Voor TL5 geldt dat vanaf 6.100 branduren (GF3). Daarnaast mogen T5- en T8-buizen sinds 24 augustus 2023 niet meer op de Europese markt worden gebracht.",
+  ],
+  [
+    "Hoe nauwkeurig is deze rekenmodule?",
+    "De uitkomst is een indicatie. We rekenen met typische vermogens van TL-buizen met voorschakelapparaat, de opgegeven branduren en de actuele prijzen uit de webshop, omgerekend naar excl. btw. Voor een exact lichtniveau per werkplek maakt u een lichtplan.",
+  ],
+];
+
+export default function Page() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: "TL naar LED keuzehulp",
+        url: `${site.url}${URL}`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        inLanguage: "nl-NL",
+        description: DESC,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        publisher: { "@type": "Organization", name: site.name, url: site.url },
+        dateModified: UPDATED,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "TL naar LED", item: `${site.url}${URL}` },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <header className="page-head lp-head">
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Kruimelpad">
+            <Link href="/">Home</Link> / <span>TL naar LED</span>
+          </nav>
+          <p className="eyebrow">Keuzehulp · bijgewerkt 20 december 2026</p>
+          <h1 className="h1--long">TL naar LED: welke LED-buis, of toch een nieuw armatuur?</h1>
+          <p>
+            Vul in wat er nu hangt. U ziet direct welke LED-buis past, wat ombouwen of een nieuw armatuur kost en na hoeveel jaar elke route
+            zich terugverdient. Alle prijzen excl. btw.
+          </p>
+          <TrustBar compact />
+        </div>
+      </header>
+
+      <section className="section">
+        <div className="wrap">
+          <TlAdvies />
+        </div>
+      </section>
+
+      <section className="section section--steel">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Drie manieren om over te stappen</h2>
+            <p>Welke route past, hangt af van het voorschakelapparaat, de staat van de armaturen en de ruimte.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr><th scope="col">Route</th><th scope="col">Wanneer</th><th scope="col">Wie</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>LED-buis op bestaand voorschakelapparaat</strong></td><td>T8 met starter (EM), of T5 met een compatibel HF-apparaat. Armaturen in goede staat.</td><td>Zelf of eigen technische dienst</td></tr>
+                <tr><td><strong>Ombouwen naar netspanning</strong></td><td>HF-apparaat dat niet compatibel is of storingen geeft; laagste verbruik met behoud van armatuur.</td><td>Installateur</td></tr>
+                <tr><td><strong>Nieuw LED-armatuur</strong></td><td>Verouderde armaturen, vochtige of stoffige ruimte, beeldschermwerk, of geen passende buis (T8 150 cm, T5 145 cm, T5 HO).</td><td>Installateur</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="lp-small">
+            Meer achtergrond: <Link href="/artikelen/tl-vervangen-door-led/">TL vervangen door LED</Link>,{" "}
+            <Link href="/artikelen/em-hf-mains-led-tl/">EM, HF of mains</Link>,{" "}
+            <Link href="/artikelen/led-buis-of-nieuw-armatuur/">LED-buis of nieuw armatuur</Link> en{" "}
+            <Link href="/artikelen/t5-of-t8-led-tl/">T5 of T8</Link>. Valt u onder de{" "}
+            <Link href="/energiebesparingsplicht/">energiebesparingsplicht</Link>? Dan telt TL naar LED als erkende maatregel.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <h2>Veelgestelde vragen</h2>
+          <div className="faq">
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

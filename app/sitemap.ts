@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/calculators/led-besparing/` },
     { url: `${site.url}/lichtplan/` },
     ...SECTORS.map((s) => ({ url: `${site.url}/lichtplan/${s.slug}/` })),
+    { url: `${site.url}/tl-naar-led/` },
     { url: `${site.url}/energiebesparingsplicht/` },
     { url: `${site.url}/whitepaper/` },
     { url: `${site.url}/privacy/` },

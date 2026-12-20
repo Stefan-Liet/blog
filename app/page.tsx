@@ -237,7 +237,7 @@ export default function Home() {
           </div>
           <div className="band__actions">
             <Link className="btn btn--amber" href="/lichtplan/">Maak een lichtplan</Link>
-            <Link className="btn btn--ghost" href="/calculators/led-besparing/">Eerst besparing berekenen</Link>
+            <Link className="btn btn--ghost" href="/tl-naar-led/">TL vervangen? Naar de keuzehulp</Link>
           </div>
         </div>
       </section>
