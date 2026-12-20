@@ -26,7 +26,7 @@ NEN-EN 12464-1:2021 maakt onderscheid tussen het licht in de ruimte en het licht
 
 Dit zijn de waarden uit NEN-EN 12464-1:2021 waarmee onze [lichtplantool](/lichtplan/) rekent. Let op de UGR: bij fijn werk vraagt de norm maximaal 19, net als in een kantoor. Dan heeft u armaturen met een goede afscherming nodig. Meer daarover in [UGR-waarde uitgelegd](/artikelen/ugr-waarde/).
 
-<figure class="prose-figure"><img src="/images/horeca.webp" alt="Restaurantkeuken met waterdichte LED-armaturen" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Ook in keukens en natte ruimtes is IP65 met goede kleurweergave de standaard.</figcaption></figure>
+<figure class="prose-figure"><img src="/images/werkplaats-garage.webp" srcset="/images/werkplaats-garage-800.webp 800w, /images/werkplaats-garage.webp 1536w" sizes="(max-width: 800px) 100vw, 760px" alt="Monteur onder een auto op de hefbrug in een werkplaats met waterdichte LED-armaturen aan het plafond" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Rond de hefbrug werkt u vaak onder het voertuig: zorg voor gelijkmatig licht van opzij en een losse inspectielamp.</figcaption></figure>
 
 ## 2. Lichtkleur
 
