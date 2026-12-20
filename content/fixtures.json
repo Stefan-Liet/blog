@@ -508,6 +508,85 @@
       ]
     },
     {
+      "id": "rail-6097726132102-2x-gu10",
+      "sku": null,
+      "kind": "rail",
+      "name": "Lighto railverlichting 1-fase wit | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
+      "watt": 8,
+      "lumen": 690,
+      "lumenEstimated": false,
+      "ip": 20,
+      "ugr19": false,
+      "mounts": [
+        "opbouw"
+      ],
+      "minHeight": 2.2,
+      "maxHeight": 4,
+      "distribution": "smal",
+      "price": 31.23,
+      "inStock": true,
+      "url": "https://meerdanlicht.nl/lighto-1-fase-rails-100cm-wit",
+      "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600199_wit_rail_aan_1.png",
+      "source": "https://meerdanlicht.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "6097726132102",
+          "name": "Lighto | 1-Fase Rails | 100cm | Wit | Met voeding en eindkap",
+          "qty": 1,
+          "price": 8.95,
+          "url": "https://meerdanlicht.nl/lighto-1-fase-rails-100cm-wit",
+          "inStock": true
+        },
+        {
+          "sku": "6150703597537",
+          "name": "Lighto | 1-Fase Railspot | GU10 fitting 35mm | Wit",
+          "qty": 2,
+          "price": 8.95,
+          "url": "https://meerdanlicht.nl/lighto-1-fase-railspot-gu10-fitting-wit",
+          "inStock": true
+        },
+        {
+          "sku": "700126",
+          "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+          "qty": 2,
+          "price": 2.19,
+          "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+          "inStock": true,
+          "variants": {
+            "3000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "4000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "5000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "6500": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            }
+          }
+        }
+      ]
+    },
+    {
       "sku": null,
       "lumenEstimated": true,
       "price": null,

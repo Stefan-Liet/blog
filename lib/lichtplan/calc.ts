@@ -409,7 +409,8 @@ export function calculate(input: ProjectInput): Plan {
     if (l.u0 < t.u0 * 0.9) warnings.push("De lichtverdeling is wat ongelijkmatig; bij de definitieve berekening verfijnen we de plaatsing.");
     if (bs.length && l.avg < t.lux * 0.98) warnings.push("Door schaduw van muren of kasten halen we hier met een regelmatig raster het normniveau niet; de specialist kijkt naar een aangepaste plaatsing.");
     if (l.ws.some((w) => !w.ok)) warnings.push("Niet elke werkplek haalt het aanbevolen niveau; overweeg extra werkplekverlichting.");
-    if (f.kind === "spot" && kelvin > 3000) warnings.push("De Lighto LED-spots zijn er alleen in warm wit (3000 K); voor een koelere lichtkleur kiezen we een andere spot.");
+    if ((f.kind === "spot" || f.kind === "rail") && kelvin > 3000) warnings.push("De Lighto LED-spots zijn er alleen in warm wit (3000 K); voor een koelere lichtkleur kiezen we een andere spot.");
+    if (f.kind === "rail") warnings.push("Elke rail van 1 meter heeft in deze berekening een eigen voeding en twee spots. Rails koppelen en spots verschuiven of richten kan bij de definitieve uitwerking.");
     if (f.lumenEstimated) warnings.push("Lichtstroom van dit armatuur is geschat; de definitieve berekening gebruikt de fotometrische gegevens.");
     const watt = n * f.watt;
     const kwh = (watt * t.hours) / 1000;

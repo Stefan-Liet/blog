@@ -17,6 +17,18 @@ export type CrmLead = {
   url?: string | null;
 };
 
+/**
+ * Het CRM accepteert in een telefoonnummer alleen cijfers, spaties en + ( ) - . /
+ * Bezoekers typen soms "tel: 06-12345678", "+31 (0)6 1234 5678 (mobiel)" of letters erbij.
+ * We houden alleen de toegestane tekens over; blijft er geen bruikbaar nummer over, dan sturen we null
+ * (de lead komt dan nog steeds door, en het oorspronkelijke nummer staat in de samenvatting).
+ */
+export function cleanPhone(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const s = raw.replace(/[^0-9+()\-./ ]+/g, " ").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim();
+  return (s.match(/\d/g)?.length ?? 0) >= 6 ? s : null;
+}
+
 const URL_ = process.env.CRM_LEAD_URL;
 const SECRET = process.env.CRM_LEAD_SECRET;
 
@@ -33,12 +45,13 @@ export async function pushLeadToCrm(l: CrmLead): Promise<boolean> {
       name: l.lead.name.slice(0, 200),
       company: l.lead.company.slice(0, 200),
       email: l.lead.email.slice(0, 320),
-      phone: l.lead.phone ? l.lead.phone.slice(0, 40) : null,
+      phone: cleanPhone(l.lead.phone),
     },
     // lampenwijzer.nl richt zich (nog) alleen op Nederland; België volgt met een eigen site of landkeuze.
     country: "NL",
     title: l.title.slice(0, 200),
-    summary: l.summary.slice(0, 2000),
+    // Wijkt het opgeschoonde nummer af, dan zet het oorspronkelijke nummer bovenaan de samenvatting.
+    summary: (l.lead.phone && cleanPhone(l.lead.phone) !== l.lead.phone.trim() ? `Telefoon zoals opgegeven: ${l.lead.phone.slice(0, 60)}\n` : "").concat(l.summary).slice(0, 2000),
     value_ex_vat: l.valueExVat != null && Number.isFinite(l.valueExVat) && l.valueExVat >= 0 ? Math.round(l.valueExVat * 100) / 100 : null,
     currency: "EUR",
     url: l.url && l.url.startsWith("https://") ? l.url : null,

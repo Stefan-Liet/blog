@@ -6,7 +6,7 @@
 //  - meerdanlicht.nl:      Lighto LED downlights
 //  - samengestelde armaturen uit losse artikelen (COMBOS): Lighto waterdicht TL-armatuur zonder buizen
 //    (gloeilampgoedkoop) + Lighto LED TL-buis, en Lighto inbouwspot kantelbaar (meerdanlicht) + Lighto
-//    GU10 LED-lamp. De offerte krijgt een regel per onderdeel; de buis/lamp volgt de gekozen lichtkleur.
+//    GU10 LED-lamp, en Lighto railverlichting (rail + railspots + GU10 LED-lamp). De offerte krijgt een regel per onderdeel; de buis/lamp volgt de gekozen lichtkleur.
 // Daarnaast staan hieronder armatuurtypes die nog niet in een webshop staan (panelen, lichtlijnen,
 // highbays). Die krijgen onRequest: true: de tool rekent ermee, de offerte zegt "prijs op aanvraag".
 // Vanaf 4 januari 2027 wordt b2b.lampgoedkoop.nl de bron; alleen SOURCES hieronder verandert dan.
@@ -218,6 +218,30 @@ if (spotHousing && lamp) {
     parts: [part(h), { ...part(lamp), variants }],
   });
 } else console.warn("inbouwspot of GU10-lamp niet gevonden");
+// Railverlichting (meerdanlicht): Lighto 1-fase rail 100 cm met voeding en eindkap + 2 Lighto railspots GU10
+// + 2 Lighto GU10 LED-lampen 4W 345 lm (dezelfde lamp als bij de inbouwspot). De kant-en-klare railsets
+// noemen geen wattage of lichtstroom van de spots; daarom rekenen we met losse onderdelen.
+const railItems = [...(await search(MDL, "Lighto 1-Fase Rails 100cm Wit")), ...(await search(MDL, "Lighto 1-Fase Railspot GU10 Wit"))];
+const rail = railItems.find((i) => /^Lighto \| 1-Fase Rails \| 100cm \| Wit \| Met voeding en eindkap$/i.test(i.name));
+const railSpot = railItems.find((i) => /^Lighto \| 1-Fase Railspot \| GU10 fitting 35mm \| Wit$/i.test(i.name));
+if (rail && railSpot && lamp) {
+  const r = fromItem(MDL, rail);
+  const s = fromItem(MDL, railSpot);
+  const variants = {};
+  for (const k of [3000, 4000, 5000, 6500]) {
+    const v = gu10.find((p) => p.kelvin === k) ?? lamp;
+    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+  }
+  combos.push({
+    id: `rail-${r.sku}-2x-gu10`.toLowerCase(), sku: null, kind: "rail",
+    name: "Lighto railverlichting 1-fase wit | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
+    watt: 2 * (lamp.watt ?? 4), lumen: 2 * (lamp.lumen ?? 345), lumenEstimated: false, ip: 20, ugr19: false, mounts: ["opbouw"],
+    minHeight: 2.2, maxHeight: 4, distribution: "smal",
+    price: Math.round(((r.price ?? 0) + 2 * ((s.price ?? 0) + (lamp.price ?? 0))) * 100) / 100,
+    inStock: r.inStock && s.inStock && Boolean(lamp.inStock), url: r.url, image: s.image ?? r.image, source: MDL, onRequest: false,
+    parts: [part(r), part(s, 2), { ...part(lamp, 2), variants }],
+  });
+} else console.warn("rail, railspot of GU10-lamp niet gevonden");
 fixtures.push(...combos);
 console.log(`samengesteld: ${combos.length} armaturen`);
 

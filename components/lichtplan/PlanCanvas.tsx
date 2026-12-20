@@ -426,6 +426,18 @@ function FixtureMark({ x, y, kind, big }: { x: number; y: number; kind: string; 
     const t = Math.max(0.16, min / 2.5);
     return <rect x={x - l / 2} y={y - t / 2} width={l} height={t} rx={t / 2} fill="#fff6dc" stroke={fill} strokeWidth={t / 4} />;
   }
+  if (kind === "rail") {
+    const l = Math.max(1, min * 1.6);
+    const t = Math.max(0.06, min / 6);
+    const r = Math.max(0.1, min / 3.5);
+    return (
+      <g>
+        <rect x={x - l / 2} y={y - t / 2} width={l} height={t} fill={fill} />
+        <circle cx={x - l / 4} cy={y} r={r} fill="#fff6dc" stroke={fill} strokeWidth={r / 3} />
+        <circle cx={x + l / 4} cy={y} r={r} fill="#fff6dc" stroke={fill} strokeWidth={r / 3} />
+      </g>
+    );
+  }
   if (kind === "highbay") {
     const r = Math.max(0.35, min / 1.6);
     return (

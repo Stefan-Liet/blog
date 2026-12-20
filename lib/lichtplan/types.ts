@@ -2,7 +2,7 @@
 
 export type CeilingType = "systeemplafond" | "gips" | "beton" | "open";
 export type Environment = "normaal" | "vochtig";
-export type FixtureKind = "paneel" | "downlight" | "spot" | "waterdicht" | "lichtlijn" | "highbay";
+export type FixtureKind = "paneel" | "downlight" | "spot" | "waterdicht" | "lichtlijn" | "highbay" | "rail";
 export type Preference = "auto" | FixtureKind;
 export type CurrentSystem = "onbekend" | "tl-t8" | "tl-t5" | "hpi" | "halogeen" | "led-oud";
 export type RetrofitLamp = "T8-60" | "T8-120" | "T8-150" | "T5-55" | "T5-85" | "T5-115" | "T5-145" | "PL-C" | "PL-L";
