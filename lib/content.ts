@@ -17,7 +17,23 @@ export type ArticleMeta = {
   image?: string;
 };
 
-export type Article = ArticleMeta & { html: string };
+export type Faq = { q: string; a: string };
+export type Article = ArticleMeta & { html: string; faq: Faq[] };
+
+/** Vragen en antwoorden uit de sectie "## Veelgestelde vragen" (### vraag, daarna de antwoordtekst), voor FAQPage-structured data. */
+function extractFaq(md: string): Faq[] {
+  const m = md.match(/^## Veelgestelde vragen\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  if (!m) return [];
+  return m[1]
+    .split(/^### /m)
+    .slice(1)
+    .map((block) => {
+      const [q, ...rest] = block.split("\n");
+      const a = rest.join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
+      return { q: q.trim(), a };
+    })
+    .filter((f) => f.q && f.a);
+}
 
 function read(file: string): Article {
   const raw = fs.readFileSync(path.join(DIR, file), "utf8");
@@ -34,6 +50,7 @@ function read(file: string): Article {
     products: Array.isArray(data.products) ? data.products.map(String) : [],
     image: data.image ? String(data.image) : undefined,
     html: marked.parse(content, { async: false }) as string,
+    faq: extractFaq(content),
   };
 }
 

@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: a.description,
       type: "article",
       publishedTime: a.date,
+      ...(a.updated ? { modifiedTime: a.updated } : {}),
       ...(photoFor(a.image) ? { images: [{ url: photoFor(a.image)!.src, width: 1600, height: 1067 }] } : {}),
     },
   };
@@ -64,9 +65,18 @@ export default async function ArticlePage({ params }: Params) {
     ...(cover ? { image: `${site.url}${cover.src}` } : {}),
   };
 
+  const faqLd = a.faq.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }
+    : null;
+
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <header className="article-head">
         <div className="wrap">
           <ol className="crumbs">
@@ -78,6 +88,7 @@ export default async function ArticlePage({ params }: Params) {
           {groups.length > 0 && (<p className="article-head__cta"><a className="btn btn--amber" href="#producten">Direct naar de producten</a></p>)}
           <p className="post__meta">
             <time dateTime={a.date}>{formatDate(a.date)}</time>
+            {a.updated && a.updated !== a.date && <span>Bijgewerkt op <time dateTime={a.updated}>{formatDate(a.updated)}</time></span>}
             <span>{a.minutes} min lezen</span>
           </p>
           {cover && (

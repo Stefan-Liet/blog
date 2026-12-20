@@ -63,7 +63,7 @@ export const SECTORS: Sector[] = [
     faq: [
       ["Hoeveel lux is nodig op een kantoor?", "Voor lezen, schrijven en beeldschermwerk vraagt NEN-EN 12464-1 gemiddeld 500 lux op het werkvlak, met een gelijkmatigheid (U0) van minimaal 0,6. Vergaderruimtes ook 500 lux, een receptie 300 lux, een kantine 200 lux en gangen 100 lux."],
       ["Wat betekent UGR 19?", "UGR is de maat voor verblinding door armaturen. Voor kantoorwerk geldt maximaal 19. Fabrikanten geven de UGR-waarde van een armatuur op; zonder die opgave weet u niet of het paneel geschikt is voor beeldschermwerk."],
-      ["Hoeveel LED-panelen heb ik nodig per m²?", "Als vuistregel ongeveer één paneel van 3.600 lumen per 7 tot 9 m² bij 500 lux en een plafond van 2,7 meter. Het precieze aantal hangt af van de vorm van de ruimte, de plafondhoogte en het paneel; de tool hierboven rekent het voor uw ruimte uit."],
+      ["Hoeveel LED-panelen heb ik nodig per m²?", "Als vuistregel ongeveer één paneel van 3.600 lumen per 4 tot 5 m² bij 500 lux en een plafond van 2,7 meter. Het precieze aantal hangt af van de vorm van de ruimte, de plafondhoogte en het paneel; de tool hierboven rekent het voor uw ruimte uit."],
       ["Is LED in een kantoor verplicht?", "Niet als zodanig. Maar verbruikt uw locatie 50.000 kWh of 25.000 m³ aardgasequivalent per jaar of meer, dan valt u onder de energiebesparingsplicht. U moet dan maatregelen nemen die zich binnen vijf jaar terugverdienen. TL-buizen vervangen door LED staat op de erkende maatregelenlijst (bij meer dan 1.600 branduren per jaar). Daarnaast telt verlichting mee in het energielabel, en kantoren moeten minimaal label C hebben."],
     ],
     related: [
