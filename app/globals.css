@@ -734,3 +734,9 @@ nav.crumbs a { color: var(--muted); }
 .tl__lead { max-width: 40rem; scroll-margin-top: 6rem; }
 @media (max-width: 560px) { .tl__rows, .tl__facts { grid-template-columns: minmax(0, 1fr); } }
 .tl .calc__field { align-content: start; }
+
+/* Sectorpagina's met aanvraag op maat */
+.maatwerk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.maatwerk h2 { margin-top: 0; }
+.maatwerk__steps { padding-left: 1.2rem; display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+@media (max-width: 960px) { .maatwerk { grid-template-columns: minmax(0, 1fr); } }

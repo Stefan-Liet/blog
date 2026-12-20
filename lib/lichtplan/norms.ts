@@ -25,6 +25,8 @@ export const ROOM_TYPES: RoomType[] = [
   { key: "kantine", label: "Kantine / pantry", lux: 200, task: 200, ugr: 22, ra: 80, u0: 0.4, workplane: 0.75, reflect: "licht", hours: 2000, defaultCeiling: 2.7 },
   { key: "klaslokaal", label: "Klaslokaal / trainingsruimte", lux: 500, task: 500, ugr: 19, ra: 80, u0: 0.6, workplane: 0.75, reflect: "licht", hours: 1800, defaultCeiling: 3 },
   { key: "winkel", label: "Winkel / verkoopruimte", lux: 300, task: 500, ugr: 22, ra: 80, u0: 0.4, workplane: 0.85, reflect: "licht", hours: 3000, defaultCeiling: 3 },
+  { key: "keuken", label: "Bedrijfskeuken (horeca)", lux: 500, task: 500, ugr: 22, ra: 80, u0: 0.6, workplane: 0.85, reflect: "licht", hours: 3000, defaultCeiling: 2.7 },
+  { key: "showroom", label: "Showroom / tentoonstellingsruimte", lux: 300, task: 300, ugr: 22, ra: 80, u0: 0.4, workplane: 0.85, reflect: "licht", hours: 3000, defaultCeiling: 4 },
   { key: "gang", label: "Gang / verkeersruimte", lux: 100, task: 100, ugr: 28, ra: 40, u0: 0.4, workplane: 0, reflect: "licht", hours: 3000, defaultCeiling: 2.7 },
   { key: "sanitair", label: "Toilet / sanitair", lux: 200, task: 200, ugr: 25, ra: 80, u0: 0.4, workplane: 0, reflect: "licht", hours: 1500, defaultCeiling: 2.6 },
   { key: "technisch", label: "Technische ruimte", lux: 200, task: 200, ugr: 25, ra: 60, u0: 0.4, workplane: 0, reflect: "industrieel", hours: 500, defaultCeiling: 3 },

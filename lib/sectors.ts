@@ -14,12 +14,16 @@ export type Sector = {
   h1: string;
   eyebrow: string;
   intro: string;
-  photo: PhotoKey;
+  photo?: PhotoKey;
   /** Ruimtesoorten uit norms.ts die in de normtabel komen. */
   normKeys: string[];
-  preset: ToolPreset;
+  /** Eigen normtabel, voor toepassingen die niet (alleen) uit norms.ts komen. */
+  norms?: { title?: string; intro: string; head: string[]; rows: string[][]; note?: string; sources?: [string, string][] };
+  /** Ingestelde lichtplan-tool. Zonder preset: aanvraag op maat (buiten, sport, stal). */
+  preset?: ToolPreset;
+  custom?: { label: string; steps: string[]; fields: { name: string; label: string; placeholder?: string }[] };
   /** Voorbeeldruimte die de server doorrekent met de echte rekenmodule. */
-  example: { w: number; d: number; text: string };
+  example?: { w: number; d: number; text: string };
   advice: [string, string][];
   pitfalls: string[];
   faq: [string, string][];
@@ -322,12 +326,432 @@ export const SECTORS: Sector[] = [
       { href: "/lichtplan/magazijn/", label: "Lichtplan voor een magazijn" },
     ],
   },
+  {
+    slug: "horeca",
+    title: "Horecaverlichting: lichtplan voor keuken, restaurant en bar",
+    description:
+      "Verlichting voor uw horecazaak: 500 lux in de keuken, sfeer in het restaurant. Bereken gratis hoeveel LED-armaturen uw keuken nodig heeft, met verbruik en terugverdientijd.",
+    h1: "Lichtplan en verlichting voor horeca",
+    eyebrow: "Horecaverlichting · keuken en restaurant",
+    intro:
+      "In een horecazaak heeft elke ruimte een ander doel. De keuken is een werkplek met een harde eis uit de norm; in het restaurant draait het om sfeer, en daar schrijft de norm geen lichtniveau voor. Reken hieronder de keuken door, en lees verderop hoe u restaurant en bar aanpakt.",
+    normKeys: [],
+    norms: {
+      intro: "Eisen uit NEN-EN 12464-1:2021, tabel 37 (horeca). De tool rekent de bedrijfskeuken door met deze waarden.",
+      head: ["Ruimte", "Verlichtingssterkte", "Gelijkmatigheid U0", "Verblinding UGR", "Kleurweergave Ra"],
+      rows: [
+        ["Bedrijfskeuken", "500 lux", "≥ 0,60", "≤ 22", "≥ 80"],
+        ["Receptie, kassa, portiersbalie", "300 lux", "≥ 0,60", "≤ 22", "≥ 80"],
+        ["Buffet", "300 lux", "≥ 0,60", "≤ 22", "≥ 80"],
+        ["Zelfbedieningsrestaurant", "200 lux", "≥ 0,40", "≤ 22", "≥ 80"],
+        ["Vergader- en zaalruimte", "500 lux, regelbaar", "≥ 0,60", "≤ 19", "≥ 80"],
+        ["Restaurant, eetzaal, feestzaal", "geen eis: afstemmen op de sfeer", "–", "–", "≥ 80"],
+        ["Gang (hotel)", "100 lux, 's nachts lager", "≥ 0,40", "≤ 25", "≥ 80"],
+      ],
+      note: "Tussen keuken en restaurant hoort volgens de norm een overgangszone, zodat de ogen van het personeel kunnen wennen. Een bar staat niet apart in de tabel.",
+    },
+    preset: {
+      label: "Horecakeuken",
+      room: { type: "keuken", ceilingHeight: 2.7, ceilingType: "gips", environment: "vochtig" },
+      width: 8,
+      depth: 5,
+      kelvin: 4000,
+      current: "tl-t8",
+    },
+    example: { w: 8, d: 5, text: "Een restaurantkeuken van 8 × 5 meter met een plafond op 2,7 meter, nu verlicht met TL-armaturen." },
+    advice: [
+      ["Keuken: waterdicht en goed schoon te maken", "In een keuken komen damp en vet in het armatuur. Kies een gesloten armatuur met minimaal IP54, beter IP65, en een glad afdekscherm dat u kunt afnemen. 4000 K helpt om de kleur van vlees, vis en groente goed te beoordelen."],
+      ["Restaurant: sfeer met dimbaar warm licht", "Voor de eetzaal geeft de norm alleen een kleurweergave van minimaal Ra 80. Kies 2700 of 3000 K, liefst Ra 90, en maak het licht dimbaar: lichter tijdens de lunch, gedempt in de avond. Licht op de tafels en accenten op wanden werken beter dan één vlak plafondlicht."],
+      ["Bar en buffet: licht waar het werk is", "Achter de bar en bij het buffet wordt gewerkt en afgerekend: daar hoort 300 lux. Richt spots op het werkblad en het buffet, niet in de ogen van gasten aan de bar."],
+      ["Regelen per zone", "Keuken, eetzaal, terras en toiletten hebben elk andere tijden. Aparte groepen met een tijdschakeling of aanwezigheidssensor in toiletten en opslag voorkomen dat er licht brandt voor niemand."],
+    ],
+    pitfalls: [
+      "In de keuken open armaturen of losse TL-buizen: vet en damp vervuilen ze snel, en een gebroken buis boven voedsel is een risico.",
+      "Koel daglichtwit (6500 K) in het restaurant: het oogt kil en gasten blijven korter.",
+      "Eén schakelaar voor alles: het restaurantlicht brandt dan net zo lang als de keuken.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een horecakeuken?", "NEN-EN 12464-1:2021 vraagt gemiddeld 500 lux in een keuken, met een gelijkmatigheid van minimaal 0,6, UGR 22 en kleurweergave Ra 80. Op werkplekken waar de omstandigheden het vragen, kan de ontwerper dat verhogen."],
+      ["Hoeveel lux is nodig in een restaurant?", "Daar geeft de norm geen getal. De verlichting moet passen bij de gewenste sfeer; alleen een kleurweergave van minimaal Ra 80 is vastgelegd. Voor een zelfbedieningsrestaurant geldt wel 200 lux, en voor een buffet 300 lux."],
+      ["Welke lichtkleur kies ik voor horeca?", "In de keuken 4000 K: neutraal, zodat u kleur en garing goed ziet. In het restaurant 2700 tot 3000 K, voor een warme sfeer. Houd per ruimte één lichtkleur aan."],
+      ["Waarom zijn armaturen in een keuken waterdicht?", "Damp, vet en schoonmaakmiddelen komen in open armaturen terecht. Een gesloten armatuur met een hoge IP-waarde blijft langer schoon, gaat langer mee en is veilig af te nemen bij het schoonmaken."],
+    ],
+    related: [
+      { href: "/artikelen/nen-en-12464-1/", label: "NEN-EN 12464-1 in begrijpelijke taal" },
+      { href: "/lichtplan/winkel/", label: "Lichtplan winkel" },
+      { href: "/tl-naar-led/", label: "TL naar LED keuzehulp" },
+    ],
+  },
+  {
+    slug: "showroom",
+    title: "Showroomverlichting: lichtplan voor showroom en etalage",
+    description:
+      "Verlichting voor uw showroom: 300 lux algemeen, accentlicht op de producten en een goede kleurweergave. Bereken gratis hoeveel LED-armaturen uw showroom nodig heeft.",
+    h1: "Lichtplan en verlichting voor showrooms",
+    eyebrow: "Showroomverlichting · algemeen licht en accenten",
+    intro:
+      "In een showroom verkoopt het licht mee. Auto's, keukens, meubels of tegels moeten er op hun best uitzien, en klanten moeten prijzen en details goed kunnen zien. Bereken hieronder het algemene licht; accentverlichting op de producten werken we daarna samen met u uit.",
+    normKeys: [],
+    norms: {
+      intro: "Een showroom staat niet apart in NEN-EN 12464-1:2021. Wij rekenen met de eisen voor tentoonstellingsruimtes (tabel 39) en voor winkels (tabel 35).",
+      head: ["Ruimte", "Verlichtingssterkte", "Gelijkmatigheid U0", "Verblinding UGR", "Kleurweergave Ra"],
+      rows: [
+        ["Tentoonstellings- en beurshal", "300 lux", "≥ 0,40", "≤ 22", "≥ 80"],
+        ["Verkoopruimte algemeen", "300 lux", "≥ 0,40", "≤ 22", "≥ 80"],
+        ["Kassa en balie", "500 lux", "≥ 0,60", "≤ 19", "≥ 80"],
+        ["Paskamer", "300 lux", "≥ 0,40", "–", "≥ 90"],
+      ],
+      note: "Bij schappen en wanden vraagt de norm ook voldoende verticale verlichtingssterkte. Voor de etalage geeft de norm geen eis.",
+    },
+    preset: {
+      label: "Showroom",
+      room: { type: "showroom", ceilingHeight: 4, ceilingType: "beton" },
+      width: 20,
+      depth: 15,
+      kelvin: 4000,
+      current: "tl-t8",
+    },
+    example: { w: 20, d: 15, text: "Een showroom van 20 × 15 meter met een plafond op 4 meter, nu verlicht met TL-armaturen." },
+    advice: [
+      ["Twee lagen: algemeen licht en accent", "Het algemene licht zorgt dat de ruimte overal goed verlicht is (300 lux). Daarbovenop zetten richtbare spots de producten in de verf. Een accent dat drie tot vijf keer zo helder is als de omgeving valt duidelijk op."],
+      ["Kleurweergave Ra 90", "De norm vraagt Ra 80, maar voor lak, hout, stof en tegels is Ra 90 duidelijk beter: kleuren zien er dan in de showroom uit zoals bij de klant thuis."],
+      ["Lichtkleur passend bij het product", "4000 K voor auto's, techniek en sanitair; 3000 K voor meubels, keukens en hout. Houd per zone één lichtkleur aan."],
+      ["Etalage apart schakelen", "Zet de etalage op een eigen groep met een tijdschakelaar. Zo trekt hij 's avonds aandacht zonder dat de hele showroom brandt."],
+    ],
+    pitfalls: [
+      "Alleen spots en geen algemeen licht: harde schaduwen en donkere looproutes.",
+      "Spots die in de ogen van klanten schijnen of op glanzende lak spiegelen: richt ze schuin op het product.",
+      "Goedkope LED met Ra 80 of lager: kleuren ogen vlak en wijken af van de werkelijkheid.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig in een showroom?", "Voor het algemene licht 300 lux, gelijk aan een tentoonstellingsruimte of verkoopruimte in NEN-EN 12464-1:2021. Bij de balie en kassa 500 lux. Producten die u wilt laten opvallen, licht u met spots extra aan."],
+      ["Welke kleurweergave heb ik nodig?", "Minimaal Ra 80 volgens de norm. Voor producten waar kleur telt, zoals auto's, textiel, hout en tegels, adviseren wij Ra 90 of hoger."],
+      ["Hoe verlicht ik een etalage?", "Met richtbare spots op de producten en weinig licht op de ruit, zodat u geen spiegeling krijgt. De norm geeft geen eis; het gaat om opvallen vanaf de straat. Zet de etalage op een tijdschakelaar."],
+      ["Kan ik spots en armaturen in één offerte krijgen?", "Ja. De tool rekent het algemene licht door. Geef in het formulier aan welke producten u wilt uitlichten; dan nemen we de accentverlichting mee in de offerte."],
+    ],
+    related: [
+      { href: "/lichtplan/winkel/", label: "Lichtplan winkel" },
+      { href: "/artikelen/lumen-en-lux/", label: "Lumen en lux uitgelegd" },
+      { href: "/artikelen/ugr-waarde/", label: "UGR-waarde: verblinding uitgelegd" },
+    ],
+  },
+  {
+    slug: "terrein",
+    title: "Terreinverlichting: lichtplan voor parkeerplaats, laadperron en buitenterrein",
+    description:
+      "Verlichting voor uw bedrijfsterrein, parkeerplaats of laadperron: welke lichtniveaus EN 12464-2 aanhoudt, wat de regels voor lichthinder zijn en hoe u een plan op maat krijgt.",
+    h1: "Terreinverlichting voor bedrijven",
+    eyebrow: "Terreinverlichting · EN 12464-2",
+    intro:
+      "Een goed verlicht terrein is veiliger voor personeel, bezoekers en vrachtverkeer, en schrikt inbrekers af. Buitenverlichting rekent u anders dan binnen: er is geen plafond dat licht terugkaatst, de mast staat vaak op afstand, en de buren mogen er geen last van hebben. Daarom maken we voor terreinen een plan op maat.",
+    normKeys: [],
+    norms: {
+      intro: "Richtwaarden voor buitenwerkplekken uit EN 12464-2, zoals licht.de ze voor de editie van 2014 publiceerde. De huidige editie van 2024 werkt met lichtniveaus en contextfactoren; in uw plan rekenen we met die editie.",
+      head: ["Toepassing", "Verlichtingssterkte", "Gelijkmatigheid U0"],
+      rows: [
+        ["Voetpaden op het terrein", "5 lux", "≥ 0,25"],
+        ["Verkeer tot 10 km/u (heftrucks, langzaam verkeer)", "10 lux", "≥ 0,40"],
+        ["Normaal verkeer tot 40 km/u", "20 lux", "≥ 0,40"],
+        ["Laden, lossen en keren van voertuigen", "30 lux, 50 lux om labels te lezen", "≥ 0,40"],
+        ["Continu laden en lossen, open laadperrons", "50 lux", "≥ 0,40"],
+        ["Parkeerplaats: licht, middel, zwaar verkeer", "5, 10 of 20 lux", "≥ 0,25"],
+      ],
+      note: "Bron: licht.de, licht.wissen 13 (2012), gebaseerd op het ontwerp dat de editie 2014 werd. Controleer de waarde voor uw situatie altijd in het definitieve lichtplan.",
+    },
+    custom: {
+      label: "Bedrijfsterrein",
+      steps: [
+        "U stuurt een tekening of luchtfoto van het terrein, met de plekken waar licht nodig is.",
+        "Wij bepalen per zone het lichtniveau, kiezen masten of gevelarmaturen en rekenen de verdeling door.",
+        "U ontvangt het plan met productlijst en offerte van Lampgoedkoop Pro, excl. btw.",
+      ],
+      fields: [
+        { name: "type", label: "Wat wilt u verlichten?", placeholder: "Bijvoorbeeld: parkeerplaats, laadperron, looproute" },
+        { name: "size", label: "Afmetingen of oppervlakte", placeholder: "Bijvoorbeeld: 60 × 40 meter" },
+        { name: "mount", label: "Montage", placeholder: "Bijvoorbeeld: aan de gevel op 6 m, of masten" },
+      ],
+    },
+    advice: [
+      ["Eerst de zones, dan de armaturen", "Een laadperron vraagt tien keer zoveel licht als een voetpad. Verlicht per zone op het juiste niveau, in plaats van het hele terrein even fel."],
+      ["Schakel op tijd en daglicht", "Een tijdklok samen met een daglichtsensor is voor terreinverlichting een erkende energiebesparende maatregel (FG1). Dim 's nachts de zones waar niemand komt, of laat ze reageren op beweging."],
+      ["Richt het licht naar beneden", "Armaturen die vlak hangen en niet boven de horizon stralen, geven minder verblinding en minder lichthinder bij de buren. Dat is ook uw zorgplicht onder het Besluit activiteiten leefomgeving."],
+      ["Let op de lichtkleur", "3000 K is prettiger in de nacht en geeft minder hinder voor omwonenden en dieren dan koel wit. Voor camerabewaking is een goede gelijkmatigheid belangrijker dan een hoge lichtkleur."],
+    ],
+    pitfalls: [
+      "Breedstralers schuin omhoog richten: veel verblinding, veel klachten, en het licht valt waar u het niet nodig heeft.",
+      "Het hele terrein de hele nacht vol aan: buiten de werktijden is een fractie van het licht genoeg.",
+      "Alleen naar wattage kijken: bij buitenverlichting bepaalt de lichtverdeling van het armatuur hoeveel masten u nodig heeft.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig op een parkeerplaats?", "De gangbare richtwaarden uit EN 12464-2 zijn 5 lux bij licht verkeer, 10 lux bij middel verkeer en 20 lux bij zwaar verkeer, met een gelijkmatigheid van 0,25. De editie van 2024 werkt met niveaus die u kunt verhogen of verlagen naar de situatie."],
+      ["Hoeveel lux is nodig bij een laadperron?", "Voor continu laden en lossen bij open laadperrons 50 lux. Voor korte handelingen is 20 lux de richtwaarde, en waar labels gelezen moeten worden ook 50 lux."],
+      ["Zijn er regels voor lichthinder?", "Er zijn geen landelijke grenswaarden voor terreinverlichting. Onder het Besluit activiteiten leefomgeving geldt een zorgplicht om lichthinder te voorkomen, en uw gemeente kan in het omgevingsplan eigen regels stellen. Veel gemeenten gebruiken de Richtlijn lichthinder van de NSVV als maatstaf."],
+      ["Is terreinverlichting een erkende maatregel?", "Ja. Valt u onder de energiebesparingsplicht, dan staat een tijdklok met daglichtregeling voor terrein- en parkeerverlichting op de erkende maatregelenlijst (FG1). Armaturen met TL-buizen buiten vervangt u door LED-armaturen op een natuurlijk moment (GG1)."],
+    ],
+    related: [
+      { href: "/lichtplan/gevel/", label: "Gevelverlichting en lichthinder" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+      { href: "/lichtplan/parkeergarage/", label: "Lichtplan parkeergarage" },
+    ],
+  },
+  {
+    slug: "gevel",
+    title: "Gevelverlichting: regels voor lichthinder en een plan op maat",
+    description:
+      "Gevelverlichting voor uw bedrijfspand: welke grenswaarden de NSVV-richtlijn voor lichthinder aanhoudt, wat de wet zegt en hoe u de gevel mooi en zonder hinder verlicht.",
+    h1: "Gevelverlichting voor bedrijfspanden",
+    eyebrow: "Gevelverlichting · lichthinder",
+    intro:
+      "Een goed verlichte gevel maakt uw pand 's avonds zichtbaar en geeft een verzorgde indruk. Maar licht dat naar de buren of de hemel straalt, levert klachten op. De kunst is de gevel te verlichten en niet de omgeving. Daarvoor maken we een plan op maat.",
+    normKeys: [],
+    norms: {
+      title: "Grenswaarden voor lichthinder",
+      intro: "Er is geen landelijke lux-grens voor gevelverlichting. Gemeenten gebruiken vaak de Richtlijn lichthinder van de NSVV (2020). Dit zijn de grenswaarden voor licht dat op de gevel van een woning valt, per omgevingszone.",
+      head: ["Omgevingszone", "Op de woninggevel 07–23 u", "Op de woninggevel 23–07 u", "Lichtsterkte per armatuur 07–23 u", "Lichtsterkte per armatuur 23–07 u"],
+      rows: [
+        ["E1: natuurgebied", "2 lux", "1 lux", "2.500 cd", "0 cd"],
+        ["E2: landelijk gebied", "5 lux", "1 lux", "7.500 cd", "500 cd"],
+        ["E3: stedelijk, woonwijk", "10 lux", "2 lux", "10.000 cd", "1.000 cd"],
+        ["E4: stadscentrum, bedrijventerrein", "25 lux", "4 lux", "25.000 cd", "2.500 cd"],
+      ],
+      note: "Waarden zoals gemeenten ze uit de NSVV-richtlijn overnemen in ruimtelijke plannen. Uw gemeente kan in het omgevingsplan andere regels stellen; voor reclameverlichting hebben veel gemeenten eigen regels.",
+      sources: [
+        ["IPLO: lichthinder", "https://iplo.nl/thema/licht/lichthinder/"],
+        ["Voorbeeld toelichting omgevingszones (ruimtelijkeplannen.nl)", "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.0448.OSR2021BP0002-on01/b_NL.IMRO.0448.OSR2021BP0002-on01_tb4.pdf"],
+      ],
+    },
+    custom: {
+      label: "Gevelverlichting",
+      steps: [
+        "U stuurt foto's of een aanzicht van de gevel en vertelt wat u wilt uitlichten.",
+        "Wij kiezen armaturen, posities en richting, met oog voor de grenswaarden in uw omgevingszone.",
+        "U ontvangt het voorstel met productlijst en offerte van Lampgoedkoop Pro, excl. btw.",
+      ],
+      fields: [
+        { name: "facade", label: "Afmetingen van de gevel", placeholder: "Bijvoorbeeld: 30 m breed, 8 m hoog" },
+        { name: "zone", label: "Omgeving", placeholder: "Bijvoorbeeld: bedrijventerrein, naast woningen" },
+        { name: "goal", label: "Wat wilt u bereiken?", placeholder: "Bijvoorbeeld: logo uitlichten, gevel egaal aanlichten" },
+      ],
+    },
+    advice: [
+      ["Van dichtbij en naar de gevel toe", "Armaturen dicht bij de gevel, gericht langs de gevel omhoog of omlaag, verlichten het pand en weinig daarbuiten. Van ver weg aanstralen kost meer licht en verblindt sneller."],
+      ["Zo min mogelijk boven de daklijn", "Licht dat langs de gevel de lucht in gaat, is verspild en vergroot de hinder. Richt van boven naar beneden waar dat kan, of gebruik armaturen met een smalle bundel."],
+      ["Uit in de nacht", "Na 23.00 uur gelden in de richtlijn veel strengere grenswaarden. Een tijdschakelaar die de gevelverlichting om elf uur dimt of uitzet, houdt u ruim binnen de grenzen en scheelt stroom."],
+      ["Warm wit en IP65", "3000 K past bij de meeste gevels en oogt rustig. Buitenarmaturen moeten minimaal IP65 zijn."],
+    ],
+    pitfalls: [
+      "Breedstralers op de grond die in de ogen van voorbijgangers of verkeer schijnen.",
+      "De hele nacht vol aan: daar komen de meeste klachten van omwonenden vandaan.",
+      "Koel wit op baksteen: de gevel oogt grauw. Warm wit haalt de kleur van de steen beter naar voren.",
+    ],
+    faq: [
+      ["Mag ik mijn gevel zomaar verlichten?", "Meestal wel, maar u heeft een zorgplicht om lichthinder te voorkomen (Besluit activiteiten leefomgeving). Uw gemeente kan in het omgevingsplan eigen regels stellen, bijvoorbeeld voor reclame of in een beschermd gebied. Vraag het bij twijfel na bij de gemeente."],
+      ["Hoeveel licht mag er op de woning van de buren vallen?", "Volgens de NSVV-richtlijn lichthinder maximaal 2 tot 25 lux overdag en in de avond, afhankelijk van de omgevingszone, en 1 tot 4 lux tussen 23.00 en 07.00 uur. Het is een richtlijn; gemeenten nemen hem vaak over."],
+      ["Wat is een omgevingszone?", "De richtlijn deelt de omgeving in van E1 (natuurgebied, heel donker) tot E4 (stadscentrum of bedrijventerrein). Hoe donkerder de omgeving, hoe strenger de grenzen."],
+      ["Welke lichtkleur is het mooist op een gevel?", "Voor baksteen en hout meestal 2700 tot 3000 K. Voor moderne gevels van glas, staal of wit stucwerk kan 4000 K mooi zijn. Houd één lichtkleur per gevel aan."],
+    ],
+    related: [
+      { href: "/lichtplan/terrein/", label: "Terreinverlichting" },
+      { href: "/lichtplan/showroom/", label: "Lichtplan showroom" },
+      { href: "/artikelen/lumen-en-lux/", label: "Lumen en lux uitgelegd" },
+    ],
+  },
+  {
+    slug: "sportveld",
+    title: "Sportveldverlichting: lux-eisen voor voetbal, tennis en hockey",
+    description:
+      "LED-verlichting voor uw sportveld: welke lux de KNVB en de KNLTB vragen, de klassen uit EN 12193, de regels voor uitschakelen om 23.00 uur en hoe u een plan op maat krijgt.",
+    h1: "Sportveldverlichting met LED",
+    eyebrow: "Sportveldverlichting · EN 12193",
+    intro:
+      "Sportverenigingen en gemeenten stappen massaal over op LED: het verbruik daalt flink, het licht is gelijkmatiger en het veld is direct op volle sterkte. Welk lichtniveau u nodig heeft, hangt af van de sport en het niveau waarop gespeeld wordt. Een sportveld rekenen we altijd op maat door.",
+    normKeys: [],
+    norms: {
+      intro: "Gemiddelde verlichtingssterkte en gelijkmatigheid voor buitenvelden. Klasse I is topsport en wedstrijden met publiek, klasse II wedstrijden en training op niveau, klasse III recreatie en training.",
+      head: ["Sport en klasse", "Verlichtingssterkte", "Gelijkmatigheid U0", "Kleurweergave Ra"],
+      rows: [
+        ["Voetbal, klasse I (EN 12193)", "500 lux", "≥ 0,70", "–"],
+        ["Voetbal, klasse II (EN 12193)", "200 lux", "≥ 0,60", "–"],
+        ["Voetbal, klasse III (EN 12193)", "75 lux", "≥ 0,50", "–"],
+        ["Voetbal, officiële KNVB-wedstrijden", "200 lux (gebruikswaarde)", "–", "–"],
+        ["Tennis buiten, klasse I", "500 lux", "≥ 0,70", "≥ 70"],
+        ["Tennis buiten, klasse II (officiële KNLTB-wedstrijden: 300 lux)", "300 lux", "≥ 0,70", "≥ 60"],
+        ["Tennis buiten, klasse III", "200 lux", "≥ 0,60", "≥ 60"],
+      ],
+      note: "Tennis volgens de NOC*NSF-KNLTB-norm, die aansluit op EN 12193. Voor hockey en andere sporten gelden eisen van de eigen bond; die nemen we mee in uw plan.",
+      sources: [
+        ["KNVB: eisen aan verlichting", "https://www.knvb.nl/node/69179"],
+        ["Basisdocument ledverlichting tennisbanen (KNLTB)", "https://acc.centrecourt.nl/media/no2m5sbl/basisdocument-ledverlichting-tennisbanen.pdf"],
+        ["Bruidsschat omgevingsplan, art. 22.239 (IPLO)", "https://iplo.nl/publish/pages/191167/bruidsschat-omgevingsplan-artikelen-stb-versie-29-06-2026.pdf"],
+      ],
+    },
+    custom: {
+      label: "Sportveld",
+      steps: [
+        "U geeft de sport, het aantal velden en de bestaande masten door.",
+        "Wij rekenen de verlichting per veld door op het gewenste niveau, met aandacht voor strooilicht naar de omgeving.",
+        "U ontvangt het plan met productlijst en offerte van Lampgoedkoop Pro, excl. btw.",
+      ],
+      fields: [
+        { name: "sport", label: "Sport en aantal velden", placeholder: "Bijvoorbeeld: 2 voetbalvelden, 4 tennisbanen" },
+        { name: "level", label: "Gebruik", placeholder: "Bijvoorbeeld: training en competitie" },
+        { name: "masts", label: "Bestaande masten", placeholder: "Bijvoorbeeld: 6 masten van 18 m" },
+      ],
+    },
+    advice: [
+      ["Kies het niveau per veld", "Een trainingsveld heeft genoeg aan klasse III, het hoofdveld met competitiewedstrijden aan klasse II. Met dimbare LED kunt u op één veld beide: vol voor wedstrijden, gedimd voor training."],
+      ["Bestaande masten hergebruiken", "Vaak kunnen de masten blijven staan en vervangt u alleen de armaturen. Laat de mast wel controleren op het gewicht en de windbelasting van de nieuwe armaturen."],
+      ["Strooilicht beperken", "Moderne LED-schijnwerpers met een scherpe afscherming houden het licht op het veld. Dat voorkomt klachten van omwonenden en is beter voor dieren rond het sportpark."],
+      ["Uit om 23.00 uur", "Buitensportverlichting moet uit tussen 23.00 en 07.00 uur en als er niet gesport of onderhouden wordt. Een tijdschakeling of besturing per veld regelt dat automatisch."],
+    ],
+    pitfalls: [
+      "Alle velden op het hoogste niveau verlichten: dat kost veel meer armaturen en stroom dan nodig.",
+      "Nieuwe armaturen op oude masten zonder de constructie te laten controleren.",
+      "Geen regeling per veld: het licht brandt dan op velden waar niemand traint.",
+    ],
+    faq: [
+      ["Hoeveel lux is nodig op een voetbalveld?", "Voor officiële KNVB-wedstrijden is verlichting met een gebruikswaarde van 200 lux verplicht. EN 12193 hanteert voor voetbal buiten 75 lux voor training en recreatie (klasse III), 200 lux voor wedstrijden (klasse II) en 500 lux voor topsport (klasse I)."],
+      ["Hoeveel lux is nodig op een tennisbaan?", "Voor officiële KNLTB-wedstrijden 300 lux met een gelijkmatigheid van 0,7. Recreatief tennis kan met 200 lux, topsport vraagt 500 lux."],
+      ["Hoe laat moet de sportveldverlichting uit?", "Tussen 23.00 en 07.00 uur moet de verlichting van buitensportvelden uit, en ook als er niet gesport of onderhouden wordt. Uitzonderingen zijn er voor festiviteiten en evenementen die de gemeente aanwijst. De regel staat in de bruidsschat van het omgevingsplan (artikel 22.239); uw gemeente kan hem aanpassen."],
+      ["Hoeveel bespaart LED op een sportveld?", "Dat hangt af van de oude installatie, het aantal branduren en of u dimt bij training. Wij rekenen het in het plan voor uw velden uit, met verbruik en terugverdientijd."],
+    ],
+    related: [
+      { href: "/lichtplan/padel/", label: "Padelbaanverlichting" },
+      { href: "/lichtplan/terrein/", label: "Terreinverlichting" },
+      { href: "/artikelen/lumen-en-lux/", label: "Lumen en lux uitgelegd" },
+    ],
+  },
+  {
+    slug: "padel",
+    title: "Padelbaanverlichting: hoeveel lux en welke armaturen?",
+    description:
+      "LED-verlichting voor padelbanen binnen en buiten: richtwaarden voor recreatie en wedstrijden, verblinding door het glas en een plan op maat met offerte.",
+    h1: "Verlichting voor padelbanen",
+    eyebrow: "Padelverlichting · binnen en buiten",
+    intro:
+      "Padel groeit hard, en een padelbaan vraagt iets anders dan een tennisbaan: de baan is kleiner, de bal komt hoog van de glazen wanden en spelers kijken veel omhoog. Verblinding is daarom het grootste aandachtspunt. Wij rekenen uw banen op maat door.",
+    normKeys: [],
+    norms: {
+      intro: "Richtwaarden die fabrikanten opgeven op basis van de prestatie-eisen van de KNLTB. Vraag de actuele eisen voor uw competitie altijd na bij de KNLTB.",
+      head: ["Niveau", "Buiten", "Binnen", "Gelijkmatigheid U0"],
+      rows: [
+        ["Recreatief", "200 lux", "300 lux", "≥ 0,50"],
+        ["Nationale competitie", "300 lux", "500 lux", "≥ 0,70"],
+        ["Internationaal", "500 lux", "750 lux", "≥ 0,70"],
+      ],
+      note: "Bron: fabrikantdocumentatie met de KNLTB-prestatie-eisen (2023). Voor buitenbanen geldt ook de regel dat de verlichting tussen 23.00 en 07.00 uur uit moet.",
+    },
+    custom: {
+      label: "Padelbaan",
+      steps: [
+        "U geeft het aantal banen door, binnen of buiten, en het niveau waarop gespeeld wordt.",
+        "Wij kiezen armaturen en posities, zo dat spelers niet in het licht kijken bij een hoge bal.",
+        "U ontvangt het plan met productlijst en offerte van Lampgoedkoop Pro, excl. btw.",
+      ],
+      fields: [
+        { name: "courts", label: "Aantal banen", placeholder: "Bijvoorbeeld: 4 banen" },
+        { name: "where", label: "Binnen of buiten", placeholder: "Bijvoorbeeld: buiten, met bestaande palen" },
+        { name: "level", label: "Gebruik", placeholder: "Bijvoorbeeld: recreatief en competitie" },
+      ],
+    },
+    advice: [
+      ["Armaturen buiten de baan", "Plaats de armaturen langs de zijkanten, buiten het speelveld en niet recht boven de baan. Dan kijken spelers bij een lob niet recht in het licht."],
+      ["Let op het glas", "De glazen achterwanden weerspiegelen licht. Armaturen met een asymmetrische bundel en afscherming voorkomen dat spelers en publiek verblind worden."],
+      ["Dimbaar voor training en wedstrijd", "Met dimbare armaturen speelt u recreatief op een lager niveau en zet u het licht hoger bij competitie. Dat scheelt stroom."],
+      ["Buiten: uit om 23.00 uur", "Ook voor buiten-padelbanen geldt dat de verlichting tussen 23.00 en 07.00 uur uit moet, en als er niet gespeeld wordt. Een tijdschakeling of reserveringskoppeling regelt dat."],
+    ],
+    pitfalls: [
+      "Armaturen recht boven de baan: bij elke hoge bal kijken spelers in de lamp.",
+      "Te weinig licht op de achterwanden: spelers verliezen de bal na een rebound.",
+      "Buitenbanen zonder afscherming naar de omgeving: klachten van omwonenden.",
+    ],
+    faq: [
+      ["Hoeveel lux heeft een padelbaan nodig?", "Fabrikanten geven op basis van de KNLTB-eisen voor buitenbanen 200 lux recreatief, 300 lux voor nationale competitie en 500 lux internationaal. Binnen liggen de waarden hoger: 300, 500 en 750 lux. Vraag voor uw competitie de actuele eisen na bij de KNLTB."],
+      ["Hoeveel armaturen heeft een padelbaan nodig?", "Dat hangt af van het niveau, de hoogte van de palen en het armatuur. Gangbaar is een opstelling met armaturen aan beide lange zijden; wij rekenen het voor uw baan uit."],
+      ["Mag de verlichting van een padelbaan 's avonds aan?", "Buiten moet sportverlichting uit tussen 23.00 en 07.00 uur en als er niet gesport wordt. Uw gemeente kan in het omgevingsplan andere tijden vastleggen."],
+      ["Kan ik bestaande tennisverlichting gebruiken voor padel?", "Soms, als u een tennisbaan ombouwt tot padelbanen. Maar de banen zijn kleiner en de lichtverdeling moet anders. Laat de bestaande opstelling doorrekenen voordat u besluit."],
+    ],
+    related: [
+      { href: "/lichtplan/sportveld/", label: "Sportveldverlichting" },
+      { href: "/artikelen/ugr-waarde/", label: "Verblinding (UGR) uitgelegd" },
+      { href: "/lichtplan/terrein/", label: "Terreinverlichting" },
+    ],
+  },
+  {
+    slug: "stal",
+    title: "Stalverlichting: wettelijke eisen en LED voor varkens, pluimvee en melkvee",
+    description:
+      "LED-stalverlichting: wat het Besluit houders van dieren vraagt voor varkens, pluimvee en kalkoenen, het advies voor melkvee, en een plan op maat met offerte.",
+    h1: "Stalverlichting met LED",
+    eyebrow: "Stalverlichting · Besluit houders van dieren",
+    intro:
+      "In een stal is licht geen bijzaak: voor een aantal diersoorten staat het minimale lichtniveau en de donkerperiode in de wet, en bij melkvee heeft licht invloed op de productie. Daarbij moeten armaturen tegen vocht, stof en ammoniak kunnen. Wij maken voor uw stal een plan op maat.",
+    normKeys: [],
+    norms: {
+      title: "Wat de wet vraagt",
+      intro: "Eisen uit het Besluit houders van dieren en, voor vleeskuikens, EU-richtlijn 2007/43/EG. Voor alle dieren geldt: geen permanente duisternis en geen permanent kunstlicht, en genoeg licht om de dieren op elk moment te kunnen controleren.",
+      head: ["Dier", "Lichtniveau", "Licht- en donkerperiode"],
+      rows: [
+        ["Varkens", "minimaal 40 lux, verticaal gemeten op dierhoogte", "minimaal 8 uur per dag licht"],
+        ["Vleeskuikens", "minimaal 20 lux op ooghoogte, over minimaal 80% van het leefoppervlak", "minimaal 6 uur donker per 24 uur, waarvan 4 uur aaneengesloten"],
+        ["Leghennen", "geen getal in de wet", "8 uur aaneengesloten donker per 24 uur, met een schemerperiode"],
+        ["Kalkoenen", "minimaal 20 lux", "8 uur rustperiode"],
+        ["Konijnen", "voedsters minimaal 20 lux gedurende 8 uur", "minimaal 8 uur licht en 8 uur donker"],
+        ["Kalveren", "geen getal; daglicht via lichtdoorlatend materiaal (2% of 5% van de vloer)", "–"],
+        ["Melkvee (advies, geen wet)", "150 tot 200 lux", "16 uur licht, 8 uur donker"],
+      ],
+      note: "Het advies voor melkvee komt uit praktijkonderzoek van Wageningen UR. Voor paarden geeft de wet geen lichtniveau.",
+      sources: [
+        ["Besluit houders van dieren (BWBR0035217)", "https://wetten.overheid.nl/BWBR0035217/"],
+        ["Richtlijn 2007/43/EG, vleeskuikens", "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32007L0043"],
+        ["Wageningen UR, PraktijkRapport Rundvee 34", "https://edepot.wur.nl/34273"],
+      ],
+    },
+    custom: {
+      label: "Stal",
+      steps: [
+        "U geeft het soort dieren, de afmetingen van de stal en de hoogte van de nok en goot door.",
+        "Wij rekenen het lichtniveau op dierhoogte door, met armaturen die geschikt zijn voor stallen.",
+        "U ontvangt het plan met productlijst en offerte van Lampgoedkoop Pro, excl. btw.",
+      ],
+      fields: [
+        { name: "animals", label: "Diersoort en aantal", placeholder: "Bijvoorbeeld: 120 melkkoeien" },
+        { name: "size", label: "Afmetingen van de stal", placeholder: "Bijvoorbeeld: 60 × 30 m, goot 4 m, nok 9 m" },
+        { name: "now", label: "Huidige verlichting", placeholder: "Bijvoorbeeld: 30 TL-armaturen 2 × 58 W" },
+      ],
+    },
+    advice: [
+      ["Meet op dierhoogte", "De wettelijke eisen gelden op de hoogte van het dier, niet op de vloer of op werkhoogte. Een plan voor een varkensstal rekent dus anders dan een plan voor een werkplaats."],
+      ["Armaturen voor de stalomgeving", "Kies gesloten armaturen met minimaal IP65 en vraag na of ze bestand zijn tegen ammoniak en reinigen met de hogedrukspuit. Gewone armaturen verkleuren en gaan snel stuk."],
+      ["Licht- en donkerritme automatiseren", "Een tijdschakeling of lichtcomputer met schemerfunctie zorgt dat de licht- en donkerperiodes elke dag kloppen, ook in het weekend. Voor leghennen is een schemerperiode verplicht."],
+      ["Gelijkmatig licht", "Bij vleeskuikens moet 80% van het leefoppervlak het minimumniveau halen. Meer armaturen met minder vermogen geven een gelijkmatiger beeld dan een paar zware lampen."],
+    ],
+    pitfalls: [
+      "Armaturen zonder ammoniakbestendigheid: verkleurde kappen, corrosie en uitval binnen een paar jaar.",
+      "Meten op de vloer in plaats van op dierhoogte: dan haalt u op papier de norm, maar in de praktijk niet.",
+      "Licht met de hand aan- en uitzetten: de verplichte donkerperiode wordt dan snel vergeten.",
+    ],
+    faq: [
+      ["Hoeveel lux is verplicht in een varkensstal?", "Minimaal 40 lux, verticaal gemeten op de hoogte van de dieren, gedurende minimaal 8 uur per dag. Zo staat het in artikel 2.23 van het Besluit houders van dieren."],
+      ["Hoeveel lux hebben vleeskuikens nodig?", "Minimaal 20 lux op ooghoogte van de dieren, over minimaal 80% van het leefoppervlak. Vanaf dag 7 tot 3 dagen voor het slachten moeten de dieren per 24 uur minimaal 6 uur donker hebben, waarvan 4 uur aaneengesloten."],
+      ["Hoeveel licht hebben melkkoeien nodig?", "Daar is geen wettelijke eis voor. Onderzoek van Wageningen UR adviseert 16 uur licht van 150 tot 200 lux en 8 uur donker: dat geeft een hogere melkgift dan korter licht."],
+      ["Welke lichtkleur gebruik ik in een stal?", "Voor de meeste stallen neutraal wit (4000 K). Voor pluimvee gebruiken sommige houders speciaal licht; geef het in de aanvraag aan, dan nemen we het mee."],
+    ],
+    related: [
+      { href: "/tl-naar-led/", label: "TL naar LED keuzehulp" },
+      { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
+      { href: "/artikelen/lumen-en-lux/", label: "Lumen en lux uitgelegd" },
+    ],
+  },
 ];
+
+export const sectorLabel = (s: Sector) => s.preset?.label ?? s.custom?.label ?? s.slug;
 
 export const sectorBySlug = (slug: string) => SECTORS.find((s) => s.slug === slug);
 
 /** Rekent de voorbeeldruimte door met dezelfde module als de tool, zodat de getallen op de pagina kloppen. */
 export function sectorExample(s: Sector) {
+  if (!s.preset || !s.example) return null;
   const room: Room = {
     id: "voorbeeld",
     name: s.preset.label,

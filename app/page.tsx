@@ -45,7 +45,7 @@ const SPACES: { title: string; lux: string; text: string; photo: PhotoKey; slug:
 ];
 
 export default function Home() {
-  const heroEx = sectorExample(sectorBySlug("kantoor")!);
+  const heroEx = sectorExample(sectorBySlug("kantoor")!)!;
   const posts = getArticles().slice(0, 6);
   const picks = featuredPerGroup();
   const homePromo = promosFor("home")[0];

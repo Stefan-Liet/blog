@@ -122,3 +122,30 @@ export async function sendDownloadMails(lead: Lead, doc: { title: string; url: s
     { replyTo: lead.email },
   );
 }
+
+export async function sendAanvraagMails(lead: Lead, topic: string) {
+  await send(
+    lead.email,
+    `Uw aanvraag: ${topic}`,
+    wrap(`
+  <p>Beste ${esc(lead.name)},</p>
+  <p>Bedankt voor uw aanvraag voor ${esc(topic.toLowerCase())}. Een specialist van Lampgoedkoop Pro bekijkt uw gegevens en neemt binnen één werkdag contact met u op.</p>
+  <p>Heeft u tekeningen of foto's? Beantwoord deze mail en stuur ze mee.</p>`),
+    { replyTo: SALES },
+  );
+  await send(
+    SALES,
+    `Aanvraag op maat: ${lead.company} (${topic})`,
+    wrap(`
+  <p style="font-size:18px;font-weight:bold">Aanvraag lichtplan op maat: ${esc(topic)}</p>
+  <table style="font-size:14px">
+    <tr><td style="padding-right:12px">Naam</td><td>${esc(lead.name)}</td></tr>
+    <tr><td style="padding-right:12px">Bedrijf</td><td>${esc(lead.company)}</td></tr>
+    <tr><td style="padding-right:12px">E-mail</td><td><a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a></td></tr>
+    <tr><td style="padding-right:12px">Telefoon</td><td>${esc(lead.phone || "-")}</td></tr>
+    <tr><td style="padding-right:12px">Nieuwsbrief</td><td>${lead.marketing ? "ja" : "nee"}</td></tr>
+  </table>
+  ${lead.notes ? `<p><strong>Project:</strong><br>${esc(lead.notes).replace(/\n/g, "<br>")}</p>` : ""}`),
+    { replyTo: lead.email },
+  );
+}

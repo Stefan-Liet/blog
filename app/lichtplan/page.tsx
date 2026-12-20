@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SECTORS } from "@/lib/sectors";
+import { SECTORS, sectorLabel } from "@/lib/sectors";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
 import { photos } from "@/lib/images";
@@ -102,14 +102,14 @@ export default function Page() {
         <div className="wrap">
           <div className="section__head">
             <h2>Snel starten per type ruimte</h2>
-            <p>De tool staat daar al ingesteld op de juiste norm, plafondhoogte en huidige verlichting.</p>
+            <p>Binnen staat de tool al ingesteld op de juiste norm, plafondhoogte en huidige verlichting. Voor buiten, sport en stallen maken we een plan op maat.</p>
           </div>
           <ul className="sector-grid">
             {SECTORS.map((x) => (
               <li key={x.slug}>
                 <Link href={`/lichtplan/${x.slug}/`}>
                   <strong>{x.slug.charAt(0).toUpperCase() + x.slug.slice(1)}</strong>
-                  <span>{x.preset.label}, {x.preset.room.ceilingHeight} m</span>
+                  <span>{x.preset ? `${x.preset.label}, ${x.preset.room.ceilingHeight} m` : `${sectorLabel(x)}, plan op maat`}</span>
                 </Link>
               </li>
             ))}

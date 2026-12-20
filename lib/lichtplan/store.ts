@@ -71,3 +71,7 @@ export async function saveDownload(args: { lead: Lead; document: string; role: s
     p_source: args.source.slice(0, 300),
   });
 }
+
+export async function saveAanvraag(args: { lead: Lead; topic: string; source: string }) {
+  return rpc<{ id: string }>("submit_aanvraag", { p_lead: args.lead, p_topic: args.topic, p_source: args.source.slice(0, 300) });
+}

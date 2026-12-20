@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
+import { MaatwerkForm } from "@/components/MaatwerkForm";
 import { TrustBar } from "@/components/TrustBar";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { CURRENT_SYSTEMS, roomType } from "@/lib/lichtplan/norms";
 import { photos } from "@/lib/images";
-import { SECTORS, sectorBySlug, sectorExample as example } from "@/lib/sectors";
+import { SECTORS, sectorBySlug, sectorExample as example, sectorLabel } from "@/lib/sectors";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export const generateStaticParams = () => SECTORS.map((s) => ({ sector: s.slug }
 export async function generateMetadata({ params }: { params: Promise<{ sector: string }> }): Promise<Metadata> {
   const s = sectorBySlug((await params).sector);
   if (!s) return {};
-  const p = photos[s.photo];
+  const p = photos[s.photo ?? "tekentafel"];
   return {
     title: s.title,
     description: s.description,
@@ -34,9 +35,10 @@ const eur0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR"
 export default async function Page({ params }: { params: Promise<{ sector: string }> }) {
   const s = sectorBySlug((await params).sector);
   if (!s) notFound();
-  const photo = photos[s.photo];
-  const { plan, r } = example(s);
-  const cur = CURRENT_SYSTEMS.find((c) => c.key === s.preset.current);
+  const photo = s.photo ? photos[s.photo] : null;
+  const ex = example(s);
+  const cur = CURRENT_SYSTEMS.find((c) => c.key === s.preset?.current);
+  const label = sectorLabel(s);
   const url = `${site.url}/lichtplan/${s.slug}/`;
 
   const jsonLd = {
@@ -50,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
         description: s.description,
         inLanguage: "nl-NL",
         isPartOf: { "@id": `${site.url}/#website` },
-        primaryImageOfPage: `${site.url}${photo.src}`,
+        ...(photo ? { primaryImageOfPage: `${site.url}${photo.src}` } : {}),
         about: { "@type": "Thing", name: s.h1 },
       },
       {
@@ -58,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: "Lichtplan", item: `${site.url}/lichtplan/` },
-          { "@type": "ListItem", position: 3, name: s.preset.label, item: url },
+          { "@type": "ListItem", position: 3, name: label, item: url },
         ],
       },
       {
@@ -74,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
       <header className="page-head lp-head">
         <div className="wrap">
           <nav className="crumbs" aria-label="Kruimelpad">
-            <Link href="/">Home</Link> / <Link href="/lichtplan/">Lichtplan</Link> / <span>{s.preset.label}</span>
+            <Link href="/">Home</Link> / <Link href="/lichtplan/">Lichtplan</Link> / <span>{label}</span>
           </nav>
           <p className="eyebrow">{s.eyebrow}</p>
           <h1>{s.h1}</h1>
@@ -85,40 +87,89 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
 
       <section className="section lp-section">
         <div className="wrap">
-          <LichtplanTool preset={s.preset} />
+          {s.preset ? (
+            <LichtplanTool preset={s.preset} />
+          ) : s.custom ? (
+            <div className="maatwerk">
+              <div>
+                <h2>Zo werkt een plan op maat</h2>
+                <p>
+                  {label} rekent u niet met een binnen-lichtplan door: er is geen plafond dat licht terugkaatst en de armaturen staan vaak op
+                  afstand of hoogte. Daarom rekent een specialist het voor u door.
+                </p>
+                <ol className="maatwerk__steps">{s.custom.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+                {photo && (
+                  <figure className="cover">
+                    <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 960px) 100vw, 520px" />
+                  </figure>
+                )}
+              </div>
+              <MaatwerkForm topic={s.slug} label={label} fields={s.custom.fields} />
+            </div>
+          ) : null}
         </div>
       </section>
 
+      {s.preset && s.example && ex && (
       <section className="section section--steel">
         <div className="wrap lp-intro">
           <div>
             <h2>Rekenvoorbeeld</h2>
             <p>{s.example.text} Doorgerekend met dezelfde module als de tool hierboven, bij een stroomprijs van € 0,25 per kWh:</p>
-            {r && r.fixture ? (
+            {ex.r && ex.r.fixture ? (
               <dl className="example">
-                <div><dt>Armaturen</dt><dd>{r.count} × {r.fixture.name}</dd></div>
-                <div><dt>Verlichtingssterkte</dt><dd>{r.achievedLux} lux (norm {r.targetLux} lux)</dd></div>
-                {r.uniformity != null && <div><dt>Gelijkmatigheid U0</dt><dd>{dec2.format(r.uniformity)} (norm {dec2.format(r.u0Target ?? 0)})</dd></div>}
-                <div><dt>Vermogen</dt><dd>{num.format(r.watt)} W, {dec1.format(r.watt / r.area)} W/m²</dd></div>
-                <div><dt>Verbruik</dt><dd>{num.format(r.kwhPerYear)} kWh per jaar</dd></div>
-                {plan.totals.savingPerYear != null && plan.totals.savingPerYear > 0 && (
-                  <div><dt>Besparing t.o.v. {cur?.label.split(" (")[0]}</dt><dd>{eur0.format(plan.totals.savingPerYear)} per jaar</dd></div>
+                <div><dt>Armaturen</dt><dd>{ex.r.count} × {ex.r.fixture.name}</dd></div>
+                <div><dt>Verlichtingssterkte</dt><dd>{ex.r.achievedLux} lux (norm {ex.r.targetLux} lux)</dd></div>
+                {ex.r.uniformity != null && <div><dt>Gelijkmatigheid U0</dt><dd>{dec2.format(ex.r.uniformity)} (norm {dec2.format(ex.r.u0Target ?? 0)})</dd></div>}
+                <div><dt>Vermogen</dt><dd>{num.format(ex.r.watt)} W, {dec1.format(ex.r.watt / ex.r.area)} W/m²</dd></div>
+                <div><dt>Verbruik</dt><dd>{num.format(ex.r.kwhPerYear)} kWh per jaar</dd></div>
+                {ex.plan.totals.savingPerYear != null && ex.plan.totals.savingPerYear > 0 && (
+                  <div><dt>Besparing t.o.v. {cur?.label.split(" (")[0]}</dt><dd>{eur0.format(ex.plan.totals.savingPerYear)} per jaar</dd></div>
                 )}
-                {plan.totals.paybackYears != null && <div><dt>Terugverdientijd materiaal</dt><dd>{dec1.format(plan.totals.paybackYears)} jaar</dd></div>}
+                {ex.plan.totals.paybackYears != null && <div><dt>Terugverdientijd materiaal</dt><dd>{dec1.format(ex.plan.totals.paybackYears)} jaar</dd></div>}
               </dl>
             ) : (
               <p>Voor deze ruimte maken we een plan op maat.</p>
             )}
             <p className="lp-muted lp-small">Indicatief: zonder installatiekosten en met webshopprijzen excl. btw. Uw eigen maten en stroomprijs vult u in de tool in.</p>
           </div>
-          <figure className="cover">
+          {photo && (<figure className="cover">
             <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 960px) 100vw, 520px" />
-          </figure>
+          </figure>)}
         </div>
       </section>
+      )}
 
       <section className="section">
         <div className="wrap">
+          {s.norms ? (
+            <>
+              <div className="section__head">
+                <h2>{s.norms.title ?? "Wat de norm vraagt"}</h2>
+                <p>{s.norms.intro}</p>
+              </div>
+              <div className="lp-table-wrap">
+                <table className="lp-table">
+                  <thead>
+                    <tr>{s.norms.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {s.norms.rows.map((row) => (
+                      <tr key={row[0]}>{row.map((c, i) => <td key={i}>{c}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {s.norms.note && <p className="lp-small lp-muted">{s.norms.note}</p>}
+              {s.norms.sources && (
+                <div className="sources">
+                  <h3>Bronnen</h3>
+                  <ul>{s.norms.sources.map(([l, u]) => <li key={u}><a href={u} rel="noopener nofollow">{l}</a></li>)}</ul>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
           <div className="section__head">
             <h2>Wat de norm vraagt</h2>
             <p>Eisen uit NEN-EN 12464-1:2021 per ruimte. De tool rekent met deze waarden.</p>
@@ -150,6 +201,8 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
               </tbody>
             </table>
           </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -192,7 +245,7 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
               {s.related.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
               {SECTORS.filter((o) => o.slug !== s.slug && !s.related.some((l) => l.href.endsWith(`/${o.slug}/`)))
                 .slice(0, 3)
-                .map((o) => <li key={o.slug}><Link href={`/lichtplan/${o.slug}/`}>Lichtplan {o.preset.label.toLowerCase()}</Link></li>)}
+                .map((o) => <li key={o.slug}><Link href={`/lichtplan/${o.slug}/`}>{o.preset ? `Lichtplan ${sectorLabel(o).toLowerCase()}` : sectorLabel(o)}</Link></li>)}
             </ul>
           </div>
         </div>
