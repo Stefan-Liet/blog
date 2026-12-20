@@ -2,7 +2,7 @@
 
 export type CeilingType = "systeemplafond" | "gips" | "beton" | "open";
 export type Environment = "normaal" | "vochtig";
-export type FixtureKind = "paneel" | "downlight" | "waterdicht" | "lichtlijn" | "highbay";
+export type FixtureKind = "paneel" | "downlight" | "spot" | "waterdicht" | "lichtlijn" | "highbay";
 export type Preference = "auto" | FixtureKind;
 export type CurrentSystem = "onbekend" | "tl-t8" | "tl-t5" | "hpi" | "halogeen" | "led-oud";
 export type RetrofitLamp = "T8-60" | "T8-120" | "T8-150" | "T5-55" | "T5-85" | "T5-115" | "T5-145" | "PL-C" | "PL-L";
@@ -65,6 +65,21 @@ export type Fixture = {
   image: string | null;
   source: string | null;
   onRequest: boolean;
+  /**
+   * Armatuur dat uit losse artikelen bestaat (behuizing + buis of lamp). De offerte krijgt dan
+   * een regel per onderdeel; price is de som. variants: dezelfde buis of lamp in een andere lichtkleur.
+   */
+  parts?: FixturePart[];
+};
+
+export type FixturePart = {
+  sku: string;
+  name: string;
+  qty: number;
+  price: number | null;
+  url: string | null;
+  inStock: boolean;
+  variants?: Record<string, { sku: string; name: string; price: number | null; url: string | null; inStock: boolean }>;
 };
 
 export type PlacedFixture = { x: number; y: number };
@@ -115,6 +130,8 @@ export type QuoteLine = {
   unitPrice: number | null; // incl. btw, zoals in de webshop
   onRequest: boolean;
   url: string | null;
+  /** Leverbaar volgens de webshop; ontbreekt bij oudere opgeslagen plannen. */
+  inStock?: boolean;
 };
 
 export type Plan = {

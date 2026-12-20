@@ -343,7 +343,7 @@ export function calculate(input: ProjectInput): Plan {
       if (!tube) warnings.push(`Geen LED-vervanger gevonden voor ${RETROFIT_LABELS[r.lamp]}; we zoeken er een voor u uit.`);
       if (r.lamp.startsWith("T5") || r.lamp.startsWith("PL")) warnings.push("Controleer het voorschakelapparaat (HF of ombouw naar netspanning); dat bepaalt de juiste LED-uitvoering.");
       if (tube) investExcl += ((tube.price ?? 0) * qty) / 1.21;
-      if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url });
+      if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url, inStock: tube.inStock });
       rooms.push({
         roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "ombouwen", targetLux: t.lux,
         achievedLux: null, uniformity: null, ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra, ugrOk: null,
@@ -379,6 +379,8 @@ export function calculate(input: ProjectInput): Plan {
       let score = n * unitCost(f) + ((n * f.watt * t.hours) / 1000) * kwhPrice * 5;
       if (t.ugr <= 19 && !f.ugr19) score *= 1.35;
       if (f.onRequest) score *= 1.05;
+      // Bij vrijwel gelijke kosten gaat een leverbaar armatuur voor.
+      else if (!f.inStock) score *= 1.08;
       if (!best || score < best.score) best = { f, l, score };
     }
     const f = best!.f;
@@ -407,13 +409,19 @@ export function calculate(input: ProjectInput): Plan {
     if (l.u0 < t.u0 * 0.9) warnings.push("De lichtverdeling is wat ongelijkmatig; bij de definitieve berekening verfijnen we de plaatsing.");
     if (bs.length && l.avg < t.lux * 0.98) warnings.push("Door schaduw van muren of kasten halen we hier met een regelmatig raster het normniveau niet; de specialist kijkt naar een aangepaste plaatsing.");
     if (l.ws.some((w) => !w.ok)) warnings.push("Niet elke werkplek haalt het aanbevolen niveau; overweeg extra werkplekverlichting.");
+    if (f.kind === "spot" && kelvin > 3000) warnings.push("De Lighto LED-spots zijn er alleen in warm wit (3000 K); voor een koelere lichtkleur kiezen we een andere spot.");
     if (f.lumenEstimated) warnings.push("Lichtstroom van dit armatuur is geschat; de definitieve berekening gebruikt de fotometrische gegevens.");
     const watt = n * f.watt;
     const kwh = (watt * t.hours) / 1000;
     // Zelfde lichtstroom met de huidige techniek: zo schatten we wat de oude installatie verbruikt.
     const oldKwh = oldEff ? ((n * f.lumen) / oldEff) * t.hours / 1000 : null;
     if (oldKwh !== null) investExcl += (n * (f.price ?? f.estimatePrice ?? 0)) / 1.21;
-    addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url });
+    if (f.parts?.length)
+      for (const p of f.parts) {
+        const v = p.variants?.[String(kelvin)] ?? p;
+        addLine(`p-${v.sku}`, { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock });
+      }
+    else addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url, inStock: f.inStock });
     rooms.push({
       roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "nieuw", targetLux: t.lux,
       achievedLux: Math.round(l.avg), uniformity: round(l.u0, 2), ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra,

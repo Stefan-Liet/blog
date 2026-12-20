@@ -108,7 +108,6 @@ export default function Page() {
           <nav className="crumbs" aria-label="Kruimelpad">
             <Link href="/">Home</Link> / <span>Energiebesparingsplicht</span>
           </nav>
-          <p className="eyebrow">Wet- en regelgeving · bijgewerkt 19 december 2026</p>
           <h1 className="h1--long">Energiebesparingsplicht en verlichting: wat moet u vóór 1 december 2027 regelen?</h1>
           <p>
             Verbruikt uw locatie 50.000 kWh of 25.000 m³ aardgasequivalent per jaar of meer, dan moet u alle maatregelen nemen die zich

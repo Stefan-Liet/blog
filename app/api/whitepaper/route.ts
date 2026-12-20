@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { pushLeadToCrm } from "@/lib/crm";
 import { mailConfigured, sendDownloadMails } from "@/lib/lichtplan/mail";
 import { saveDownload, storeConfigured } from "@/lib/lichtplan/store";
 import { sanitizeLead } from "@/lib/lichtplan/validate";
@@ -29,9 +30,10 @@ export async function POST(req: Request) {
   const role = str(body.role, 60);
   const locations = str(body.locations, 5).replace(/\D/g, "");
 
+  let id: string | null = null;
   if (storeConfigured()) {
     try {
-      await saveDownload({ lead, document: WHITEPAPER.slug, role, locations, source: req.headers.get("referer") ?? "" });
+      ({ id } = await saveDownload({ lead, document: WHITEPAPER.slug, role, locations, source: req.headers.get("referer") ?? "" }));
     } catch (e) {
       console.error("download opslaan mislukt", e);
       if (String(e).includes("rate limit"))
@@ -48,5 +50,17 @@ export async function POST(req: Request) {
       console.error("download-mail mislukt", e);
     }
   }
+  await pushLeadToCrm({
+    type: "whitepaper",
+    externalId: id,
+    lead,
+    title: `Whitepaper-download ${lead.company}`,
+    summary: [
+      `Download whitepaper "${WHITEPAPER.title}" via lampenwijzer.nl.`,
+      role ? `Functie: ${role}` : "",
+      locations ? `Aantal locaties: ${locations}` : "",
+      lead.phone ? `Telefoon: ${lead.phone}` : "",
+    ].filter(Boolean).join("\n"),
+  });
   return NextResponse.json({ ok: true, url });
 }

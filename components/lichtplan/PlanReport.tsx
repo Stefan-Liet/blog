@@ -154,6 +154,7 @@ export function Quote({ plan }: { plan: Plan }) {
                 {l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}</a> : l.name}
                 {l.sku && <span className="lp-muted"> · art. {l.sku}</span>}
                 {l.onRequest && <span className="lp-tag">op aanvraag</span>}
+                {!l.onRequest && l.inStock === false && <span className="lp-tag">levertijd op aanvraag</span>}
               </td>
               <td className="lp-num">{l.unitPrice !== null ? eur.format(l.unitPrice / 1.21) : "op aanvraag"}</td>
               <td className="lp-num">{l.unitPrice !== null ? eur.format((l.unitPrice / 1.21) * l.qty) : "op aanvraag"}</td>

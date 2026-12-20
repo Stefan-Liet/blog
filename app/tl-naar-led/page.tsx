@@ -82,7 +82,6 @@ export default function Page() {
           <nav className="crumbs" aria-label="Kruimelpad">
             <Link href="/">Home</Link> / <span>TL naar LED</span>
           </nav>
-          <p className="eyebrow">Keuzehulp · bijgewerkt 20 december 2026</p>
           <h1 className="h1--long">TL naar LED: welke LED-buis, of toch een nieuw armatuur?</h1>
           <p>
             Vul in wat er nu hangt. U ziet direct welke LED-buis past, wat ombouwen of een nieuw armatuur kost en na hoeveel jaar elke route

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { pushLeadToCrm } from "@/lib/crm";
 import { calculate } from "@/lib/lichtplan/calc";
 import { mailConfigured, sendCustomerMail, sendSalesMail } from "@/lib/lichtplan/mail";
 import { saveSubmission, storeConfigured, uploadFloorplan } from "@/lib/lichtplan/store";
@@ -63,6 +64,23 @@ export async function POST(req: Request) {
     results.forEach((r) => r.status === "rejected" && console.error("lichtplan mail mislukt", r.reason));
     mailed = results[0].status === "fulfilled";
   }
+
+  const rooms = plan.rooms.length;
+  const onRequest = plan.lines.filter((l) => l.onRequest).length;
+  await pushLeadToCrm({
+    type: "lichtplan",
+    externalId: id,
+    lead,
+    title: `Lichtplan ${lead.company}`,
+    summary: [
+      `Lichtplan via lampenwijzer.nl: ${rooms} ${rooms === 1 ? "ruimte" : "ruimtes"}, ${plan.totals.fixtures} armaturen, ${plan.totals.watt} W.`,
+      onRequest ? `${onRequest} offerteregel(s) op aanvraag: prijs nog bepalen.` : "",
+      lead.phone ? `Telefoon: ${lead.phone}` : "",
+      lead.notes ? `Opmerking klant: ${lead.notes}` : "",
+    ].filter(Boolean).join("\n"),
+    valueExVat: plan.totals.priceExcl || null,
+    url: planUrl,
+  });
 
   return NextResponse.json({ ok: true, id, token, planUrl, stored, mailed, plan });
 }

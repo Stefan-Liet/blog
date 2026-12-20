@@ -42,6 +42,10 @@ const SPACES: { title: string; lux: string; text: string; photo: PhotoKey; slug:
   { title: "Magazijn", lux: "150 – 300 lx", text: "Highbays tussen de stellingen, ook bij 10 meter hoogte.", photo: "magazijn", slug: "magazijn" },
   { title: "Werkplaats", lux: "300 – 500 lx", text: "Gelijkmatig licht op de werkbank, goede kleurweergave.", photo: "werkplaats", slug: "werkplaats" },
   { title: "Winkel", lux: "300 lx", text: "Algemeen licht plus accent op de schappen.", photo: "winkel", slug: "winkel" },
+  { title: "Bedrijfshal", lux: "300 lx", text: "LED-highbays voor productie en opslag onder een hoog dak.", photo: "bedrijfshal", slug: "bedrijfshal" },
+  { title: "School", lux: "500 lx", text: "Klaslokalen en trainingsruimtes, met extra licht op het bord.", photo: "school", slug: "school" },
+  { title: "Horeca", lux: "500 lx", text: "Waterdichte armaturen met goede kleurweergave in de keuken.", photo: "horeca", slug: "horeca" },
+  { title: "Parkeergarage", lux: "75 lx", text: "IP65-lichtlijnen boven de rijbanen, met sensoren te dimmen.", photo: "parkeergarage", slug: "parkeergarage" },
 ];
 
 export default function Home() {
@@ -54,7 +58,6 @@ export default function Home() {
       <section className="hero hero--lp">
         <div className="wrap hero__grid">
           <div>
-            <p className="eyebrow">Gratis lichtplan · volgens NEN-EN 12464-1</p>
             <h1>Lichtplan maken voor uw bedrijfspand.</h1>
             <p className="hero__lede">
               Teken uw ruimtes in en zie binnen tien minuten hoeveel armaturen u nodig heeft, waar ze komen en wat het
@@ -84,21 +87,23 @@ export default function Home() {
       </section>
 
       <section className="section" id="hoe-het-werkt">
-        <div className="wrap">
-          <div className="section__head">
+        <div className="wrap how">
+          <figure>
+            <Image src={photos.overleg.src} alt={photos.overleg.alt} width={photos.overleg.width} height={photos.overleg.height} sizes="(max-width: 900px) 100vw, 520px" />
+          </figure>
+          <div>
             <h2>Van plattegrond naar offerte in drie stappen</h2>
-            <p>Geen software installeren, geen account, geen kennis van lichtberekeningen nodig.</p>
+            <p className="lp-muted">Geen software installeren, geen account, geen kennis van lichtberekeningen nodig.</p>
+            <ol className="steps">
+              {STEPS.map(([t, d]) => (
+                <li key={t}>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="steps__cta"><Link className="btn btn--amber" href="/lichtplan/">Start uw lichtplan</Link></p>
           </div>
-          <ol className="steps">
-            {STEPS.map(([t, d], i) => (
-              <li key={t}>
-                <span className="steps__num">{i + 1}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="steps__cta"><Link className="btn btn--amber" href="/lichtplan/">Start uw lichtplan</Link></p>
         </div>
       </section>
 
@@ -118,6 +123,16 @@ export default function Home() {
                   <span className="space__text">{s.text}</span>
                   <span className="space__link">Lichtplan voor uw {s.title.toLowerCase()}</span>
                 </span>
+              </Link>
+            ))}
+          </div>
+          <div className="photo-band photo-band--spaced">
+            {([["terrein", "Buitenterrein en laaddocks"], ["sportveld", "Sportvelden"], ["stal", "Stallen"]] as const).map(([k, t]) => (
+              <Link key={k} href={`/lichtplan/${k}/`} className="photo-band__item">
+                <figure>
+                  <Image src={photos[k].src} alt={photos[k].alt} width={photos[k].width} height={photos[k].height} sizes="(max-width: 760px) 100vw, 380px" />
+                  <figcaption>{t}: plan op maat door een specialist</figcaption>
+                </figure>
               </Link>
             ))}
           </div>
@@ -145,7 +160,6 @@ export default function Home() {
             <p>Vul aantal lampen, vermogen en branduren in. U ziet direct de besparing per jaar en de terugverdientijd.</p>
           </div>
           <div className="hero__panel">
-            <p className="hero__panel-title">Wat levert LED uw pand op?</p>
             <Calculator compact proUrl={site.proUrl} />
           </div>
         </div>
@@ -176,10 +190,9 @@ export default function Home() {
             <p>Geen chronologische blog, maar vaste onderwerpen die per vraag worden uitgebouwd.</p>
           </div>
           <ol className="index">
-            {clusters.map((c, i) => (
+            {clusters.map((c) => (
               <li key={c.slug}>
                 <Link href={`/onderwerpen/${c.slug}/`}>
-                  <span className="index__num">{String(i + 1).padStart(2, "0")}</span>
                   <span className="index__title">{c.title}</span>
                   <span className="index__short">{c.short}</span>
                 </Link>

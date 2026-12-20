@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2026-12-20",
   "fixtures": [
     {
       "id": "waterdicht-t8-l12-tp-136d",
@@ -175,6 +175,337 @@
       "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/i/n/inesa-140mm-400lm_1.jpg",
       "source": "https://meerdanlicht.nl",
       "onRequest": false
+    },
+    {
+      "id": "waterdicht-tp-158d-buis",
+      "sku": null,
+      "kind": "waterdicht",
+      "name": "Lighto waterdicht armatuur IP65 | 1x T8 LED 150 cm | 22W | met Lighto LED TL-buis",
+      "watt": 22,
+      "lumen": 2420,
+      "lumenEstimated": true,
+      "ip": 65,
+      "ugr19": false,
+      "mounts": [
+        "opbouw",
+        "pendel"
+      ],
+      "minHeight": 2.4,
+      "maxHeight": 6,
+      "distribution": "breed",
+      "price": 22.6,
+      "inStock": false,
+      "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-1x24w-150cm-ip65-waterdicht.html",
+      "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/L/TL_houder.jpg",
+      "source": "https://gloeilampgoedkoop.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "TP-158D",
+          "name": "Lighto | LED TL Armatuur | T8 | 1x24W | 150cm | IP65 | Waterdicht",
+          "qty": 1,
+          "price": 18.4,
+          "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-1x24w-150cm-ip65-waterdicht.html",
+          "inStock": true
+        },
+        {
+          "sku": "T8-L15-22E1-840",
+          "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+          "qty": 1,
+          "price": 4.2,
+          "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+          "inStock": false,
+          "variants": {
+            "4000": {
+              "sku": "T8-L15-22E1-840",
+              "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+              "price": 4.2,
+              "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+              "inStock": false
+            },
+            "5000": {
+              "sku": "T8-L15-22E1-840",
+              "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+              "price": 4.2,
+              "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+              "inStock": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterdicht-tp-136d-buis",
+      "sku": null,
+      "kind": "waterdicht",
+      "name": "Lighto waterdicht armatuur IP65 | 1x T8 LED 120 cm | 18W | met Lighto LED TL-buis",
+      "watt": 18,
+      "lumen": 2880,
+      "lumenEstimated": true,
+      "ip": 65,
+      "ugr19": false,
+      "mounts": [
+        "opbouw",
+        "pendel"
+      ],
+      "minHeight": 2.4,
+      "maxHeight": 6,
+      "distribution": "breed",
+      "price": 21.6,
+      "inStock": false,
+      "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-1x18w-120cm-ip65-waterdicht.html",
+      "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/L/TL_houder_1.jpg",
+      "source": "https://gloeilampgoedkoop.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "TP-136D",
+          "name": "Lighto | LED TL Armatuur | T8 | 1x18W | 120cm | IP65 | Waterdicht",
+          "qty": 1,
+          "price": 17.35,
+          "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-1x18w-120cm-ip65-waterdicht.html",
+          "inStock": false
+        },
+        {
+          "sku": "700015",
+          "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+          "qty": 1,
+          "price": 4.25,
+          "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+          "inStock": true,
+          "variants": {
+            "3000": {
+              "sku": "700014",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 830 Warm Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-830-warm-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "4000": {
+              "sku": "700015",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "5000": {
+              "sku": "700015",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "6500": {
+              "sku": "700016",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 865 Daglicht | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-865-daglicht-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterdicht-tp-258d-buis",
+      "sku": null,
+      "kind": "waterdicht",
+      "name": "Lighto waterdicht armatuur IP65 | 2x T8 LED 150 cm | 44W | met Lighto LED TL-buis",
+      "watt": 44,
+      "lumen": 4840,
+      "lumenEstimated": true,
+      "ip": 65,
+      "ugr19": false,
+      "mounts": [
+        "opbouw",
+        "pendel"
+      ],
+      "minHeight": 2.4,
+      "maxHeight": 6,
+      "distribution": "breed",
+      "price": 29.95,
+      "inStock": false,
+      "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-2x24w-150cm-ip65-waterdicht.html",
+      "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/L/TL_houder_5.jpg",
+      "source": "https://gloeilampgoedkoop.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "TP-258D",
+          "name": "Lighto | LED TL Armatuur | T8 | 2x24W | 150cm | IP65 | Waterdicht",
+          "qty": 1,
+          "price": 21.55,
+          "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-2x24w-150cm-ip65-waterdicht.html",
+          "inStock": false
+        },
+        {
+          "sku": "T8-L15-22E1-840",
+          "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+          "qty": 2,
+          "price": 4.2,
+          "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+          "inStock": false,
+          "variants": {
+            "4000": {
+              "sku": "T8-L15-22E1-840",
+              "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+              "price": 4.2,
+              "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+              "inStock": false
+            },
+            "5000": {
+              "sku": "T8-L15-22E1-840",
+              "name": "Lighto | LED TL Buis | T8 | 22W | 150cm | vervangt 58W TL buis",
+              "price": 4.2,
+              "url": "https://gloeilampgoedkoop.nl/led-t8-tl-buis-150cm.html",
+              "inStock": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterdicht-tp-236d-buis",
+      "sku": null,
+      "kind": "waterdicht",
+      "name": "Lighto waterdicht armatuur IP65 | 2x T8 LED 120 cm | 36W | met Lighto LED TL-buis",
+      "watt": 36,
+      "lumen": 5760,
+      "lumenEstimated": true,
+      "ip": 65,
+      "ugr19": false,
+      "mounts": [
+        "opbouw",
+        "pendel"
+      ],
+      "minHeight": 2.4,
+      "maxHeight": 6,
+      "distribution": "breed",
+      "price": 29,
+      "inStock": false,
+      "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-2x18w-120cm-ip65-waterdicht.html",
+      "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/T/L/TL_houder_4.jpg",
+      "source": "https://gloeilampgoedkoop.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "TP-236D",
+          "name": "Lighto | LED TL Armatuur | T8 | 2x18W | 120cm | IP65 | Waterdicht",
+          "qty": 1,
+          "price": 20.5,
+          "url": "https://gloeilampgoedkoop.nl/led-tl-armatuur-t8-2x18w-120cm-ip65-waterdicht.html",
+          "inStock": false
+        },
+        {
+          "sku": "700015",
+          "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+          "qty": 2,
+          "price": 4.25,
+          "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+          "inStock": true,
+          "variants": {
+            "3000": {
+              "sku": "700014",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 830 Warm Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-830-warm-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "4000": {
+              "sku": "700015",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "5000": {
+              "sku": "700015",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 840 Koel Wit | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-840-koel-wit-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": true
+            },
+            "6500": {
+              "sku": "700016",
+              "name": "Lighto | LED TL buis | T8 | 18W | 2880lm | 120cm | 865 Daglicht | vervangt 36W TL buis | EM/Mains",
+              "price": 4.25,
+              "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-865-daglicht-vervangt-36w-tl-buis-conventioneel-em.html",
+              "inStock": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-6097719998937-gu10",
+      "sku": null,
+      "kind": "spot",
+      "name": "Lighto inbouwspot kantelbaar wit | GU10 | met Lighto LED-spot 4W 345 lm dimbaar",
+      "watt": 4,
+      "lumen": 345,
+      "lumenEstimated": false,
+      "ip": 20,
+      "ugr19": false,
+      "mounts": [
+        "inbouw"
+      ],
+      "minHeight": 2.2,
+      "maxHeight": 3.5,
+      "distribution": "smal",
+      "price": 6.39,
+      "inStock": true,
+      "url": "https://meerdanlicht.nl/inbouwspot-wit-rond-kantelbaar-gu10-fitting-68-mm",
+      "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600097_4.jpg",
+      "source": "https://meerdanlicht.nl",
+      "onRequest": false,
+      "parts": [
+        {
+          "sku": "6097719998937",
+          "name": "Lighto | Inbouwspot kantelbaar wit rond | Met GU10 Fitting",
+          "qty": 1,
+          "price": 4.2,
+          "url": "https://meerdanlicht.nl/inbouwspot-wit-rond-kantelbaar-gu10-fitting-68-mm",
+          "inStock": true
+        },
+        {
+          "sku": "700126",
+          "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+          "qty": 1,
+          "price": 2.19,
+          "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+          "inStock": true,
+          "variants": {
+            "3000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "4000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "5000": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            },
+            "6500": {
+              "sku": "700126",
+              "name": "Lighto | LED lamp | GU10 Fitting | Spot | Helder | 50mm | 4W | 345lm | 3000K Warm Wit | Dimbaar",
+              "price": 2.19,
+              "url": "https://gloeilampgoedkoop.nl/gu10-9d-4w-345lm-3000k-220-240v-36-gu10-glass-pc.html",
+              "inStock": true
+            }
+          }
+        }
+      ]
     },
     {
       "sku": null,

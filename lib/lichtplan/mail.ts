@@ -37,7 +37,7 @@ function planTable(plan: Plan) {
     .map(
       (l) => `<tr>
         <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${l.qty}×</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${esc(l.name)}${l.sku ? `<br><span style="color:#55626a;font-size:13px">art. ${esc(l.sku)}</span>` : ""}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7">${esc(l.name)}${l.sku ? `<br><span style="color:#55626a;font-size:13px">art. ${esc(l.sku)}${!l.onRequest && l.inStock === false ? " · levertijd op aanvraag" : ""}</span>` : ""}</td>
         <td style="padding:6px 8px;border-bottom:1px solid #e2e5e7;text-align:right;white-space:nowrap">${l.unitPrice !== null ? eur((l.unitPrice / 1.21) * l.qty) : "op aanvraag"}</td>
       </tr>`,
     )

@@ -32,7 +32,6 @@ export default function Page() {
           <nav className="crumbs" aria-label="Kruimelpad">
             <Link href="/">Home</Link> / <Link href="/energiebesparingsplicht/">Energiebesparingsplicht</Link> / <span>Checklist</span>
           </nav>
-          <p className="eyebrow">Gratis whitepaper · PDF · {WHITEPAPER.pages} pagina&apos;s</p>
           <h1 className="h1--long">{WHITEPAPER.title}</h1>
           <p>{DESC}</p>
         </div>

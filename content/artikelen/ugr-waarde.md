@@ -28,6 +28,8 @@ De schaal loopt in de praktijk van 10 tot 30, in stappen van 3:
 | 25 | Industrie, magazijn, technische ruimten. |
 | 28 | Gangen, verkeersruimten, parkeergarages. |
 
+<figure class="prose-figure"><img src="/images/luxmeter.webp" alt="Luxmeter op een bureau onder LED-panelen" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Lux meet u met een luxmeter; de UGR-waarde niet. Die volgt uit het armatuur en de opstelling.</figcaption></figure>
+
 ## Welke UGR de norm vraagt
 
 NEN-EN 12464-1 geeft per ruimte of taak een **maximale** UGR (UGR<sub>L</sub>). Een paar voorbeelden uit de tabellen waarmee onze [lichtplan-tool](/lichtplan/) rekent:

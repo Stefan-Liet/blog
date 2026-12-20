@@ -10,7 +10,7 @@ const s = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0
 const oneOf = <T extends string>(v: unknown, opts: readonly T[], def: T): T => (opts.includes(v as T) ? (v as T) : def);
 
 const CEILINGS = ["systeemplafond", "gips", "beton", "open"] as const;
-const PREFS = ["auto", "paneel", "downlight", "waterdicht", "lichtlijn", "highbay"] as const;
+const PREFS = ["auto", "paneel", "downlight", "spot", "waterdicht", "lichtlijn", "highbay"] as const;
 const LAMPS = ["T8-60", "T8-120", "T8-150", "T5-55", "T5-85", "T5-115", "T5-145", "PL-C", "PL-L"] as const;
 
 export function sanitizeInput(raw: unknown): ProjectInput | null {
