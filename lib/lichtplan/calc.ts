@@ -19,7 +19,7 @@ import {
   roomType,
   utilisation,
 } from "./norms";
-import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomInstall, RoomOption, RoomResult, RoomUpgrade, Workstation, WorkstationResult } from "./types";
+import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RailStyle, FixturePart, PartVariant, RoomInstall, RoomOption, RoomResult, RoomUpgrade, Workstation, WorkstationResult } from "./types";
 
 export const FIXTURES = (fixturesData as { fixtures: Fixture[] }).fixtures;
 
@@ -297,7 +297,24 @@ function installFor(room: Room, objects: PlanObject[], positions: PlacedFixture[
 /** Armatuursoorten met een verzorgde uitstraling, in volgorde van voorkeur. */
 const NICE_KINDS: string[] = ["downlight", "spot", "rail", "paneel"];
 
-const unitCost = (f: Fixture) => f.price ?? f.estimatePrice ?? 100;
+/** Onderdeel in de gekozen lichtkleur en, bij rails, de gekozen kleur en spot. */
+export function resolvePart(p: FixturePart, kelvin: number, rail?: RailStyle): PartVariant & { qty: number } {
+  let v: PartVariant = p.variants?.[String(kelvin)] ?? p;
+  const style = rail ?? { color: "wit", spot: "basis" };
+  if (p.styleBy === "railColor") v = p.styles?.[style.color] ?? v;
+  if (p.styleBy === "railSpot") v = p.styles?.[`${style.spot}-${style.color}`] ?? v;
+  return { ...v, qty: p.qty };
+}
+
+/** Productfoto van een armatuur; bij rails de foto van de gekozen spot. */
+export function fixtureImage(f: Fixture, kelvin = 4000, rail?: RailStyle): string | null {
+  const spot = f.parts?.find((p) => p.styleBy === "railSpot");
+  return (spot && resolvePart(spot, kelvin, rail).image) || f.image || null;
+}
+
+/** Prijs per armatuur (incl. btw); bij een samengesteld armatuur de som van de gekozen onderdelen. */
+const unitCost = (f: Fixture, kelvin = 4000, rail?: RailStyle) =>
+  f.parts?.length ? f.parts.reduce((s, p) => { const v = resolvePart(p, kelvin, rail); return s + (v.price ?? 0) * v.qty; }, 0) : f.price ?? f.estimatePrice ?? 100;
 
 function retrofitTube(lamp: RetrofitLamp, kelvin: number): Product | null {
   // TL-buizen: dezelfde keuze als de TL-naar-LED-keuzehulp (op 'vervangt … W', niet op de soms foute lengte).
@@ -321,7 +338,7 @@ export function inside(room: Room, w: Workstation) {
 }
 
 /** Railverlichting als extra optie in winkels, kantoren, horeca en ontvangstruimtes. */
-function railOption(room: Room, ws: Workstation[], bs: Blocker[], kelvin: number): RoomOption | undefined {
+function railOption(room: Room, ws: Workstation[], bs: Blocker[], kelvin: number, railStyle?: RailStyle): RoomOption | undefined {
   if (!RAIL_OPTION_TYPES.includes(room.type)) return undefined;
   const rail = candidates({ ...room, preference: "rail" }).find((f) => !f.onRequest);
   if (!rail) return undefined;
@@ -333,8 +350,8 @@ function railOption(room: Room, ws: Workstation[], bs: Blocker[], kelvin: number
   const full = l.positions.length <= area / 1.5;
   const n = full ? l.positions.length : Math.max(1, Math.round(area / 12));
   const lines: QuoteLine[] = (rail.parts ?? []).map((p) => {
-    const v = p.variants?.[String(kelvin)] ?? p;
-    return { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock };
+    const v = resolvePart(p, kelvin, railStyle);
+    return { sku: v.sku, name: v.name, qty: n * v.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock, image: v.image ?? null };
   });
   const incl = lines.reduce((s, x) => s + (x.unitPrice ?? 0) * x.qty, 0);
   return {
@@ -345,7 +362,7 @@ function railOption(room: Room, ws: Workstation[], bs: Blocker[], kelvin: number
 }
 
 export function calculate(input: ProjectInput): Plan {
-  const { kwhPrice, kelvin } = input.settings;
+  const { kwhPrice, kelvin, rail: railStyle } = input.settings;
   const oldEff = currentSystem(input.settings.current).eff;
   // Investering (materiaal excl. btw) van alleen de ruimtes waarvoor we een besparing kunnen berekenen.
   let investExcl = 0;
@@ -408,7 +425,7 @@ export function calculate(input: ProjectInput): Plan {
     const scored = options.map((f) => {
       const l = layoutFor(room, f, ws);
       const n = l.positions.length;
-      let score = n * unitCost(f) + ((n * f.watt * t.hours) / 1000) * kwhPrice * 5;
+      let score = n * unitCost(f, kelvin, railStyle) + ((n * f.watt * t.hours) / 1000) * kwhPrice * 5;
       if (t.ugr <= 19 && !f.ugr19) score *= 1.15;
       // Praktisch: meer dan één armatuur per 1,5 m² is onrustig en duur om te installeren.
       if (n > (room.w * room.h) / 1.5) score *= 1.6;
@@ -432,14 +449,15 @@ export function calculate(input: ProjectInput): Plan {
     let upgrade: RoomUpgrade | undefined;
     if (room.preference === "auto" && STAY_TYPES.includes(room.type) && !NICE_KINDS.includes(best!.f.kind)) {
       const nice = scored.filter((x) => NICE_KINDS.includes(x.f.kind) && x.ok && x.l.positions.length <= (room.w * room.h) / 1.2);
-      const pick = cheapest(nice.filter((x) => !x.f.onRequest)) ?? cheapest(nice);
+      // Alleen uit ons eigen assortiment; hebben we niets fraaiers, dan bieden we niets aan.
+      const pick = cheapest(nice.filter((x) => !x.f.onRequest));
       if (pick) {
         const n = pick.l.positions.length;
-        const priceExcl = round((n * unitCost(pick.f)) / 1.21, 2);
+        const priceExcl = round((n * unitCost(pick.f, kelvin, railStyle)) / 1.21, 2);
         upgrade = {
-          preference: pick.f.kind, label: KIND_LABELS[pick.f.kind] ?? pick.f.kind, fixtureName: pick.f.name, image: pick.f.image ?? null,
+          preference: pick.f.kind, label: KIND_LABELS[pick.f.kind] ?? pick.f.kind, fixtureName: pick.f.name, image: fixtureImage(pick.f, kelvin, railStyle),
           count: n, achievedLux: Math.round(pick.l.avg), watt: round(n * pick.f.watt), priceExcl, onRequest: pick.f.onRequest,
-          extraExcl: round(priceExcl - (best!.l.positions.length * unitCost(best!.f)) / 1.21, 2),
+          extraExcl: round(priceExcl - (best!.l.positions.length * unitCost(best!.f, kelvin, railStyle)) / 1.21, 2),
         };
       }
     }
@@ -478,11 +496,11 @@ export function calculate(input: ProjectInput): Plan {
     const conv = CONVENTIONAL[f.kind];
     const convKwh = conv ? ((n * f.lumen) / conv.eff) * t.hours / 1000 : null;
     const oldKwh = oldEff ? ((n * f.lumen) / oldEff) * t.hours / 1000 : null;
-    if (oldKwh !== null) investExcl += (n * (f.price ?? f.estimatePrice ?? 0)) / 1.21;
+    if (oldKwh !== null) investExcl += (n * (f.parts?.length ? unitCost(f, kelvin, railStyle) : f.price ?? f.estimatePrice ?? 0)) / 1.21;
     if (f.parts?.length)
       f.parts.forEach((p, i) => {
-        const v = p.variants?.[String(kelvin)] ?? p;
-        addLine(`p-${v.sku}`, { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock, image: v.image ?? p.image ?? (i === 0 ? f.image : null) });
+        const v = resolvePart(p, kelvin, railStyle);
+        addLine(`p-${v.sku}`, { sku: v.sku, name: v.name, qty: n * v.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock, image: v.image ?? p.image ?? (i === 0 ? f.image : null) });
       });
     else addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url, inStock: f.inStock, image: f.image });
     rooms.push({
@@ -492,7 +510,7 @@ export function calculate(input: ProjectInput): Plan {
       fixture: { id: f.id, name: f.name, sku: f.sku, watt: f.watt, lumen: f.lumen, onRequest: f.onRequest },
       count: n, positions: l.positions, workstations: l.ws, watt: round(watt), kwhPerYear: round(kwh),
       costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), conventionalKwhPerYear: convKwh === null ? null : round(convKwh), upgrade, warnings, install, sourcing,
-      option: f.kind === "rail" || upgrade?.preference === "rail" ? undefined : railOption(room, ws, bs, kelvin),
+      option: f.kind === "rail" || upgrade?.preference === "rail" ? undefined : railOption(room, ws, bs, kelvin, railStyle),
     });
   }
 

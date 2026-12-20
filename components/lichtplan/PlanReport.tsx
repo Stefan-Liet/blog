@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import fixturesData from "@/content/fixtures.json";
 import { trust } from "@/lib/site";
-import { CURRENT_SYSTEMS, maintenance } from "@/lib/lichtplan/norms";
-import type { Plan, RoomResult } from "@/lib/lichtplan/types";
+import { CURRENT_SYSTEMS, RAIL_COLORS, RAIL_SPOTS, maintenance } from "@/lib/lichtplan/norms";
+import type { Plan, RailStyle, RoomResult } from "@/lib/lichtplan/types";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 const eur0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -121,6 +121,8 @@ type DocProps = {
   kwhPrice?: number;
   kelvin?: number;
   current?: string;
+  /** Gekozen kleur en spot voor railverlichting. */
+  rail?: RailStyle;
   /** De plattegrond met armaturen (PlanCanvas). */
   canvas: ReactNode;
 };
@@ -137,7 +139,8 @@ function Chapter({ n, title, children, id }: { n: number; title: string; childre
   );
 }
 
-export function PlanDocument({ plan, company, contact, date, reference, kwhPrice, kelvin, current, canvas }: DocProps) {
+export function PlanDocument({ plan, company, contact, date, reference, kwhPrice, kelvin, current, rail, canvas }: DocProps) {
+  const railStyle: RailStyle = rail ?? { color: "wit", spot: "basis" };
   const t = plan.totals;
   const area = plan.rooms.reduce((s, r) => s + r.area, 0);
   const newRooms = plan.rooms.filter((r) => r.mode === "nieuw" && r.achievedLux !== null);
@@ -306,93 +309,103 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
         )}
       </Chapter>
 
-      {upgrades.length > 0 && (
-        <Chapter n={++n} title="Optie: een fraaiere uitvoering">
+      {(upgrades.length > 0 || options.length > 0) && (
+        <Chapter n={++n} title="Opties">
           <p>
-            Het plan gaat uit van de armaturen die aan de norm voldoen en over vijf jaar het voordeligst zijn, aanschaf en stroom samen. In ruimtes waar mensen werken of bezoekers ontvangen,
-            kiest u misschien liever voor een verzorgder beeld. Deze uitvoering haalt dezelfde norm, met armaturen uit ons assortiment.
+            Naast het basisplan zijn er uitvoeringen die een ruimte een verzorgder of flexibeler uitstraling geven. Ze komen allemaal uit
+            ons eigen assortiment en zijn niet opgenomen in de totalen en de offerte.
           </p>
-          <div className="lp-table-wrap">
-            <table className="lp-doc__table">
-              <thead>
-                <tr>
-                  <th scope="col">Ruimte</th>
-                  <th scope="col">Uitvoering</th>
-                  <th scope="col" className="lp-num">Aantal</th>
-                  <th scope="col" className="lp-num">Ēm berekend</th>
-                  <th scope="col" className="lp-num">Materiaal excl. btw</th>
-                </tr>
-              </thead>
-              <tbody>
-                {upgrades.map((r) => {
-                  const u = r.upgrade!;
-                  return (
-                    <tr key={r.roomId}>
-                      <td>{r.name}</td>
-                      <td className="lp-doc__prod">
-                        {u.image && <img src={u.image} alt="" width={40} height={40} />}
-                        <span>{u.label}<span className="lp-muted"><br />{u.fixtureName}</span></span>
-                      </td>
-                      <td className="lp-num">{u.count}</td>
-                      <td className="lp-num">{u.achievedLux} lx</td>
-                      <td className="lp-num">{u.onRequest ? "op aanvraag" : eur.format(u.priceExcl)}</td>
+          {upgrades.length > 0 && (
+            <>
+              <h3 className="lp-doc__h3">Fraaiere uitvoering</h3>
+              <p>
+                Het plan gaat uit van de armaturen die aan de norm voldoen en over vijf jaar het voordeligst zijn, aanschaf en stroom samen. In ruimtes waar mensen werken of bezoekers ontvangen,
+                kiest u misschien liever voor een verzorgder beeld. Deze uitvoering haalt dezelfde norm, met armaturen uit ons assortiment.
+              </p>
+              <div className="lp-table-wrap">
+                <table className="lp-doc__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ruimte</th>
+                      <th scope="col">Uitvoering</th>
+                      <th scope="col" className="lp-num">Aantal</th>
+                      <th scope="col" className="lp-num">Ēm berekend</th>
+                      <th scope="col" className="lp-num">Materiaal excl. btw</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="lp-small lp-muted">Deze optie is niet opgenomen in de offerte. Laat het de specialist weten als u ervoor kiest; we passen de offerte dan aan.</p>
-        </Chapter>
-      )}
-
-      {options.length > 0 && (
-        <Chapter n={++n} title="Optie: railverlichting">
-          <p>
-            Railverlichting geeft een ruimte een verzorgde, flexibele uitstraling. De spots klikken op een stroomrail en zijn te verschuiven
-            en te richten, zodat u producten, een balie of een tafel gericht kunt aanlichten. We rekenen met de Lighto 1-fase rail van 1 meter
-            met voeding en twee Lighto railspots met een LED-spot van 4 W (345 lumen) in warm wit.
-          </p>
-          <div className="lp-table-wrap">
-            <table className="lp-doc__table">
-              <thead>
-                <tr>
-                  <th scope="col">Ruimte</th>
-                  <th scope="col">Toepassing</th>
-                  <th scope="col" className="lp-num">Rails</th>
-                  <th scope="col" className="lp-num">Spots</th>
-                  <th scope="col" className="lp-num">Ēm berekend</th>
-                  <th scope="col" className="lp-num">Materiaal excl. btw</th>
-                </tr>
-              </thead>
-              <tbody>
-                {options.map((r) => {
-                  const o = r.option!;
-                  return (
-                    <tr key={r.roomId}>
-                      <td>{r.name}</td>
-                      <td>{o.role === "alternatief" ? "In plaats van het hoofdplan; haalt de norm" : "Als sfeer- en accentlicht naast het hoofdplan"}</td>
-                      <td className="lp-num">{o.count}</td>
-                      <td className="lp-num">{o.count * 2}</td>
-                      <td className="lp-num">{o.achievedLux !== null ? `${o.achievedLux} lx` : "–"}</td>
-                      <td className="lp-num">{eur.format(o.priceExcl)}</td>
+                  </thead>
+                  <tbody>
+                    {upgrades.map((r) => {
+                      const u = r.upgrade!;
+                      return (
+                        <tr key={r.roomId}>
+                          <td>{r.name}</td>
+                          <td className="lp-doc__prod">
+                            {u.image && <img src={u.image} alt="" width={40} height={40} />}
+                            <span>{u.label}<span className="lp-muted"><br />{u.fixtureName}{u.preference === "rail" ? ` | ${RAIL_COLORS[railStyle.color].toLowerCase()}, ${RAIL_SPOTS[railStyle.spot]}` : ""}</span></span>
+                          </td>
+                          <td className="lp-num">{u.count}</td>
+                          <td className="lp-num">{u.achievedLux} lx</td>
+                          <td className="lp-num">{u.onRequest ? "op aanvraag" : eur.format(u.priceExcl)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="lp-small lp-muted">Laat het de specialist weten als u ervoor kiest; we passen de offerte dan aan.</p>
+            </>
+          )}
+          {options.length > 0 && (
+            <>
+              <h3 className="lp-doc__h3">Railverlichting</h3>
+              <p>
+                Railverlichting geeft een ruimte een verzorgde, flexibele uitstraling. De spots klikken op een stroomrail en zijn te verschuiven
+                en te richten, zodat u producten, een balie of een tafel gericht kunt aanlichten. Rails en spots zijn er in wit en zwart, met
+                verschillende railspots. We rekenen met de Lighto 1-fase rail van 1 meter met voeding in {RAIL_COLORS[railStyle.color].toLowerCase()} en twee
+                spots per rail: {RAIL_SPOTS[railStyle.spot]} in {RAIL_COLORS[railStyle.color].toLowerCase()}, met een Lighto LED-spot van 4 W (345 lumen).
+              </p>
+              <div className="lp-table-wrap">
+                <table className="lp-doc__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ruimte</th>
+                      <th scope="col">Toepassing</th>
+                      <th scope="col" className="lp-num">Rails</th>
+                      <th scope="col" className="lp-num">Spots</th>
+                      <th scope="col" className="lp-num">Ēm berekend</th>
+                      <th scope="col" className="lp-num">Materiaal excl. btw</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="lp-small lp-muted">
-            De optie is niet opgenomen in de totalen en het productoverzicht. Bij aanvulling rekenen we één rail van 1 meter per circa 12 m².
-            Rails zijn te koppelen tot langere lijnen; de specialist werkt de indeling uit als u voor deze optie kiest.
-          </p>
+                  </thead>
+                  <tbody>
+                    {options.map((r) => {
+                      const o = r.option!;
+                      return (
+                        <tr key={r.roomId}>
+                          <td>{r.name}</td>
+                          <td>{o.role === "alternatief" ? "In plaats van het hoofdplan; haalt de norm" : "Als sfeer- en accentlicht naast het hoofdplan"}</td>
+                          <td className="lp-num">{o.count}</td>
+                          <td className="lp-num">{o.count * 2}</td>
+                          <td className="lp-num">{o.achievedLux !== null ? `${o.achievedLux} lx` : "–"}</td>
+                          <td className="lp-num">{eur.format(o.priceExcl)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="lp-small lp-muted">
+                Bij aanvulling rekenen we één rail van 1 meter per circa 12 m².
+                Rails zijn te koppelen tot langere lijnen; de specialist werkt de indeling uit als u voor deze optie kiest.
+              </p>
+            </>
+          )}
         </Chapter>
       )}
 
       <Chapter n={++n} title="Offerte" id="offerte">
         <div className="lp-doc__offer">
           <div className="lp-doc__offerhead">
-            <LgpLogo />
+            <img className="lp-doc__offer-logo" src="/brand/lampgoedkoop-professional.png" alt="Lampgoedkoop Professional" width={181} height={34} />
             <div>
               <p className="lp-doc__offerkind">Indicatieve offerte</p>
               <p className="lp-muted">Voor {company || "u"}{reference ? `, referentie ${reference}` : ""}, {date}</p>
@@ -608,15 +621,5 @@ function LegendMark({ kind }: { kind: string }) {
       {kind === "rail" && <><rect x="1" y="6" width="20" height="2" fill="#0e2330" /><circle cx="6" cy="7" r="3" {...s} /><circle cx="16" cy="7" r="3" {...s} /></>}
       {(kind === "downlight" || kind === "spot") && <circle cx="11" cy="7" r="4" {...s} />}
     </svg>
-  );
-}
-
-/** Merkteken van Lampgoedkoop Pro bij de offerte. Vervang door het officiële logo zodra dat bestand er is. */
-function LgpLogo() {
-  return (
-    <span className="lp-lgp" aria-label="Lampgoedkoop Pro">
-      <span className="lp-lgp__name">Lampgoedkoop</span>
-      <span className="lp-lgp__pro">PRO</span>
-    </span>
   );
 }

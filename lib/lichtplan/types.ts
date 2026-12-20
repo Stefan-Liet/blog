@@ -23,6 +23,9 @@ export type Room = {
   retrofit?: { count: number; lamp: RetrofitLamp; perFixture: number };
 };
 
+/** Uitvoering van railverlichting: kleur van rail en spots, en het type railspot (alle met GU10-fitting). */
+export type RailStyle = { color: "wit" | "zwart"; spot: "basis" | "d56" | "d44" | "d40" };
+
 export type Workstation = { id: string; label: string; x: number; y: number; w: number; h: number };
 
 /**
@@ -38,7 +41,7 @@ export type ProjectInput = {
   version: 1;
   canvas: { width: number; height: number };
   background?: { widthPx: number; heightPx: number; pxPerM: number } | null;
-  settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500; current?: CurrentSystem };
+  settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500; current?: CurrentSystem; rail?: RailStyle };
   rooms: Room[];
   workstations: Workstation[];
   objects?: PlanObject[];
@@ -80,8 +83,13 @@ export type FixturePart = {
   url: string | null;
   inStock: boolean;
   image?: string | null;
-  variants?: Record<string, { sku: string; name: string; price: number | null; url: string | null; inStock: boolean; image?: string | null }>;
+  variants?: Record<string, PartVariant>;
+  /** Keuze van de klant: railColor (sleutel = kleur) of railSpot (sleutel = spot-kleur). */
+  styleBy?: "railColor" | "railSpot";
+  styles?: Record<string, PartVariant>;
 };
+
+export type PartVariant = { sku: string; name: string; price: number | null; url: string | null; inStock: boolean; image?: string | null };
 
 export type PlacedFixture = { x: number; y: number };
 

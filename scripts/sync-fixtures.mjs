@@ -221,25 +221,49 @@ if (spotHousing && lamp) {
 // Railverlichting (meerdanlicht): Lighto 1-fase rail 100 cm met voeding en eindkap + 2 Lighto railspots GU10
 // + 2 Lighto GU10 LED-lampen 4W 345 lm (dezelfde lamp als bij de inbouwspot). De kant-en-klare railsets
 // noemen geen wattage of lichtstroom van de spots; daarom rekenen we met losse onderdelen.
-const railItems = [...(await search(MDL, "Lighto 1-Fase Rails 100cm Wit")), ...(await search(MDL, "Lighto 1-Fase Railspot GU10 Wit"))];
-const rail = railItems.find((i) => /^Lighto \| 1-Fase Rails \| 100cm \| Wit \| Met voeding en eindkap$/i.test(i.name));
-const railSpot = railItems.find((i) => /^Lighto \| 1-Fase Railspot \| GU10 fitting 35mm \| Wit$/i.test(i.name));
-if (rail && railSpot && lamp) {
-  const r = fromItem(MDL, rail);
-  const s = fromItem(MDL, railSpot);
+// Rail in wit of zwart; spot naar keuze (basis of LED-railspot ⌀40, ⌀44, ⌀56, alle met GU10-fitting) in dezelfde kleur.
+// styles: de klant kiest kleur en spot in de tool; de berekening (lamp, lumen) blijft gelijk.
+const RAIL_SPOTS = {
+  basis: (c) => new RegExp(`^Lighto \\| 1-Fase Railspot \\| GU10 fitting 35mm \\| ${c}$`, "i"),
+  d56: (c) => new RegExp(`^Lighto \\| LED \\| 1-Fase Railspot \\| GU10 fitting 35mm \\| ⌀56 \\| ${c}$`, "i"),
+  d44: (c) => new RegExp(`^Lighto \\| LED \\| 1-Fase Railspot \\| GU10 fitting 35mm \\| ⌀44 \\| ${c}$`, "i"),
+  d40: (c) => new RegExp(`^Lighto \\| LED \\| 1-Fase Railspot \\| GU10 fitting 35mm \\| ⌀40 \\| ${c}$`, "i"),
+};
+const railItems = [
+  ...(await search(MDL, "Lighto 1-Fase Rails 100cm")),
+  ...(await search(MDL, "Lighto 1-Fase Railspot GU10")),
+  ...(await search(MDL, "Lighto LED 1-Fase Railspot GU10")),
+];
+const pick = (re) => { const i = railItems.find((x) => re.test(x.name)); return i ? fromItem(MDL, i) : null; };
+const railByColor = {};
+const spotByStyle = {};
+for (const [key, c] of [["wit", "Wit"], ["zwart", "Zwart"]]) {
+  const r = pick(new RegExp(`^Lighto \\| 1-Fase Rails \\| 100cm \\| ${c} \\| Met voeding en eindkap$`, "i"));
+  if (r) railByColor[key] = r;
+  for (const [sk, re] of Object.entries(RAIL_SPOTS)) { const sp = pick(re(c)); if (sp) spotByStyle[`${sk}-${key}`] = sp; }
+}
+const r = railByColor.wit;
+const s = spotByStyle["basis-wit"];
+if (r && s && lamp) {
   const variants = {};
   for (const k of [3000, 4000, 5000, 6500]) {
     const v = gu10.find((p) => p.kelvin === k) ?? lamp;
     variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock), image: v.image ?? null };
   }
+  const style = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock), image: v.image ?? null }]));
+  console.log(`rail: kleuren ${Object.keys(railByColor).join(", ")}; spots ${Object.keys(spotByStyle).join(", ")}`);
   combos.push({
     id: `rail-${r.sku}-2x-gu10`.toLowerCase(), sku: null, kind: "rail",
-    name: "Lighto railverlichting 1-fase wit | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
+    name: "Lighto railverlichting 1-fase | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
     watt: 2 * (lamp.watt ?? 4), lumen: 2 * (lamp.lumen ?? 345), lumenEstimated: false, ip: 20, ugr19: false, mounts: ["opbouw"],
     minHeight: 2.2, maxHeight: 4, distribution: "smal",
     price: Math.round(((r.price ?? 0) + 2 * ((s.price ?? 0) + (lamp.price ?? 0))) * 100) / 100,
     inStock: r.inStock && s.inStock && Boolean(lamp.inStock), url: r.url, image: s.image ?? r.image, source: MDL, onRequest: false,
-    parts: [part(r), part(s, 2), { ...part(lamp, 2), variants }],
+    parts: [
+      { ...part(r), styleBy: "railColor", styles: style(railByColor) },
+      { ...part(s, 2), styleBy: "railSpot", styles: style(spotByStyle) },
+      { ...part(lamp, 2), variants },
+    ],
   });
 } else console.warn("rail, railspot of GU10-lamp niet gevonden");
 fixtures.push(...combos);

@@ -47,6 +47,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             kwhPrice={data.input.settings.kwhPrice}
             kelvin={data.input.settings.kelvin}
             current={data.input.settings.current}
+            rail={data.input.settings.rail}
             canvas={<div className="lp-canvas lp-canvas--result"><PlanCanvas input={data.input} mode="view" plan={data.plan} label="Lichtplan: armaturen op de plattegrond" /></div>}
           />
         </div>

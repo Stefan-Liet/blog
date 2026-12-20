@@ -1,7 +1,9 @@
-import { FIXTURES } from "./calc";
+import { FIXTURES, fixtureImage } from "./calc";
+import type { RailStyle } from "./types";
 
 /** Een productfoto per armatuursoort ter illustratie: het eerste armatuur uit ons assortiment met een foto. */
-const BY_KIND: Record<string, { image: string; name: string }> = {};
-for (const f of FIXTURES) if (!f.onRequest && f.image && !BY_KIND[f.kind]) BY_KIND[f.kind] = { image: f.image, name: f.name };
-
-export const kindImage = (kind: string) => BY_KIND[kind] ?? null;
+export function kindImage(kind: string, rail?: RailStyle) {
+  const f = FIXTURES.find((x) => x.kind === kind && !x.onRequest && (x.image || x.parts?.length));
+  const image = f ? fixtureImage(f, 4000, rail) : null;
+  return f && image ? { image, name: f.name } : null;
+}

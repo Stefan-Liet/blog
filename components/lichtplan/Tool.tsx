@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calculate, inside } from "@/lib/lichtplan/calc";
 import { kindImage } from "@/lib/lichtplan/images";
-import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
-import type { FixtureKind, ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
+import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RAIL_COLORS, RAIL_SPOTS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
+import type { FixtureKind, RailStyle, ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
 import { type Mode, PlanCanvas, type RoomDefaults, newRoom } from "./PlanCanvas";
 import { EbpNote, PlanDocument, PlanTotals, RoomSummary } from "./PlanReport";
 
@@ -456,13 +456,18 @@ function Draw({
               </div>
 
               {room.mode === "nieuw" ? (
+                <>
                 <label>
                   Voorkeur armatuur
                   <select value={room.preference} onChange={(e) => setRoom({ preference: e.target.value as Room["preference"] })}>
                     {Object.entries(KIND_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
-                  <KindPreview kind={room.preference} />
+                  <KindPreview kind={room.preference} rail={input.settings.rail} />
                 </label>
+                {room.preference === "rail" && (
+                  <RailStylePicker compact value={input.settings.rail} onChange={(rail) => onChange({ ...input, settings: { ...input.settings, rail } })} />
+                )}
+                </>
               ) : (
                 <>
                   <label>
@@ -700,7 +705,7 @@ function Result({
             {plan.rooms.map((r) => {
               const chosen = upgraded[r.roomId];
               if (chosen) {
-                const img = kindImage(chosen);
+                const img = kindImage(chosen, input.settings.rail);
                 return (
                   <li key={r.roomId} className="lp-upgrade__card is-on">
                     {img && <img src={img.image} alt="" width={72} height={72} loading="lazy" />}
@@ -729,6 +734,14 @@ function Result({
               );
             })}
           </ul>
+        </section>
+      )}
+
+      {!unlocked && plan.rooms.some((r) => r.fixture?.id.startsWith("rail-") || r.upgrade?.preference === "rail" || r.option) && (
+        <section className="lp-upgrade lp-railstyle" aria-label="Uitvoering railverlichting">
+          <h3>Uitvoering railverlichting</h3>
+          <p className="lp-muted">De Lighto rails en spots zijn er in wit en zwart, met verschillende spots. Uw keuze komt in het plan en de offerte.</p>
+          <RailStylePicker value={input.settings.rail} onChange={(rail) => onChange({ ...input, settings: { ...input.settings, rail } })} />
         </section>
       )}
 
@@ -766,6 +779,7 @@ function Result({
             kwhPrice={input.settings.kwhPrice}
             kelvin={input.settings.kelvin}
             current={input.settings.current}
+            rail={input.settings.rail}
             canvas={<div className="lp-canvas lp-canvas--result"><PlanCanvas input={input} bgUrl={bgUrl} mode="view" plan={plan} label="Lichtplan: armaturen op de plattegrond" /></div>}
           />
         </>
@@ -813,13 +827,36 @@ function LeadForm({ busy, err, onSubmit }: { busy: boolean; err: string | null; 
 const eurUi = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 /** Kleine productfoto bij het gekozen armatuurtype, ter illustratie. */
-function KindPreview({ kind }: { kind: string }) {
-  const img = kind === "auto" ? null : kindImage(kind);
+function KindPreview({ kind, rail }: { kind: string; rail?: RailStyle }) {
+  const img = kind === "auto" ? null : kindImage(kind, rail);
   if (!img) return null;
   return (
     <span className="lp-kindpreview">
       <img src={img.image} alt={`Voorbeeld: ${img.name}`} width={56} height={56} loading="lazy" />
       <span className="lp-muted">Voorbeeld uit ons assortiment</span>
     </span>
+  );
+}
+
+/** Kleur van rail en spots en het type railspot; geldt voor alle railverlichting in het plan. */
+function RailStylePicker({ value, onChange, compact }: { value?: RailStyle; onChange: (v: RailStyle) => void; compact?: boolean }) {
+  const v: RailStyle = value ?? { color: "wit", spot: "basis" };
+  const img = compact ? null : kindImage("rail", v);
+  return (
+    <div className={compact ? "lp-railpick lp-railpick--compact" : "lp-railpick"}>
+      {img && <img src={img.image} alt={`Voorbeeld: ${RAIL_SPOTS[v.spot]}, ${RAIL_COLORS[v.color].toLowerCase()}`} width={56} height={56} />}
+      <label>
+        Kleur rail en spots
+        <select value={v.color} onChange={(e) => onChange({ ...v, color: e.target.value as RailStyle["color"] })}>
+          {Object.entries(RAIL_COLORS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+      </label>
+      <label>
+        Railspot
+        <select value={v.spot} onChange={(e) => onChange({ ...v, spot: e.target.value as RailStyle["spot"] })}>
+          {Object.entries(RAIL_SPOTS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+      </label>
+    </div>
   );
 }

@@ -537,7 +537,7 @@
       "id": "rail-6097726132102-2x-gu10",
       "sku": null,
       "kind": "rail",
-      "name": "Lighto railverlichting 1-fase wit | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
+      "name": "Lighto railverlichting 1-fase | rail 100 cm met voeding | 2 railspots GU10 met Lighto LED-spot 4W 345 lm",
       "watt": 8,
       "lumen": 690,
       "lumenEstimated": false,
@@ -563,7 +563,26 @@
           "price": 8.95,
           "url": "https://meerdanlicht.nl/lighto-1-fase-rails-100cm-wit",
           "inStock": true,
-          "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/s/t/strip_wit_detail_a_1.png"
+          "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/s/t/strip_wit_detail_a_1.png",
+          "styleBy": "railColor",
+          "styles": {
+            "wit": {
+              "sku": "6097726132102",
+              "name": "Lighto | 1-Fase Rails | 100cm | Wit | Met voeding en eindkap",
+              "price": 8.95,
+              "url": "https://meerdanlicht.nl/lighto-1-fase-rails-100cm-wit",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/s/t/strip_wit_detail_a_1.png"
+            },
+            "zwart": {
+              "sku": "6097716913988",
+              "name": "Lighto | 1-Fase Rails | 100cm | Zwart | Met voeding en eindkap",
+              "price": 8.95,
+              "url": "https://meerdanlicht.nl/lighto-1-fase-rails-100cm-zwart",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/s/t/strip_zwart_detail_a.png"
+            }
+          }
         },
         {
           "sku": "6150703597537",
@@ -572,7 +591,74 @@
           "price": 8.95,
           "url": "https://meerdanlicht.nl/lighto-1-fase-railspot-gu10-fitting-wit",
           "inStock": true,
-          "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600199_wit_rail_aan_1.png"
+          "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600199_wit_rail_aan_1.png",
+          "styleBy": "railSpot",
+          "styles": {
+            "basis-wit": {
+              "sku": "6150703597537",
+              "name": "Lighto | 1-Fase Railspot | GU10 fitting 35mm | Wit",
+              "price": 8.95,
+              "url": "https://meerdanlicht.nl/lighto-1-fase-railspot-gu10-fitting-wit",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600199_wit_rail_aan_1.png"
+            },
+            "d56-wit": {
+              "sku": "6097726736713",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀56 | Wit",
+              "price": 12.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-gu10-fitting-56-wit",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600235_wit_rail_aan_1.png"
+            },
+            "d44-wit": {
+              "sku": "6097722461466",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀44 | Wit",
+              "price": 19.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-g10-fitting-44-wit",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600250_wit_rail_aan_1.png"
+            },
+            "d40-wit": {
+              "sku": "6097735146152",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀40 | Wit",
+              "price": 19.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-g10-fitting-40-wit",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600245_wit_rail_aan_1.png"
+            },
+            "basis-zwart": {
+              "sku": "6097742717765",
+              "name": "Lighto | 1-Fase Railspot | GU10 fitting 35mm | Zwart",
+              "price": 8.95,
+              "url": "https://meerdanlicht.nl/lighto-1-fase-railspot-gu10-fitting-zwart",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600198_aan_zwart_rail_1.png"
+            },
+            "d56-zwart": {
+              "sku": "6097717411421",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀56 | Zwart",
+              "price": 12.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-gu10-fitting-56-zwart",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600236_aan_zwart_rail_1.png"
+            },
+            "d44-zwart": {
+              "sku": "6097716096063",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀44 | Zwart",
+              "price": 19.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-g10-fitting-44-zwart",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600251_aan_zwart_rail_1.png"
+            },
+            "d40-zwart": {
+              "sku": "6097753819830",
+              "name": "Lighto | LED | 1-Fase Railspot | GU10 fitting 35mm | ⌀40 | Zwart",
+              "price": 19.95,
+              "url": "https://meerdanlicht.nl/lighto-led-1-fase-railspot-g10-fitting-40-zwart",
+              "inStock": true,
+              "image": "https://www.meerdanlicht.nl/media/catalog/product/cache/f8158826193ba5faa8b862a9bd1eb9e9/6/0/600246_aan_zwart_rail_1.png"
+            }
+          }
         },
         {
           "sku": "700126",

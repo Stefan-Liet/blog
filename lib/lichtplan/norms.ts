@@ -125,6 +125,14 @@ export const CONVENTIONAL: Record<string, { eff: number; label: string }> = {
   highbay: { eff: 50, label: "HPI-halarmaturen" },
 };
 
+export const RAIL_COLORS: Record<string, string> = { wit: "Wit", zwart: "Zwart" };
+export const RAIL_SPOTS: Record<string, string> = {
+  basis: "Railspot GU10, basis",
+  d56: "LED-railspot ⌀56 mm",
+  d44: "LED-railspot ⌀44 mm",
+  d40: "LED-railspot ⌀40 mm",
+};
+
 export const RAIL_OPTION_TYPES = ["kantoor", "vergaderruimte", "receptie", "kantine", "winkel", "showroom"];
 
 export const KIND_LABELS: Record<string, string> = {
