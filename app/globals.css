@@ -391,6 +391,9 @@ a:hover { text-decoration-thickness: 2px; }
 .lp-toolbar button.is-on, .lp-seg button.is-on { background: var(--slate); color: var(--on-ink); border-color: var(--ink); }
 .lp-toolbar button:disabled { opacity: 0.45; cursor: not-allowed; }
 .lp-toolbar__spacer { flex: 1; }
+.lp-toolbar__sep { width: 1px; align-self: stretch; background: var(--line, #d8d1c2); margin: 0 0.2rem; }
+@media (max-width: 720px) { .lp-toolbar__sep { display: none; } }
+.plan-svg--select .plan-obj { cursor: move; }
 .lp-hint { font-size: var(--step--1); color: var(--muted); min-height: 1.6em; }
 .lp-draw { display: grid; gap: var(--space-2); }
 .lp-draw__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-3); align-items: start; }

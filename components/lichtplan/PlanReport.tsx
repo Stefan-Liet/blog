@@ -69,6 +69,7 @@ export function Method({ plan, kwhPrice, current }: { plan: Plan; kwhPrice?: num
       <ul>
         <li><strong>Norm:</strong> NEN-EN 12464-1:2021, verlichting van werkplekken binnen. Per ruimte de eisen voor verlichtingssterkte (Ēm), gelijkmatigheid (U0), verblinding (UGR) en kleurweergave (Ra).</li>
         <li><strong>Methode:</strong> lumenmethode voor het aantal armaturen, regelmatig raster met maximale onderlinge afstand van 1,0 tot 1,5 × de nuttige hoogte, en een puntberekening (direct licht) voor gelijkmatigheid en werkplekken.</li>
+        {plan.rooms.some((r) => r.install?.obstacles) && <li><strong>Muren en objecten:</strong> ingetekende muren, kasten en stellingen houden het directe licht tegen tot hun hoogte. Punten onder een object tellen niet mee; het gemiddelde zakt naar rato van het tegengehouden licht.</li>}
         <li><strong>Rekenraster:</strong> op werkvlakhoogte (0,75 m kantoor, 0,85 m werkplaats, vloer bij opslag en verkeersruimtes), met een randzone van 0,5 m.</li>
         <li><strong>Onderhoudsfactor:</strong> {dec2.format(maintenance(false))} voor schone ruimtes, {dec2.format(maintenance(true))} voor werkplaatsen, productie en parkeergarages.</li>
         <li><strong>Reflecties:</strong> 70/50/20 (plafond/wand/vloer) in kantoren, 50/30/20 in industriële ruimtes.</li>
@@ -169,6 +170,47 @@ export function Quote({ plan }: { plan: Plan }) {
         </tfoot>
       </table>
     </div>
+  );
+}
+
+/** Installatie per ruimte: kabelgoot, schakelgroepen, stopcontacten. Alleen als de bezoeker die intekende. */
+export function Installation({ plan }: { plan: Plan }) {
+  const rows = plan.rooms.filter((r) => r.install && (r.install.trayCableMeters !== null || r.install.switches.length || r.install.sockets));
+  if (!rows.length) return null;
+  return (
+    <>
+      <h3>Installatie</h3>
+      <div className="lp-table-wrap">
+        <table className="lp-table">
+          <thead>
+            <tr>
+              <th scope="col">Ruimte</th>
+              <th scope="col">Kabelgoot</th>
+              <th scope="col">Schakelgroepen</th>
+              <th scope="col">Stopcontacten</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const i = r.install!;
+              return (
+                <tr key={r.roomId}>
+                  <td><strong>{r.name}</strong></td>
+                  <td>
+                    {i.trayCableMeters === null
+                      ? "–"
+                      : <>{i.onTray} van {r.count} aan de goot{i.trayCableMeters > 0 && <span className="lp-muted"><br />ca. {num.format(i.trayCableMeters)} m kabel van goot naar armatuur</span>}</>}
+                  </td>
+                  <td>{i.switches.length ? i.switches.map((s) => `${s.label}: ${s.fixtures}`).join(", ") : "–"}</td>
+                  <td>{i.sockets || "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="lp-muted lp-small">Kabellengte horizontaal gemeten, zonder afdaling en aansluiting. Schakelgroepen: elk armatuur bij de dichtstbijzijnde schakelaar; de installateur bepaalt de definitieve indeling.</p>
+    </>
   );
 }
 

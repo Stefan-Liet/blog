@@ -1,6 +1,6 @@
 // Controle van invoer die van buiten komt (API). Alles wat niet klopt wordt begrensd of weggelaten.
 import { ROOM_TYPES } from "./norms";
-import type { ProjectInput, Room, Workstation } from "./types";
+import type { ObjectKind, PlanObject, ProjectInput, Room, Workstation } from "./types";
 
 const n = (v: unknown, min: number, max: number, def: number) => {
   const x = typeof v === "number" ? v : parseFloat(String(v));
@@ -43,6 +43,20 @@ export function sanitizeInput(raw: unknown): ProjectInput | null {
     w: n(x?.w, 0.2, 20, 1.6),
     h: n(x?.h, 0.2, 20, 0.8),
   }));
+  const KINDS: readonly ObjectKind[] = ["muur", "obstakel", "kabelgoot", "stopcontact", "schakelaar"];
+  const objects: PlanObject[] = (Array.isArray(r.objects) ? r.objects : [])
+    .filter((x: any) => KINDS.includes(x?.kind))
+    .slice(0, 600)
+    .map((x: any, i: number) => ({
+      id: s(x?.id, 40) || `o${i}`,
+      kind: x.kind as ObjectKind,
+      label: s(x?.label, 40) || OBJECT_DEFAULT_LABEL[x.kind as ObjectKind],
+      x: n(x?.x, -1000, 1000, 0),
+      y: n(x?.y, -1000, 1000, 0),
+      w: n(x?.w, 0.05, 400, 0.2),
+      h: n(x?.h, 0.05, 400, 0.2),
+      height: x?.height == null || x?.height === "" ? undefined : n(x.height, 0.1, 30, 2),
+    }));
   const bg = r.background;
   return {
     version: 1,
@@ -58,8 +72,17 @@ export function sanitizeInput(raw: unknown): ProjectInput | null {
     },
     rooms,
     workstations,
+    objects,
   };
 }
+
+export const OBJECT_DEFAULT_LABEL: Record<ObjectKind, string> = {
+  muur: "Muur",
+  obstakel: "Kast of stelling",
+  kabelgoot: "Kabelgoot",
+  stopcontact: "Stopcontact",
+  schakelaar: "Schakelaar",
+};
 
 export type Lead = {
   name: string;

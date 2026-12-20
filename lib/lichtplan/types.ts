@@ -25,6 +25,15 @@ export type Room = {
 
 export type Workstation = { id: string; label: string; x: number; y: number; w: number; h: number };
 
+/**
+ * Elementen op de plattegrond naast ruimtes en werkplekken.
+ * muur en obstakel (kast, stelling, machine) houden licht tegen tot hun hoogte;
+ * kabelgoot bepaalt waar lichtlijnen en highbays bij voorkeur hangen;
+ * stopcontact en schakelaar zijn informatie voor de installatie (schakelgroepen, aansluitpunten).
+ */
+export type ObjectKind = "muur" | "obstakel" | "kabelgoot" | "stopcontact" | "schakelaar";
+export type PlanObject = { id: string; kind: ObjectKind; label: string; x: number; y: number; w: number; h: number; height?: number };
+
 export type ProjectInput = {
   version: 1;
   canvas: { width: number; height: number };
@@ -32,6 +41,7 @@ export type ProjectInput = {
   settings: { kwhPrice: number; kelvin: 3000 | 4000 | 5000 | 6500; current?: CurrentSystem };
   rooms: Room[];
   workstations: Workstation[];
+  objects?: PlanObject[];
 };
 
 export type Fixture = {
@@ -84,6 +94,18 @@ export type RoomResult = {
   costPerYear: number;
   oldKwhPerYear: number | null;
   warnings: string[];
+  /** Installatie-informatie als de bezoeker kabelgoten, schakelaars of stopcontacten intekende. */
+  install?: RoomInstall;
+};
+
+export type RoomInstall = {
+  /** Armaturen die op een kabelgoot zijn uitgelijnd, en de geschatte kabellengte van armatuur naar goot. */
+  onTray: number;
+  trayCableMeters: number | null;
+  /** Schakelgroepen: elk armatuur bij de dichtstbijzijnde schakelaar in de ruimte. */
+  switches: { label: string; fixtures: number }[];
+  sockets: number;
+  obstacles: number;
 };
 
 export type QuoteLine = {

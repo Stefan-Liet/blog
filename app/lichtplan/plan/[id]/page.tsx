@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlanCanvas } from "@/components/lichtplan/PlanCanvas";
-import { Disclaimer, EbpNote, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "@/components/lichtplan/PlanReport";
+import { Disclaimer, EbpNote, Installation, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "@/components/lichtplan/PlanReport";
 import { PrintButton } from "@/components/lichtplan/PrintButton";
 import { loadPlan } from "@/lib/lichtplan/store";
 
@@ -46,6 +46,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </div>
           <h3>Lichtplan per ruimte</h3>
           <RoomSummary plan={data.plan} detail />
+          <Installation plan={data.plan} />
           <h3>Indicatieve offerte</h3>
           <Quote plan={data.plan} />
           <Warnings plan={data.plan} />

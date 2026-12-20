@@ -3,9 +3,12 @@
 import { useRef, useState } from "react";
 import { FIXTURES } from "@/lib/lichtplan/calc";
 import { roomType } from "@/lib/lichtplan/norms";
-import type { Plan, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
+import type { ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
+import { OBJECT_DEFAULT_LABEL } from "@/lib/lichtplan/validate";
 
-export type Mode = "select" | "room" | "werkplek" | "view";
+export type Mode = "select" | "room" | "werkplek" | "view" | ObjectKind;
+const OBJECT_MODES: readonly string[] = ["muur", "obstakel", "kabelgoot", "stopcontact", "schakelaar"];
+const LINE_THICKNESS: Partial<Record<ObjectKind, number>> = { muur: 0.15, kabelgoot: 0.2 };
 
 type Props = {
   input: ProjectInput;
@@ -21,7 +24,8 @@ type Props = {
 };
 
 type Rect = { x: number; y: number; w: number; h: number };
-type Drag = { kind: "move" | "resize"; id: string; what: "room" | "ws"; ox: number; oy: number; start: Rect };
+type What = "room" | "ws" | "obj";
+type Drag = { kind: "move" | "resize"; id: string; what: What; ox: number; oy: number; start: Rect; line?: "h" | "v" };
 
 const snap = (v: number) => Math.round(v * 10) / 10;
 const uid = (p: string) => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
@@ -47,6 +51,12 @@ export function newWorkstation(r: Rect, index: number): Workstation {
   return { id: uid("w"), label: `Werkplek ${index}`, ...r };
 }
 
+export function newObject(kind: ObjectKind, r: Rect, existing: PlanObject[]): PlanObject {
+  const same = existing.filter((o) => o.kind === kind).length + 1;
+  const base = OBJECT_DEFAULT_LABEL[kind];
+  return { id: uid("o"), kind, label: kind === "schakelaar" || kind === "stopcontact" ? `${base} ${same}` : base, ...r };
+}
+
 export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange, plan, blurPlan, label, roomDefaults }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [draft, setDraft] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
@@ -69,28 +79,32 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
     return { x: p.x, y: p.y };
   };
 
-  const update = (what: "room" | "ws", id: string, r: Rect) => {
+  const objects = input.objects ?? [];
+  const update = (what: What, id: string, r: Rect) => {
     if (!onChange) return;
     if (what === "room") onChange({ ...input, rooms: input.rooms.map((x) => (x.id === id ? { ...x, ...r } : x)) });
-    else onChange({ ...input, workstations: input.workstations.map((x) => (x.id === id ? { ...x, ...r } : x)) });
+    else if (what === "ws") onChange({ ...input, workstations: input.workstations.map((x) => (x.id === id ? { ...x, ...r } : x)) });
+    else onChange({ ...input, objects: objects.map((x) => (x.id === id ? { ...x, ...r } : x)) });
   };
 
   const onDown = (e: React.PointerEvent) => {
     if (!editable) return;
     const p = toM(e);
-    if (mode === "room" || mode === "werkplek") {
+    if (mode === "room" || mode === "werkplek" || OBJECT_MODES.includes(mode)) {
       svgRef.current!.setPointerCapture(e.pointerId);
       setDraft({ x0: snap(p.x), y0: snap(p.y), x1: snap(p.x), y1: snap(p.y) });
     } else onSelect?.(null);
   };
 
-  const startDrag = (e: React.PointerEvent, what: "room" | "ws", item: Rect & { id: string }, kind: "move" | "resize") => {
+  const startDrag = (e: React.PointerEvent, what: What, item: Rect & { id: string; kind?: string }, kind: "move" | "resize") => {
     if (mode !== "select" || !editable) return;
     e.stopPropagation();
     onSelect?.(item.id);
     const p = toM(e);
     svgRef.current!.setPointerCapture(e.pointerId);
-    drag.current = { kind, id: item.id, what, ox: p.x, oy: p.y, start: { x: item.x, y: item.y, w: item.w, h: item.h } };
+    // Muren en kabelgoten houden hun dikte: alleen de lengte verandert.
+    const line = item.kind === "muur" || item.kind === "kabelgoot" ? (item.w >= item.h ? "h" : "v") : undefined;
+    drag.current = { kind, id: item.id, what, ox: p.x, oy: p.y, start: { x: item.x, y: item.y, w: item.w, h: item.h }, line };
   };
 
   const onMove = (e: React.PointerEvent) => {
@@ -106,7 +120,11 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
       const r =
         d.kind === "move"
           ? { ...d.start, x: snap(d.start.x + dx), y: snap(d.start.y + dy) }
-          : { ...d.start, w: Math.max(min, snap(d.start.w + dx)), h: Math.max(min, snap(d.start.h + dy)) };
+          : d.line === "h"
+            ? { ...d.start, w: Math.max(min, snap(d.start.w + dx)) }
+            : d.line === "v"
+              ? { ...d.start, h: Math.max(min, snap(d.start.h + dy)) }
+              : { ...d.start, w: Math.max(min, snap(d.start.w + dx)), h: Math.max(min, snap(d.start.h + dy)) };
       update(d.what, d.id, r);
     }
   };
@@ -119,6 +137,24 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
     const w = Math.abs(draft.x1 - draft.x0);
     const h = Math.abs(draft.y1 - draft.y0);
     setDraft(null);
+    if (OBJECT_MODES.includes(mode)) {
+      const kind = mode as ObjectKind;
+      const clicked = w < 0.3 && h < 0.3;
+      let r: Rect;
+      if (kind === "stopcontact" || kind === "schakelaar") r = { x: snap(draft.x0 - 0.15), y: snap(draft.y0 - 0.15), w: 0.3, h: 0.3 };
+      else if (kind === "obstakel") r = clicked || w < 0.2 || h < 0.2 ? { x: snap(draft.x0 - 1), y: snap(draft.y0 - 0.3), w: 2, h: 0.6 } : { x, y, w: snap(w), h: snap(h) };
+      else {
+        // Muur of kabelgoot: een rechte lijn, horizontaal of verticaal naar de richting waarin u sleept.
+        if (clicked) return;
+        const t = LINE_THICKNESS[kind] ?? 0.2;
+        const mm = (v: number) => Math.round(v * 1000) / 1000;
+        r = w >= h ? { x, y: mm(snap(draft.y0) - t / 2), w: snap(w), h: t } : { x: mm(snap(draft.x0) - t / 2), y, w: t, h: snap(h) };
+      }
+      const o = newObject(kind, r, objects);
+      onChange({ ...input, objects: [...objects, o] });
+      onSelect?.(o.id);
+      return;
+    }
     if (mode === "room") {
       if (w < 0.5 || h < 0.5) return;
       const room = newRoom({ x, y, w: snap(w), h: snap(h) }, input.rooms.length + 1, roomDefaults);
@@ -171,6 +207,10 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
           <stop offset="0.55" stopColor="#ed9204" stopOpacity="0.18" />
           <stop offset="1" stopColor="#ed9204" stopOpacity="0" />
         </radialGradient>
+        <pattern id="lp-hatch" width={0.3} height={0.3} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width={0.3} height={0.3} fill="rgba(91,111,124,0.18)" />
+          <line x1={0} y1={0} x2={0} y2={0.3} stroke="#5b6f7c" strokeWidth={Math.max(0.03, sw)} />
+        </pattern>
         <filter id="lp-blur" x="-10%" y="-10%" width="120%" height="120%">
           <feGaussianBlur stdDeviation={big / 45} />
         </filter>
@@ -185,20 +225,31 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
 
       {input.rooms.map((room) => {
         const sel = room.id === selectedId;
+        return (
+          <rect
+            key={room.id}
+            x={room.x}
+            y={room.y}
+            width={room.w}
+            height={room.h}
+            className="plan-room"
+            fill={plan ? "rgba(14,35,48,0.06)" : "rgba(251,230,191,0.55)"}
+            stroke={sel ? "#ed9204" : "#0e2330"}
+            strokeWidth={sel ? sw * 4 : sw * 2}
+            onPointerDown={(e) => startDrag(e, "room", room, "move")}
+          />
+        );
+      })}
+
+      {objects.map((o) => (
+        <ObjectMark key={o.id} o={o} sel={o.id === selectedId} sw={sw} fs={fs} editable={editable} onDown={(e) => startDrag(e, "obj", o, "move")} onResize={(e) => startDrag(e, "obj", o, "resize")} />
+      ))}
+
+      {input.rooms.map((room) => {
+        const sel = room.id === selectedId;
         const res = results.get(room.id);
         return (
           <g key={room.id}>
-            <rect
-              x={room.x}
-              y={room.y}
-              width={room.w}
-              height={room.h}
-              className="plan-room"
-              fill={plan ? "rgba(14,35,48,0.06)" : "rgba(251,230,191,0.55)"}
-              stroke={sel ? "#ed9204" : "#0e2330"}
-              strokeWidth={sel ? sw * 4 : sw * 2}
-              onPointerDown={(e) => startDrag(e, "room", room, "move")}
-            />
             {res && res.positions.length > 0 && (
               <g filter={blurPlan ? "url(#lp-blur)" : undefined} pointerEvents="none">
                 <clipPath id={`clip-${room.id}`}>
@@ -282,6 +333,84 @@ export function PlanCanvas({ input, bgUrl, mode, selectedId, onSelect, onChange,
         <text x={scaleBar + fs * 0.3} y={fs * 0.3} fontSize={fs * 0.7} className="plan-sub">{scaleBar} m</text>
       </g>
     </svg>
+  );
+}
+
+function ObjectMark({
+  o,
+  sel,
+  sw,
+  fs,
+  editable,
+  onDown,
+  onResize,
+}: {
+  o: PlanObject;
+  sel: boolean;
+  sw: number;
+  fs: number;
+  editable: boolean;
+  onDown: (e: React.PointerEvent) => void;
+  onResize: (e: React.PointerEvent) => void;
+}) {
+  const stroke = sel ? "#ed9204" : "#0e2330";
+  const cx = o.x + o.w / 2;
+  const cy = o.y + o.h / 2;
+  const title = <title>{o.label}{o.height ? `, ${o.height.toLocaleString("nl-NL")} m hoog` : ""}</title>;
+  const handle =
+    sel && editable && o.kind !== "stopcontact" && o.kind !== "schakelaar" ? (
+      <rect x={o.x + o.w - fs * 0.3} y={o.y + o.h - fs * 0.3} width={fs * 0.6} height={fs * 0.6} className="plan-handle" onPointerDown={onResize} />
+    ) : null;
+
+  if (o.kind === "muur")
+    return (
+      <g className="plan-obj">
+        {title}
+        <rect x={o.x} y={o.y} width={Math.max(o.w, sw * 3)} height={Math.max(o.h, sw * 3)} fill={sel ? "#ed9204" : "#0e2330"} onPointerDown={onDown} />
+        {handle}
+      </g>
+    );
+  if (o.kind === "kabelgoot") {
+    const hz = o.w >= o.h;
+    return (
+      <g className="plan-obj">
+        {title}
+        <line x1={hz ? o.x : cx} y1={hz ? cy : o.y} x2={hz ? o.x + o.w : cx} y2={hz ? cy : o.y + o.h} stroke={sel ? "#ed9204" : "#5b6f7c"} strokeWidth={Math.max(0.12, sw * 5)} strokeDasharray={`${sw * 10} ${sw * 5}`} />
+        <line x1={hz ? o.x : cx} y1={hz ? cy : o.y} x2={hz ? o.x + o.w : cx} y2={hz ? cy : o.y + o.h} stroke="transparent" strokeWidth={Math.max(0.5, fs)} onPointerDown={onDown} />
+        {handle}
+      </g>
+    );
+  }
+  if (o.kind === "obstakel")
+    return (
+      <g className="plan-obj">
+        {title}
+        <rect x={o.x} y={o.y} width={o.w} height={o.h} fill="url(#lp-hatch)" stroke={stroke} strokeWidth={sel ? sw * 3 : sw * 1.5} onPointerDown={onDown} />
+        {Math.min(o.w, o.h) > fs * 0.9 && (
+          <text x={cx} y={cy + fs * 0.25} fontSize={fs * 0.65} textAnchor="middle" className="plan-sub" pointerEvents="none">
+            {o.label} · {(o.height ?? 2).toLocaleString("nl-NL")} m
+          </text>
+        )}
+        {handle}
+      </g>
+    );
+  const r = Math.max(0.18, fs * 0.45);
+  return (
+    <g className="plan-obj" onPointerDown={onDown}>
+      {title}
+      {o.kind === "stopcontact" ? (
+        <>
+          <circle cx={cx} cy={cy} r={r} fill="#fff" stroke={stroke} strokeWidth={sel ? sw * 3 : sw * 1.5} />
+          <circle cx={cx - r * 0.35} cy={cy} r={r * 0.13} fill={stroke} />
+          <circle cx={cx + r * 0.35} cy={cy} r={r * 0.13} fill={stroke} />
+        </>
+      ) : (
+        <>
+          <rect x={cx - r} y={cy - r} width={2 * r} height={2 * r} rx={r * 0.2} fill="#fff" stroke={stroke} strokeWidth={sel ? sw * 3 : sw * 1.5} />
+          <text x={cx} y={cy + r * 0.4} fontSize={r * 1.2} textAnchor="middle" className="plan-label" pointerEvents="none">S</text>
+        </>
+      )}
+    </g>
   );
 }
 

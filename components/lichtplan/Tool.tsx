@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calculate, inside } from "@/lib/lichtplan/calc";
 import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
-import type { Plan, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
+import type { ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
 import { type Mode, PlanCanvas, type RoomDefaults, newRoom } from "./PlanCanvas";
-import { Disclaimer, EbpNote, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "./PlanReport";
+import { Disclaimer, EbpNote, Installation, Method, PlanTotals, PrintHeader, Quote, RoomSummary, Warnings } from "./PlanReport";
 
 type Step = "start" | "schaal" | "tekenen" | "resultaat";
 type Bg = { url: string; widthPx: number; heightPx: number };
@@ -357,12 +357,15 @@ function Draw({
   const [sel, setSel] = useState<string | null>(null);
   const room = input.rooms.find((r) => r.id === sel) ?? null;
   const ws = input.workstations.find((w) => w.id === sel) ?? null;
+  const objects = input.objects ?? [];
+  const obj = objects.find((o) => o.id === sel) ?? null;
+  const setObj = (patch: Partial<PlanObject>) => obj && onChange({ ...input, objects: objects.map((o) => (o.id === obj.id ? { ...o, ...patch } : o)) });
 
   const setRoom = (patch: Partial<Room>) => room && onChange({ ...input, rooms: input.rooms.map((r) => (r.id === room.id ? { ...r, ...patch } : r)) });
   const setWs = (patch: Partial<Workstation>) => ws && onChange({ ...input, workstations: input.workstations.map((w) => (w.id === ws.id ? { ...w, ...patch } : w)) });
   const remove = () => {
     if (!sel) return;
-    onChange({ ...input, rooms: input.rooms.filter((r) => r.id !== sel), workstations: input.workstations.filter((w) => w.id !== sel) });
+    onChange({ ...input, rooms: input.rooms.filter((r) => r.id !== sel), workstations: input.workstations.filter((w) => w.id !== sel), objects: objects.filter((o) => o.id !== sel) });
     setSel(null);
   };
 
@@ -391,6 +394,11 @@ function Draw({
         <button type="button" className={mode === "room" ? "is-on" : ""} aria-pressed={mode === "room"} onClick={() => setMode("room")}>▭ Ruimte tekenen</button>
         <button type="button" className={mode === "werkplek" ? "is-on" : ""} aria-pressed={mode === "werkplek"} onClick={() => setMode("werkplek")}>▪ Werkplek</button>
         <button type="button" className={mode === "select" ? "is-on" : ""} aria-pressed={mode === "select"} onClick={() => setMode("select")}>↖ Selecteren en verplaatsen</button>
+        <span className="lp-toolbar__sep" aria-hidden="true" />
+        {OBJECT_TOOLS.map((t) => (
+          <button key={t.kind} type="button" className={mode === t.kind ? "is-on" : ""} aria-pressed={mode === t.kind} onClick={() => setMode(t.kind)}>{t.icon} {t.label}</button>
+        ))}
+        <span className="lp-toolbar__sep" aria-hidden="true" />
         <button type="button" onClick={addByForm}>+ Ruimte met maten</button>
         <button type="button" onClick={remove} disabled={!sel}>Verwijderen</button>
         <span className="lp-toolbar__spacer" />
@@ -401,7 +409,8 @@ function Draw({
         {restored && input.rooms.length > 0 && "We hebben uw vorige tekening teruggezet. "}
         {mode === "room" && "Sleep een rechthoek over een ruimte. Een L-vormige ruimte tekent u als twee rechthoeken."}
         {mode === "werkplek" && "Klik op een plek voor een bureau (1,6 × 0,8 m), of sleep voor een werkbank of andere maat."}
-        {mode === "select" && "Klik op een ruimte of werkplek om hem aan te passen. Sleep om te verplaatsen, sleep het hoekje om de maat te veranderen."}
+        {mode === "select" && "Klik op een ruimte, werkplek of object om het aan te passen. Sleep om te verplaatsen, sleep het hoekje om de maat te veranderen."}
+        {OBJECT_TOOLS.find((t) => t.kind === mode)?.hint}
       </p>
 
       <div className="lp-draw__grid">
@@ -483,7 +492,32 @@ function Draw({
             </fieldset>
           )}
 
-          {!room && !ws && (
+          {obj && (
+            <fieldset className="lp-form">
+              <legend>{OBJECT_TOOLS.find((t) => t.kind === obj.kind)?.label}</legend>
+              <label>Naam <input value={obj.label} onChange={(e) => setObj({ label: e.target.value })} /></label>
+              {(obj.kind === "muur" || obj.kind === "kabelgoot") && (
+                <label>Lengte <span className="lp-unit"><input inputMode="decimal" defaultValue={Math.max(obj.w, obj.h)} key={`ol${obj.id}${obj.w}${obj.h}`} onBlur={(e) => { const v = Math.max(0.3, nf(e.target.value)); setObj(obj.w >= obj.h ? { w: v } : { h: v }); }} /> m</span></label>
+              )}
+              {obj.kind === "obstakel" && (
+                <div className="lp-two">
+                  <label>Breedte <span className="lp-unit"><input inputMode="decimal" defaultValue={obj.w} key={`ow${obj.id}${obj.w}`} onBlur={(e) => setObj({ w: Math.max(0.2, nf(e.target.value)) })} /> m</span></label>
+                  <label>Diepte <span className="lp-unit"><input inputMode="decimal" defaultValue={obj.h} key={`oh${obj.id}${obj.h}`} onBlur={(e) => setObj({ h: Math.max(0.2, nf(e.target.value)) })} /> m</span></label>
+                </div>
+              )}
+              {(obj.kind === "muur" || obj.kind === "obstakel") && (
+                <label>
+                  Hoogte
+                  <span className="lp-unit">
+                    <input inputMode="decimal" placeholder={obj.kind === "muur" ? "tot plafond" : "2"} defaultValue={obj.height ?? ""} key={`oz${obj.id}${obj.height}`} onBlur={(e) => setObj({ height: e.target.value.trim() === "" ? undefined : Math.min(30, Math.max(0.1, nf(e.target.value))) })} /> m
+                  </span>
+                </label>
+              )}
+              <p className="lp-muted lp-small">{OBJECT_TOOLS.find((t) => t.kind === obj.kind)?.effect}</p>
+            </fieldset>
+          )}
+
+          {!room && !ws && !obj && (
             <div className="lp-form">
               <h3>Ruimtes ({input.rooms.length})</h3>
               {input.rooms.length === 0 ? (
@@ -500,6 +534,16 @@ function Draw({
                 </ul>
               )}
               <p className="lp-muted lp-small">{input.workstations.length} werkplekken ingetekend. Werkplekken zijn optioneel; we controleren daar extra of er genoeg licht valt.</p>
+              {objects.length > 0 && (
+                <p className="lp-muted lp-small">
+                  Ook ingetekend:{" "}
+                  {OBJECT_TOOLS.map((t) => ({ t, n: objects.filter((o) => o.kind === t.kind).length }))
+                    .filter((x) => x.n > 0)
+                    .map((x) => `${x.n} × ${x.t.label.toLowerCase()}`)
+                    .join(", ")}
+                  .
+                </p>
+              )}
               <label>
                 Gewenste lichtkleur
                 <select value={input.settings.kelvin} onChange={(e) => onChange({ ...input, settings: { ...input.settings, kelvin: Number(e.target.value) as 3000 } })}>
@@ -528,6 +572,44 @@ function Draw({
     </div>
   );
 }
+
+const OBJECT_TOOLS: { kind: ObjectKind; icon: string; label: string; hint: string; effect: string }[] = [
+  {
+    kind: "muur",
+    icon: "▬",
+    label: "Muur",
+    hint: "Sleep langs een muur of scheidingswand binnen een ruimte. Een halfhoge wand geeft u daarna een hoogte.",
+    effect: "Een muur houdt licht tegen tot zijn hoogte. Zonder hoogte rekenen we tot het plafond.",
+  },
+  {
+    kind: "obstakel",
+    icon: "▦",
+    label: "Kast of stelling",
+    hint: "Sleep over een kast, stelling of machine, of klik voor een kast van 2 × 0,6 m. Geef daarna de hoogte op.",
+    effect: "Een kast, stelling of machine werpt schaduw. Daar rekenen we mee: er komen meer armaturen of ze schuiven naar de gangpaden.",
+  },
+  {
+    kind: "kabelgoot",
+    icon: "┅",
+    label: "Kabelgoot",
+    hint: "Sleep langs een kabelgoot of draagrail. Lichtlijnen, highbays en waterdichte armaturen plaatsen we dan bij voorkeur aan de goot.",
+    effect: "Lichtlijnen, highbays en waterdichte armaturen hangen we aan de goot als dat genoeg en gelijkmatig licht geeft. In het plan staat hoeveel kabel nodig is.",
+  },
+  {
+    kind: "schakelaar",
+    icon: "S",
+    label: "Schakelaar",
+    hint: "Klik waar een lichtschakelaar zit. Elk armatuur koppelen we aan de dichtstbijzijnde schakelaar in de ruimte.",
+    effect: "Bepaalt de schakelgroepen in het plan. Op de hoeveelheid licht heeft een schakelaar geen invloed.",
+  },
+  {
+    kind: "stopcontact",
+    icon: "◎",
+    label: "Stopcontact",
+    hint: "Klik waar een stopcontact of aansluitpunt zit. Dat gaat mee in het plan voor de installateur.",
+    effect: "Informatie voor de installatie; op de hoeveelheid licht heeft een stopcontact geen invloed.",
+  },
+];
 
 /* ---------- Stap 4: resultaat ---------- */
 
@@ -626,6 +708,7 @@ function Result({
           </div>
           <h3>Lichtplan per ruimte</h3>
           <RoomSummary plan={plan} detail />
+          <Installation plan={plan} />
           <h3>Indicatieve offerte</h3>
           <Quote plan={plan} />
           <Warnings plan={plan} />
