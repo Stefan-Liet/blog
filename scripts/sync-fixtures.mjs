@@ -146,7 +146,7 @@ for (const src of SOURCES) {
 const products = JSON.parse(fs.readFileSync(new URL("../content/products.json", import.meta.url), "utf8"));
 const group = (slug) => products.groups.find((g) => g.slug === slug)?.products ?? [];
 const KELVIN = { 830: 3000, 840: 4000, 865: 6500 };
-const part = (p, qty = 1) => ({ sku: p.sku, name: p.name, qty, price: p.price ?? null, url: p.url ?? null, inStock: Boolean(p.inStock) });
+const part = (p, qty = 1) => ({ sku: p.sku, name: p.name, qty, price: p.price ?? null, url: p.url ?? null, inStock: Boolean(p.inStock), image: p.image ?? null });
 const fromItem = (shop, i) => ({
   sku: i.sku, name: i.name, price: i.price_range?.minimum_price?.final_price?.value ?? null,
   url: `${shop}/${i.url_key}${i.url_suffix ?? ".html"}`, inStock: i.stock_status === "IN_STOCK", image: i.small_image?.url ?? null,
@@ -168,7 +168,7 @@ function tubeFor(length) {
   const variants = {};
   for (const k of [3000, 4000, 5000, 6500]) {
     const v = pick(k) ?? (k === 5000 ? pick(4000) : null);
-    if (v) variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+    if (v) variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock), image: v.image ?? null };
   }
   return { base, variants };
 }
@@ -206,7 +206,7 @@ if (spotHousing && lamp) {
   for (const k of [3000, 4000, 5000, 6500]) {
     // Lighto GU10 4W is er in 2700 K en 3000 K; bij koelere keuze blijft het 3000 K.
     const v = gu10.find((p) => p.kelvin === k) ?? lamp;
-    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock), image: v.image ?? null };
   }
   combos.push({
     id: `spot-${h.sku}-gu10`.toLowerCase(), sku: null, kind: "spot",
@@ -230,7 +230,7 @@ if (rail && railSpot && lamp) {
   const variants = {};
   for (const k of [3000, 4000, 5000, 6500]) {
     const v = gu10.find((p) => p.kelvin === k) ?? lamp;
-    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock), image: v.image ?? null };
   }
   combos.push({
     id: `rail-${r.sku}-2x-gu10`.toLowerCase(), sku: null, kind: "rail",

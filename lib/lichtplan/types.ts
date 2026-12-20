@@ -79,7 +79,8 @@ export type FixturePart = {
   price: number | null;
   url: string | null;
   inStock: boolean;
-  variants?: Record<string, { sku: string; name: string; price: number | null; url: string | null; inStock: boolean }>;
+  image?: string | null;
+  variants?: Record<string, { sku: string; name: string; price: number | null; url: string | null; inStock: boolean; image?: string | null }>;
 };
 
 export type PlacedFixture = { x: number; y: number };
@@ -108,6 +109,9 @@ export type RoomResult = {
   kwhPerYear: number;
   costPerYear: number;
   oldKwhPerYear: number | null;
+  /** Verbruik bij dezelfde hoeveelheid licht met conventionele verlichting (TL, PL, halogeen of HPI). */
+  conventionalKwhPerYear?: number | null;
+  upgrade?: RoomUpgrade;
   warnings: string[];
   /** Alternatief naast het hoofdplan, bijvoorbeeld railverlichting in een winkel of kantoor. Telt niet mee in de totalen. */
   option?: RoomOption;
@@ -126,6 +130,9 @@ export type RoomInstall = {
   sockets: number;
   obstacles: number;
 };
+
+/** Een verzorgdere uitvoering voor ruimtes waar mensen verblijven, aangeboden vóór het afronden. */
+export type RoomUpgrade = { preference: FixtureKind; label: string; fixtureName: string; image: string | null; count: number; achievedLux: number; watt: number; priceExcl: number; extraExcl: number; onRequest: boolean };
 
 export type RoomOption = {
   kind: "rail";
@@ -149,6 +156,8 @@ export type QuoteLine = {
   url: string | null;
   /** Leverbaar volgens de webshop; ontbreekt bij oudere opgeslagen plannen. */
   inStock?: boolean;
+  /** Productfoto ter illustratie (webshop). */
+  image?: string | null;
 };
 
 export type Plan = {
@@ -164,6 +173,7 @@ export type Plan = {
     /** Verbruik van de huidige verlichting, als de bezoeker die heeft opgegeven. */
     oldKwhPerYear?: number | null;
     kwhSavedPerYear?: number | null;
+    conventionalKwhPerYear?: number | null;
     /** Terugverdientijd in jaren op basis van de materiaalkosten excl. btw. */
     paybackYears?: number | null;
     priceIncl: number;

@@ -7,17 +7,19 @@ import { getGroup, type Product } from "@/lib/products";
 import { tubeForRetrofit } from "@/lib/tl";
 import {
   CEILING_MOUNTS,
+  CONVENTIONAL,
   KIND_LABELS,
   RAIL_OPTION_TYPES,
   RETROFIT_LABELS,
   RETROFIT_OLD_WATT,
+  STAY_TYPES,
   currentSystem,
   maintenance,
   maxSpacingRatio,
   roomType,
   utilisation,
 } from "./norms";
-import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomInstall, RoomOption, RoomResult, Workstation, WorkstationResult } from "./types";
+import type { Fixture, Plan, PlacedFixture, PlanObject, ProjectInput, QuoteLine, RetrofitLamp, Room, RoomInstall, RoomOption, RoomResult, RoomUpgrade, Workstation, WorkstationResult } from "./types";
 
 export const FIXTURES = (fixturesData as { fixtures: Fixture[] }).fixtures;
 
@@ -292,6 +294,9 @@ function installFor(room: Room, objects: PlanObject[], positions: PlacedFixture[
   return { onTray, trayCableMeters: cable, switches: groups.map(({ label, fixtures }) => ({ label, fixtures })), sockets, obstacles };
 }
 
+/** Armatuursoorten met een verzorgde uitstraling, in volgorde van voorkeur. */
+const NICE_KINDS: string[] = ["downlight", "spot", "rail", "paneel"];
+
 const unitCost = (f: Fixture) => f.price ?? f.estimatePrice ?? 100;
 
 function retrofitTube(lamp: RetrofitLamp, kelvin: number): Product | null {
@@ -369,13 +374,13 @@ export function calculate(input: ProjectInput): Plan {
       if (!tube) warnings.push(`Geen LED-vervanger gevonden voor ${RETROFIT_LABELS[r.lamp]}; we zoeken er een voor u uit.`);
       if (r.lamp.startsWith("T5") || r.lamp.startsWith("PL")) warnings.push("Controleer het voorschakelapparaat (HF of ombouw naar netspanning); dat bepaalt de juiste LED-uitvoering.");
       if (tube) investExcl += ((tube.price ?? 0) * qty) / 1.21;
-      if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url, inStock: tube.inStock });
+      if (tube) addLine(`p-${tube.sku}`, { sku: tube.sku, name: tube.name, qty, unitPrice: tube.price, onRequest: false, url: tube.url, inStock: tube.inStock, image: tube.image });
       rooms.push({
         roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "ombouwen", targetLux: t.lux,
         achievedLux: null, uniformity: null, ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra, ugrOk: null,
         fixture: tube ? { id: tube.sku, name: tube.name, sku: tube.sku, watt: tube.watt ?? 0, lumen: tube.lumen ?? 0, onRequest: false } : null,
         count: qty, positions: [], workstations: [], watt: round(watt), kwhPerYear: round(kwh), costPerYear: round(kwh * kwhPrice),
-        oldKwhPerYear: round(oldKwh), warnings,
+        oldKwhPerYear: round(oldKwh), conventionalKwhPerYear: round(oldKwh), warnings,
       });
       continue;
     }
@@ -422,6 +427,22 @@ export function calculate(input: ProjectInput): Plan {
       warnings.push(own.length
         ? "Met armaturen uit ons assortiment halen we hier de norm niet. Daarom adviseren we een armatuur dat we op aanvraag leveren."
         : "Voor deze hoogte, dit plafond of deze omgeving hebben we geen armatuur in ons assortiment. Daarom adviseren we een armatuur dat we op aanvraag leveren.");
+    // Een verzorgdere uitvoering voor ruimtes waar mensen verblijven, als het plan nu op een functioneel
+    // armatuur (TL-armatuur, lichtlijn) uitkomt en de klant zelf nog geen type koos.
+    let upgrade: RoomUpgrade | undefined;
+    if (room.preference === "auto" && STAY_TYPES.includes(room.type) && !NICE_KINDS.includes(best!.f.kind)) {
+      const nice = scored.filter((x) => NICE_KINDS.includes(x.f.kind) && x.ok && x.l.positions.length <= (room.w * room.h) / 1.2);
+      const pick = cheapest(nice.filter((x) => !x.f.onRequest)) ?? cheapest(nice);
+      if (pick) {
+        const n = pick.l.positions.length;
+        const priceExcl = round((n * unitCost(pick.f)) / 1.21, 2);
+        upgrade = {
+          preference: pick.f.kind, label: KIND_LABELS[pick.f.kind] ?? pick.f.kind, fixtureName: pick.f.name, image: pick.f.image ?? null,
+          count: n, achievedLux: Math.round(pick.l.avg), watt: round(n * pick.f.watt), priceExcl, onRequest: pick.f.onRequest,
+          extraExcl: round(priceExcl - (best!.l.positions.length * unitCost(best!.f)) / 1.21, 2),
+        };
+      }
+    }
     const f = best!.f;
     let l: Layout = best!.l;
     const bs = blockersFor(room, objects, t.workplane);
@@ -454,22 +475,24 @@ export function calculate(input: ProjectInput): Plan {
     const watt = n * f.watt;
     const kwh = (watt * t.hours) / 1000;
     // Zelfde lichtstroom met de huidige techniek: zo schatten we wat de oude installatie verbruikt.
+    const conv = CONVENTIONAL[f.kind];
+    const convKwh = conv ? ((n * f.lumen) / conv.eff) * t.hours / 1000 : null;
     const oldKwh = oldEff ? ((n * f.lumen) / oldEff) * t.hours / 1000 : null;
     if (oldKwh !== null) investExcl += (n * (f.price ?? f.estimatePrice ?? 0)) / 1.21;
     if (f.parts?.length)
-      for (const p of f.parts) {
+      f.parts.forEach((p, i) => {
         const v = p.variants?.[String(kelvin)] ?? p;
-        addLine(`p-${v.sku}`, { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock });
-      }
-    else addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url, inStock: f.inStock });
+        addLine(`p-${v.sku}`, { sku: v.sku, name: v.name, qty: n * p.qty, unitPrice: v.price, onRequest: false, url: v.url, inStock: v.inStock, image: v.image ?? p.image ?? (i === 0 ? f.image : null) });
+      });
+    else addLine(`f-${f.id}`, { sku: f.sku, name: f.name, qty: n, unitPrice: f.price, onRequest: f.onRequest, url: f.url, inStock: f.inStock, image: f.image });
     rooms.push({
       roomId: room.id, name: room.name, typeLabel: t.label, area, mode: "nieuw", targetLux: t.lux,
       achievedLux: Math.round(l.avg), uniformity: round(l.u0, 2), ugrMax: t.ugr, u0Target: t.u0, raMin: t.ra,
       ugrOk: t.ugr >= 22 ? true : f.ugr19,
       fixture: { id: f.id, name: f.name, sku: f.sku, watt: f.watt, lumen: f.lumen, onRequest: f.onRequest },
       count: n, positions: l.positions, workstations: l.ws, watt: round(watt), kwhPerYear: round(kwh),
-      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), warnings, install, sourcing,
-      option: f.kind === "rail" ? undefined : railOption(room, ws, bs, kelvin),
+      costPerYear: round(kwh * kwhPrice), oldKwhPerYear: oldKwh === null ? null : round(oldKwh), conventionalKwhPerYear: convKwh === null ? null : round(convKwh), upgrade, warnings, install, sourcing,
+      option: f.kind === "rail" || upgrade?.preference === "rail" ? undefined : railOption(room, ws, bs, kelvin),
     });
   }
 
@@ -492,6 +515,7 @@ export function calculate(input: ProjectInput): Plan {
       savingPerYear: saving,
       oldKwhPerYear: oldKwh,
       kwhSavedPerYear: saved,
+      conventionalKwhPerYear: round(rooms.reduce((s, r) => s + (r.conventionalKwhPerYear ?? r.kwhPerYear), 0)),
       paybackYears: saving && saving > 0 && investExcl > 0 ? round(investExcl / saving, 1) : null,
       priceIncl: round(priceIncl, 2),
       priceExcl,

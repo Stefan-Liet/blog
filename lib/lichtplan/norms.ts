@@ -108,6 +108,23 @@ export const CEILING_MOUNTS: Record<string, string[]> = {
 };
 
 /** Ruimtes waar we railverlichting als extra optie laten zien: winkels, kantoren, horeca en ontvangst. */
+/** Ruimtes waar mensen verblijven: hier bieden we vóór het afronden een verzorgdere uitvoering aan. */
+export const STAY_TYPES = ["kantoor", "vergaderruimte", "receptie", "kantine", "klaslokaal", "winkel", "showroom"];
+
+/**
+ * Conventionele verlichting per armatuursoort, in lumen per watt inclusief voorschakelapparaat en armatuur
+ * (dezelfde waarden als bij "huidige verlichting"): TL/PL 48, HPI 50, halogeen 12.
+ */
+export const CONVENTIONAL: Record<string, { eff: number; label: string }> = {
+  paneel: { eff: 48, label: "TL-armaturen" },
+  waterdicht: { eff: 48, label: "TL-armaturen" },
+  lichtlijn: { eff: 48, label: "TL-armaturen" },
+  downlight: { eff: 48, label: "PL-downlights" },
+  spot: { eff: 12, label: "halogeenspots" },
+  rail: { eff: 12, label: "halogeenspots" },
+  highbay: { eff: 50, label: "HPI-halarmaturen" },
+};
+
 export const RAIL_OPTION_TYPES = ["kantoor", "vergaderruimte", "receptie", "kantine", "winkel", "showroom"];
 
 export const KIND_LABELS: Record<string, string> = {

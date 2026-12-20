@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import fixturesData from "@/content/fixtures.json";
-import { Mark } from "@/components/Logo";
+import { trust } from "@/lib/site";
 import { CURRENT_SYSTEMS, maintenance } from "@/lib/lichtplan/norms";
 import type { Plan, RoomResult } from "@/lib/lichtplan/types";
 
@@ -11,6 +11,14 @@ const num = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 const dec1 = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const dec2 = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+/** Wat LED scheelt ten opzichte van conventionele verlichting met dezelfde lichtopbrengst. */
+export function ledGain(plan: Plan) {
+  const conv = plan.totals.conventionalKwhPerYear ?? null;
+  const kwh = conv === null ? 0 : Math.max(0, conv - plan.totals.kwhPerYear);
+  const price = plan.totals.kwhPerYear > 0 ? plan.totals.costPerYear / plan.totals.kwhPerYear : 0;
+  return { conv, kwh, eur: kwh * price };
+}
+
 export function PlanTotals({ plan }: { plan: Plan }) {
   const t = plan.totals;
   return (
@@ -19,6 +27,7 @@ export function PlanTotals({ plan }: { plan: Plan }) {
       <div><dt>Totaal vermogen</dt><dd>{num.format(t.watt)} W</dd></div>
       <div><dt>Stroomkosten per jaar</dt><dd>{eur0.format(t.costPerYear)}</dd></div>
       {t.savingPerYear !== null && t.savingPerYear > 0 && <div><dt>Besparing per jaar</dt><dd>{eur0.format(t.savingPerYear)}<small> · {num.format(t.kwhSavedPerYear ?? 0)} kWh</small></dd></div>}
+      {!(t.savingPerYear != null && t.savingPerYear > 0) && ledGain(plan).kwh > 0 && <div><dt>Voordeel van LED per jaar</dt><dd>{eur0.format(ledGain(plan).eur)}<small> · {num.format(ledGain(plan).kwh)} kWh</small></dd></div>}
       {t.paybackYears != null && <div><dt>Terugverdientijd</dt><dd>{dec1.format(t.paybackYears)} jaar</dd></div>}
     </dl>
   );
@@ -134,8 +143,13 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
   const newRooms = plan.rooms.filter((r) => r.mode === "nieuw" && r.achievedLux !== null);
   const meets = newRooms.filter((r) => (r.achievedLux ?? 0) >= r.targetLux).length;
   const options = plan.rooms.filter((r) => r.option);
+  const upgrades = plan.rooms.filter((r) => r.upgrade);
+  const gain = ledGain(plan);
   const install = plan.rooms.some((r) => r.install && (r.install.trayCableMeters !== null || r.install.switches.length || r.install.sockets));
-  const notes = plan.rooms.flatMap((r) => [...new Set(r.warnings)].map((w) => ({ room: r.name, w })));
+  // Gelijke aandachtspunten in meerdere ruimtes één keer noemen, met de ruimtes ervoor.
+  const noteMap = new Map<string, string[]>();
+  for (const r of plan.rooms) for (const w of new Set(r.warnings)) noteMap.set(w, [...(noteMap.get(w) ?? []), r.name]);
+  const notes = [...noteMap].map(([w, rooms]) => ({ room: rooms.join(", "), w }));
   const onRequestRooms = plan.rooms.filter((r) => r.sourcing && r.sourcing !== "assortiment");
   const kinds = new Set(plan.rooms.map((r) => FIXTURE_KIND[r.fixture?.id ?? ""]).filter(Boolean) as string[]);
   let n = 0;
@@ -144,11 +158,8 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
     <article className="lp-doc">
       <header className="lp-doc__head">
         <div className="lp-doc__brand">
-          <Mark size={34} />
-          <div>
-            <span className="lp-doc__brandname">Lampenwijzer<span className="logo__tld">.nl</span></span>
-            <span className="lp-doc__brandsub">in samenwerking met Lampgoedkoop Pro</span>
-          </div>
+          <img src="/brand/lampenwijzer-logo-default.svg" alt="Lampenwijzer.nl" width={250} height={40} className="lp-doc__logo" />
+          <span className="lp-doc__brandsub">Lichtadvies in samenwerking met Lampgoedkoop Pro</span>
         </div>
         <dl className="lp-doc__meta">
           <div><dt>Opdrachtgever</dt><dd>{company || "–"}</dd></div>
@@ -167,18 +178,17 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
         <p>
           Dit lichtplan geeft een onderbouwd eerste ontwerp voor de verlichting van {plan.rooms.length === 1 ? "de ruimte" : `${plan.rooms.length} ruimtes`} met
           een totale oppervlakte van {num.format(area)} m². Per ruimte is bepaald hoeveel licht nodig is volgens de Europese norm voor
-          werkplekverlichting, NEN-EN 12464-1, en welke armaturen dat licht leveren met zo weinig mogelijk energie.
-        </p>
-        <p>
-          We kiezen eerst armaturen uit het eigen assortiment van Lampgoedkoop Pro, zodat u snel kunt bestellen en de prijzen vastliggen.
-          Alleen als u zelf om een ander type vraagt, of als het technisch nodig is, adviseren we een armatuur dat we op aanvraag leveren.
-          Een specialist van Lampgoedkoop Pro controleert dit plan en stuurt u een definitieve offerte met projectprijzen.
-        </p>
-        <p className="lp-doc__toc">
-          Inhoud: samenvatting · plattegrond · resultaten per ruimte{options.length ? " · optie railverlichting" : ""} · productoverzicht
-          {install ? " · installatie" : ""}{notes.length ? " · aandachtspunten" : ""} · uitgangspunten · begrippen · vervolg
+          werkplekverlichting, NEN-EN 12464-1, en welke armaturen dat licht leveren met zo weinig mogelijk energie. U vindt hierin
+          de plattegrond met de positie van elk armatuur, de onderbouwing per ruimte en een offerte die u direct kunt bespreken.
         </p>
       </div>
+
+      <dl className="lp-doc__highlights">
+        <div><dt>Armaturen</dt><dd>{num.format(t.fixtures)}<small>en lampen</small></dd></div>
+        <div><dt>Investering</dt><dd>{eur0.format(t.priceExcl)}<small>materiaal, excl. btw</small></dd></div>
+        {gain.kwh > 0 && <div><dt>Voordeel van LED</dt><dd>{eur0.format(gain.eur)}<small>per jaar aan stroom</small></dd></div>}
+        {newRooms.length > 0 && <div><dt>Voldoet aan de norm</dt><dd>{meets} van {newRooms.length}<small>{newRooms.length === 1 ? "ruimte" : "ruimtes"}, NEN-EN 12464-1</small></dd></div>}
+      </dl>
 
       <Chapter n={++n} title="Samenvatting">
         <p>
@@ -189,7 +199,13 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
             </>
           )}
           Het plan omvat {num.format(t.fixtures)} armaturen en lampen met samen {num.format(t.watt)} watt.
-          {t.savingPerYear != null && t.savingPerYear > 0 && <> Ten opzichte van de huidige verlichting bespaart u ongeveer {num.format(t.kwhSavedPerYear ?? 0)} kWh per jaar.</>}
+          {gain.kwh > 0 && gain.conv !== null && (
+            <>
+              {" "}Door voor LED te kiezen verbruikt de verlichting ongeveer {num.format(t.kwhPerYear)} kWh per jaar. Met conventionele
+              verlichting, zoals TL-armaturen of halogeenspots, was dat bij dezelfde hoeveelheid licht circa {num.format(gain.conv)} kWh
+              geweest. Dat is elk jaar {num.format(gain.kwh)} kWh minder, ongeveer {eur0.format(gain.eur)} aan stroomkosten.
+            </>
+          )}
         </p>
         <table className="lp-doc__figures">
           <tbody>
@@ -197,7 +213,9 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
             <tr><th scope="row">Geïnstalleerd vermogen</th><td>{num.format(t.watt)} W</td></tr>
             <tr><th scope="row">Verbruik per jaar</th><td>{num.format(t.kwhPerYear)} kWh</td></tr>
             <tr><th scope="row">Stroomkosten per jaar</th><td>{eur0.format(t.costPerYear)}{kwhPrice ? <span className="lp-muted"> bij € {dec2.format(kwhPrice)} per kWh</span> : null}</td></tr>
-            {t.savingPerYear != null && t.savingPerYear > 0 && <tr><th scope="row">Besparing per jaar</th><td>{eur0.format(t.savingPerYear)} ({num.format(t.kwhSavedPerYear ?? 0)} kWh)</td></tr>}
+            {gain.conv !== null && gain.kwh > 0 && <tr><th scope="row">Verbruik met conventionele verlichting</th><td>{num.format(gain.conv)} kWh per jaar</td></tr>}
+            {gain.kwh > 0 && <tr><th scope="row">Voordeel van LED per jaar</th><td>{eur0.format(gain.eur)} ({num.format(gain.kwh)} kWh)</td></tr>}
+            {t.savingPerYear != null && t.savingPerYear > 0 && <tr><th scope="row">Besparing t.o.v. uw opgegeven verlichting</th><td>{eur0.format(t.savingPerYear)} per jaar ({num.format(t.kwhSavedPerYear ?? 0)} kWh)</td></tr>}
             {t.paybackYears != null && <tr><th scope="row">Terugverdientijd</th><td>{dec1.format(t.paybackYears)} jaar</td></tr>}
             <tr><th scope="row">Indicatieve investering materiaal</th><td>{eur.format(t.priceExcl)} excl. btw{t.hasOnRequest ? <span className="lp-muted">, zonder posten op aanvraag</span> : null}</td></tr>
           </tbody>
@@ -288,6 +306,46 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
         )}
       </Chapter>
 
+      {upgrades.length > 0 && (
+        <Chapter n={++n} title="Optie: een fraaiere uitvoering">
+          <p>
+            Het plan gaat uit van de armaturen die aan de norm voldoen en over vijf jaar het voordeligst zijn, aanschaf en stroom samen. In ruimtes waar mensen werken of bezoekers ontvangen,
+            kiest u misschien liever voor een verzorgder beeld. Deze uitvoering haalt dezelfde norm, met armaturen uit ons assortiment.
+          </p>
+          <div className="lp-table-wrap">
+            <table className="lp-doc__table">
+              <thead>
+                <tr>
+                  <th scope="col">Ruimte</th>
+                  <th scope="col">Uitvoering</th>
+                  <th scope="col" className="lp-num">Aantal</th>
+                  <th scope="col" className="lp-num">Ēm berekend</th>
+                  <th scope="col" className="lp-num">Materiaal excl. btw</th>
+                </tr>
+              </thead>
+              <tbody>
+                {upgrades.map((r) => {
+                  const u = r.upgrade!;
+                  return (
+                    <tr key={r.roomId}>
+                      <td>{r.name}</td>
+                      <td className="lp-doc__prod">
+                        {u.image && <img src={u.image} alt="" width={40} height={40} />}
+                        <span>{u.label}<span className="lp-muted"><br />{u.fixtureName}</span></span>
+                      </td>
+                      <td className="lp-num">{u.count}</td>
+                      <td className="lp-num">{u.achievedLux} lx</td>
+                      <td className="lp-num">{u.onRequest ? "op aanvraag" : eur.format(u.priceExcl)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="lp-small lp-muted">Deze optie is niet opgenomen in de offerte. Laat het de specialist weten als u ervoor kiest; we passen de offerte dan aan.</p>
+        </Chapter>
+      )}
+
       {options.length > 0 && (
         <Chapter n={++n} title="Optie: railverlichting">
           <p>
@@ -331,45 +389,71 @@ export function PlanDocument({ plan, company, contact, date, reference, kwhPrice
         </Chapter>
       )}
 
-      <Chapter n={++n} title="Productoverzicht en indicatieve offerte">
-        <p>Alle producten in dit plan met artikelnummer, aantal en webshopprijs, omgerekend naar excl. btw. Projectprijzen volgen in de definitieve offerte.</p>
-        <div className="lp-table-wrap">
-          <table className="lp-doc__table lp-doc__products">
-            <thead>
-              <tr>
-                <th scope="col">Artikelnummer</th>
-                <th scope="col">Omschrijving</th>
-                <th scope="col" className="lp-num">Aantal</th>
-                <th scope="col" className="lp-num">Prijs per stuk</th>
-                <th scope="col" className="lp-num">Totaal</th>
-                <th scope="col">Levering</th>
-              </tr>
-            </thead>
-            <tbody>
-              {plan.lines.map((l, i) => {
-                const unit = exVat(l.unitPrice);
-                return (
-                  <tr key={i}>
-                    <td className="lp-doc__sku">{l.sku ?? "–"}</td>
-                    <td>{l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}</a> : l.name}</td>
-                    <td className="lp-num">{num.format(l.qty)}</td>
-                    <td className="lp-num">{unit !== null ? eur.format(unit) : "op aanvraag"}</td>
-                    <td className="lp-num">{unit !== null ? eur.format(unit * l.qty) : "op aanvraag"}</td>
-                    <td>{l.onRequest || l.unitPrice === null ? "Op aanvraag" : l.inStock === false ? "Levertijd op aanvraag" : "Uit voorraad"}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row" colSpan={4}>Indicatief totaal excl. btw{t.hasOnRequest ? ", zonder posten op aanvraag" : ""}</th>
-                <td className="lp-num"><strong>{eur.format(t.priceExcl)}</strong></td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
+      <Chapter n={++n} title="Offerte" id="offerte">
+        <div className="lp-doc__offer">
+          <div className="lp-doc__offerhead">
+            <LgpLogo />
+            <div>
+              <p className="lp-doc__offerkind">Indicatieve offerte</p>
+              <p className="lp-muted">Voor {company || "u"}{reference ? `, referentie ${reference}` : ""}, {date}</p>
+            </div>
+          </div>
+          <p>
+            Lampgoedkoop Pro levert alle producten in dit plan. Hieronder staan ze met artikelnummer, aantal en prijs excl. btw.
+            Voor projecten maken we graag een scherpe projectprijs.
+          </p>
+          <div className="lp-table-wrap">
+            <table className="lp-doc__table lp-doc__products">
+              <thead>
+                <tr>
+                  <th scope="col">Artikelnummer</th>
+                  <th scope="col">Product</th>
+                  <th scope="col" className="lp-num">Aantal</th>
+                  <th scope="col" className="lp-num">Prijs per stuk</th>
+                  <th scope="col" className="lp-num">Totaal</th>
+                  <th scope="col">Levering</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plan.lines.map((l, i) => {
+                  const unit = exVat(l.unitPrice);
+                  return (
+                    <tr key={i}>
+                      <td className="lp-doc__sku">{l.sku ?? "–"}</td>
+                      <td className="lp-doc__prod">
+                        {l.image ? <img src={l.image} alt="" width={40} height={40} /> : <span className="lp-doc__noimg" aria-hidden="true" />}
+                        <span>{l.url ? <a href={l.url} target="_blank" rel="noopener">{l.name}</a> : l.name}</span>
+                      </td>
+                      <td className="lp-num">{num.format(l.qty)}</td>
+                      <td className="lp-num">{unit !== null ? eur.format(unit) : "op aanvraag"}</td>
+                      <td className="lp-num">{unit !== null ? eur.format(unit * l.qty) : "op aanvraag"}</td>
+                      <td>{l.onRequest || l.unitPrice === null ? "Op aanvraag" : l.inStock === false ? "Levertijd op aanvraag" : "Uit voorraad"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colSpan={4}>Totaal excl. btw{t.hasOnRequest ? ", zonder posten op aanvraag" : ""}</th>
+                  <td className="lp-num"><strong>{eur.format(t.priceExcl)}</strong></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="lp-small lp-muted">
+            {t.priceExcl > 100 ? "Verzending is inbegrepen. Exclusief installatie en bekabeling." : "Exclusief verzendkosten, installatie en bekabeling."}{" "}
+            Prijzen zijn de webshopprijzen van {fetchedAt ?? "de dag van berekening"}, excl. btw. De definitieve offerte bevat uw projectprijs.
+          </p>
+          <div className="lp-doc__why">
+            <p className="lp-doc__whytitle">Waarom Lampgoedkoop Pro</p>
+            <dl>
+              {trust.facts.map((f) => (
+                <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <p className="lp-small lp-muted">Exclusief installatie, bekabeling en verzendkosten. Prijzen zijn de webshopprijzen van {fetchedAt ? `${fetchedAt}` : "de dag van berekening"}, gedeeld door 1,21.</p>
       </Chapter>
 
       {install && (
@@ -475,9 +559,9 @@ function MethodList({ plan, kwhPrice, kelvin, current }: { plan: Plan; kwhPrice?
       <div><dt>Reflecties</dt><dd>Plafond, wand en vloer 70/50/20 procent in kantoren en 50/30/20 procent in industriële ruimtes.</dd></div>
       {kelvin && <div><dt>Lichtkleur</dt><dd>{KELVIN_LABEL[kelvin] ?? `${kelvin} K`}, zoals gekozen. Is een product niet in deze kleur leverbaar, dan staat dat bij de aandachtspunten.</dd></div>}
       <div><dt>Verbruik</dt><dd>Branduren per soort ruimte, bijvoorbeeld 2.500 uur per jaar voor een kantoor{kwhPrice ? `, en een stroomprijs van € ${dec2.format(kwhPrice)} per kWh excl. btw` : ""}.</dd></div>
-      {cur?.eff && <div><dt>Besparing</dt><dd>Vergeleken met de huidige verlichting ({cur.label.toLowerCase()}, circa {cur.eff} lumen per watt inclusief voorschakelapparaat en armatuur) bij dezelfde hoeveelheid licht.</dd></div>}
+      <div><dt>Voordeel van LED</dt><dd>Vergeleken met conventionele verlichting met dezelfde lichtstroom: circa 48 lumen per watt voor TL- en PL-armaturen, 50 voor HPI-halarmaturen en 12 voor halogeenspots, inclusief voorschakelapparaat en armatuur.</dd></div>
+      {cur?.eff && <div><dt>Besparing</dt><dd>Vergeleken met de verlichting die u opgaf ({cur.label.toLowerCase()}, circa {cur.eff} lumen per watt) bij dezelfde hoeveelheid licht.</dd></div>}
       {plan.totals.paybackYears != null && <div><dt>Terugverdientijd</dt><dd>Materiaalkosten excl. btw gedeeld door de besparing per jaar, zonder installatiekosten.</dd></div>}
-      <div><dt>Productkeuze</dt><dd>Eerst armaturen uit het assortiment van Lampgoedkoop Pro. Een armatuur op aanvraag alleen op uw verzoek of als geen eigen armatuur de norm haalt of bij de hoogte, het plafond of de omgeving past.</dd></div>
     </dl>
   );
 }
@@ -495,6 +579,7 @@ const GLOSSARY: [string, string][] = [
   ["Lumenmethode", "Rekenmethode die uit oppervlakte, gewenste verlichtingssterkte, lichtstroom per armatuur en benuttingsfactor het benodigde aantal armaturen bepaalt."],
   ["Geïnstalleerd vermogen", "Het totale elektrische vermogen van alle armaturen samen, in watt. Vermenigvuldigd met de branduren geeft dit het verbruik in kWh."],
   ["Railverlichting (1-fase)", "Een stroomrail op 230 volt waarop spots worden geklikt. Alle spots op de rail schakelen tegelijk en zijn verschuifbaar en richtbaar."],
+  ["Conventionele verlichting", "Verlichting van vóór LED: TL- en PL-lampen, halogeen en hogedruklampen zoals HPI. Die geven per watt veel minder licht dan LED."],
   ["Op aanvraag", "Een product dat (nog) niet in de webshop staat. Prijs en levertijd ontvangt u bij de definitieve offerte."],
 ];
 
@@ -523,5 +608,15 @@ function LegendMark({ kind }: { kind: string }) {
       {kind === "rail" && <><rect x="1" y="6" width="20" height="2" fill="#0e2330" /><circle cx="6" cy="7" r="3" {...s} /><circle cx="16" cy="7" r="3" {...s} /></>}
       {(kind === "downlight" || kind === "spot") && <circle cx="11" cy="7" r="4" {...s} />}
     </svg>
+  );
+}
+
+/** Merkteken van Lampgoedkoop Pro bij de offerte. Vervang door het officiële logo zodra dat bestand er is. */
+function LgpLogo() {
+  return (
+    <span className="lp-lgp" aria-label="Lampgoedkoop Pro">
+      <span className="lp-lgp__name">Lampgoedkoop</span>
+      <span className="lp-lgp__pro">PRO</span>
+    </span>
   );
 }

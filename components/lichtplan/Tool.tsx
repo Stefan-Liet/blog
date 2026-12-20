@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calculate, inside } from "@/lib/lichtplan/calc";
+import { kindImage } from "@/lib/lichtplan/images";
 import { CEILING_LABELS, CURRENT_SYSTEMS, KIND_LABELS, RETROFIT_LABELS, ROOM_TYPES, roomType } from "@/lib/lichtplan/norms";
-import type { ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
+import type { FixtureKind, ObjectKind, Plan, PlanObject, ProjectInput, Room, Workstation } from "@/lib/lichtplan/types";
 import { type Mode, PlanCanvas, type RoomDefaults, newRoom } from "./PlanCanvas";
 import { EbpNote, PlanDocument, PlanTotals, RoomSummary } from "./PlanReport";
 
@@ -166,6 +167,7 @@ export function LichtplanTool({ preset }: { preset?: ToolPreset } = {}) {
           unlocked={unlocked}
           onUnlocked={setUnlocked}
           onEdit={() => go("tekenen")}
+          onChange={setInput}
         />
       )}
     </div>
@@ -459,6 +461,7 @@ function Draw({
                   <select value={room.preference} onChange={(e) => setRoom({ preference: e.target.value as Room["preference"] })}>
                     {Object.entries(KIND_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
+                  <KindPreview kind={room.preference} />
                 </label>
               ) : (
                 <>
@@ -619,14 +622,20 @@ function Result({
   unlocked,
   onUnlocked,
   onEdit,
+  onChange,
 }: {
   input: ProjectInput;
+  onChange: (input: ProjectInput) => void;
   bgUrl: string | null;
   unlocked: { planUrl: string | null; mailed: boolean; stored: boolean; lead: Record<string, unknown> } | null;
   onUnlocked: (u: { planUrl: string | null; mailed: boolean; stored: boolean; lead: Record<string, unknown> }) => void;
   onEdit: () => void;
 }) {
   const plan: Plan = useMemo(() => calculate(input), [input]);
+  // Ruimtes waarvoor de klant hier de verzorgdere uitvoering koos (om terug te kunnen naar het standaardplan).
+  const [upgraded, setUpgraded] = useState<Record<string, FixtureKind>>({});
+  const setPreference = (roomId: string, preference: Room["preference"]) =>
+    onChange({ ...input, rooms: input.rooms.map((r) => (r.id === roomId ? { ...r, preference } : r)) });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [sentFor, setSentFor] = useState<string | null>(unlocked ? JSON.stringify(input) : null);
@@ -678,6 +687,49 @@ function Result({
             </div>
           </div>
         </>
+      )}
+
+      {!unlocked && (plan.rooms.some((r) => r.upgrade) || Object.keys(upgraded).length > 0) && (
+        <section className="lp-upgrade" aria-labelledby="lp-upgrade-title">
+          <h3 id="lp-upgrade-title">Liever een fraaiere uitstraling?</h3>
+          <p className="lp-muted">
+            Het plan kiest nu de armaturen die aan de norm voldoen en over vijf jaar het voordeligst zijn, aanschaf en stroom samen. In ruimtes waar mensen werken of bezoekers ontvangen, past
+            ook een verzorgdere uitvoering. Met één klik rekenen we het plan opnieuw door.
+          </p>
+          <ul>
+            {plan.rooms.map((r) => {
+              const chosen = upgraded[r.roomId];
+              if (chosen) {
+                const img = kindImage(chosen);
+                return (
+                  <li key={r.roomId} className="lp-upgrade__card is-on">
+                    {img && <img src={img.image} alt="" width={72} height={72} loading="lazy" />}
+                    <div>
+                      <strong>{r.name}</strong>
+                      <span>✓ Gekozen: {KIND_LABELS[chosen]?.toLowerCase()}, {r.count} stuks, {r.achievedLux ?? "–"} lux</span>
+                    </div>
+                    <button type="button" className="btn btn--ghost" onClick={() => { setPreference(r.roomId, "auto"); setUpgraded((x) => Object.fromEntries(Object.entries(x).filter(([k]) => k !== r.roomId))); }}>Terug naar standaard</button>
+                  </li>
+                );
+              }
+              const u = r.upgrade;
+              if (!u) return null;
+              return (
+                <li key={r.roomId} className="lp-upgrade__card">
+                  {u.image && <img src={u.image} alt="" width={72} height={72} loading="lazy" />}
+                  <div>
+                    <strong>{r.name}: {u.label.toLowerCase()}</strong>
+                    <span>
+                      {u.count} stuks, {u.achievedLux} lux
+                      {u.onRequest ? ", op aanvraag" : u.extraExcl > 0 ? `, ca. ${eurUi.format(u.extraExcl)} meer excl. btw` : `, ca. ${eurUi.format(-u.extraExcl)} minder in aanschaf excl. btw`}
+                    </span>
+                  </div>
+                  <button type="button" className="btn btn--primary" onClick={() => { setUpgraded((x) => ({ ...x, [r.roomId]: u.preference })); setPreference(r.roomId, u.preference); }}>Kies deze uitvoering</button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
 
       {!unlocked ? (
@@ -755,5 +807,19 @@ function LeadForm({ busy, err, onSubmit }: { busy: boolean; err: string | null; 
       <button className="btn btn--amber" type="submit" disabled={busy}>{busy ? "Versturen…" : "Toon mijn lichtplan en offerte"}</button>
       {err && <p className="lp-error" role="alert">{err}</p>}
     </form>
+  );
+}
+
+const eurUi = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+/** Kleine productfoto bij het gekozen armatuurtype, ter illustratie. */
+function KindPreview({ kind }: { kind: string }) {
+  const img = kind === "auto" ? null : kindImage(kind);
+  if (!img) return null;
+  return (
+    <span className="lp-kindpreview">
+      <img src={img.image} alt={`Voorbeeld: ${img.name}`} width={56} height={56} loading="lazy" />
+      <span className="lp-muted">Voorbeeld uit ons assortiment</span>
+    </span>
   );
 }

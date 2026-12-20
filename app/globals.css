@@ -826,3 +826,51 @@ nav.crumbs a { color: var(--muted); }
   .lp-doc .lp-small { font-size: 8pt; }
   .lp-done, .lp-result__head { display: none !important; }
 }
+
+/* Rapport: logo, kerncijfers, offerteblok van Lampgoedkoop Pro, productfoto's */
+.lp-doc__brand { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.lp-doc__logo { display: block; height: 40px; width: auto; }
+.lp-doc__highlights { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin: 1.5rem 0 0; border: 1px solid var(--line); border-top: 3px solid var(--amber); }
+.lp-doc__highlights div { padding: 0.9rem 1rem; border-left: 1px solid var(--line); }
+.lp-doc__highlights div:first-child { border-left: 0; }
+.lp-doc__highlights dt { font-size: 0.8rem; color: var(--muted); }
+.lp-doc__highlights dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.lp-doc__highlights small { display: block; font-family: var(--font-body, inherit); font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+.lp-doc__prod { display: flex; align-items: flex-start; gap: 0.6rem; }
+.lp-doc__prod img, .lp-doc__noimg { flex: none; width: 40px; height: 40px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+.lp-doc__noimg { display: inline-block; background: #f3f4f5; }
+.lp-doc__offer { border: 1px solid var(--line); padding: clamp(1rem, 3vw, 1.75rem); }
+.lp-doc__offerhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 3px solid var(--amber); }
+.lp-doc__offerhead p { margin: 0; text-align: right; }
+.lp-doc__offerkind { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+.lp-doc__offer > p { max-width: 46rem; }
+.lp-lgp { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--slate); }
+.lp-lgp__pro { background: var(--amber); color: #fff; font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.2rem 0.45rem; border-radius: 3px; }
+.lp-doc__why { margin-top: 1.25rem; padding: 1rem 1.1rem; background: var(--amber-soft); }
+.lp-doc__whytitle { margin: 0 0 0.5rem; font-weight: 600; }
+.lp-doc__why dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6rem 1rem; margin: 0; }
+.lp-doc__why dt { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.lp-doc__why dd { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+/* Tool: voorbeeldfoto bij het armatuurtype en de keuze voor een fraaiere uitvoering */
+.lp-kindpreview { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; font-size: var(--step--1); }
+.lp-kindpreview img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-1); }
+.lp-upgrade { margin: var(--space-3) 0; padding: var(--space-3); border: 1px solid var(--line); border-top: 3px solid var(--amber); background: #fff; }
+.lp-upgrade h3 { margin: 0 0 0.3rem; }
+.lp-upgrade ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: grid; gap: 0.6rem; }
+.lp-upgrade__card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-1); }
+.lp-upgrade__card.is-on { background: var(--amber-soft); }
+.lp-upgrade__card img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: var(--radius-1); }
+.lp-upgrade__card div { display: grid; gap: 0.15rem; }
+.lp-upgrade__card span { color: var(--muted); font-size: var(--step--1); }
+@media (max-width: 640px) { .lp-doc__why dl { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .lp-doc__highlights { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .lp-doc__highlights div:nth-child(odd) { border-left: 0; } .lp-upgrade__card { grid-template-columns: auto 1fr; } .lp-upgrade__card .btn { grid-column: 1 / -1; } }
+@media print {
+  .lp-doc__logo { height: 34px; }
+  .lp-doc__highlights dd { font-size: 14pt; }
+  .lp-doc__offer, .lp-doc__why, .lp-doc__highlights { break-inside: avoid; }
+  .lp-doc__offer { break-inside: auto; border: 0; padding: 0; }
+  .lp-doc__offerhead { break-after: avoid; }
+  .lp-doc__why { background: #fbf3e6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lp-lgp__pro, .lp-doc__highlights { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lp-upgrade { display: none; }
+}
