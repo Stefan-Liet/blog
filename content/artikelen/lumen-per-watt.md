@@ -2,7 +2,7 @@
 title: "Lumen per watt: zo vergelijkt u armaturen eerlijk"
 description: "Lichtrendement (lm/W) bepaalt wat een armatuur u aan stroom kost. Hoe u het uitrekent, welke waarden normaal zijn voor TL, halogeen en LED, en waar u op moet letten bij het vergelijken."
 date: "2026-12-19"
-image: "magazijn"
+image: "bedrijfshal"
 cluster: "vergelijken"
 products: []
 ---

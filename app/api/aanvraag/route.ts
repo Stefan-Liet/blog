@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { pushLeadToCrm } from "@/lib/crm";
 import { mailConfigured, sendAanvraagMails } from "@/lib/lichtplan/mail";
 import { saveAanvraag, storeConfigured } from "@/lib/lichtplan/store";
 import { sanitizeLead } from "@/lib/lichtplan/validate";
@@ -31,9 +32,10 @@ export async function POST(req: Request) {
   if (!lead) return NextResponse.json({ ok: false, error: "Vul uw naam, bedrijfsnaam en een geldig e-mailadres in en ga akkoord met de privacyverklaring." }, { status: 400 });
 
   let stored = false;
+  let id: string | null = null;
   if (storeConfigured()) {
     try {
-      await saveAanvraag({ lead, topic: sector.slug, source: req.headers.get("referer") ?? "" });
+      ({ id } = await saveAanvraag({ lead, topic: sector.slug, source: req.headers.get("referer") ?? "" }));
       stored = true;
     } catch (e) {
       console.error("aanvraag opslaan mislukt", e);
@@ -53,5 +55,12 @@ export async function POST(req: Request) {
       console.error("aanvraag-mail mislukt", e);
     }
   }
+  await pushLeadToCrm({
+    type: "aanvraag",
+    externalId: id,
+    lead,
+    title: `Lichtplan op maat (${sectorLabel(sector)}) ${lead.company}`,
+    summary: [`Aanvraag lichtplan op maat via lampenwijzer.nl: ${sectorLabel(sector)}.`, lead.phone ? `Telefoon: ${lead.phone}` : "", lead.notes].filter(Boolean).join("\n"),
+  });
   return NextResponse.json({ ok: true, stored, mailed });
 }

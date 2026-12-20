@@ -85,7 +85,6 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="page-head lp-head">
         <div className="wrap">
-          <p className="eyebrow">Gratis · volgens NEN-EN 12464-1 · geen account nodig</p>
           <h1>Lichtplan maken voor uw bedrijfspand</h1>
           <p>
             Teken uw ruimtes in en zie hoeveel armaturen u nodig heeft om aan de norm te voldoen. U ontvangt het plan met
@@ -120,9 +119,8 @@ export default function Page() {
         <div className="wrap">
           <h2>In drie stappen naar uw lichtplan</h2>
           <ol className="lp-how">
-            {STEPS.map(([t, d], i) => (
+            {STEPS.map(([t, d]) => (
               <li key={t}>
-                <span className="lp-how__num">{i + 1}</span>
                 <strong>{t}</strong>
                 <span>{d}</span>
               </li>

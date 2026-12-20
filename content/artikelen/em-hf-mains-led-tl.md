@@ -18,6 +18,8 @@ Een LED TL-buis die niet bij het voorschakelapparaat past, brandt niet, flikkert
 
 Twijfelt u? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 
+<figure class="prose-figure"><img src="/images/parkeergarage.webp" alt="Parkeergarage met waterdichte LED-armaturen" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Waterdichte armaturen met LED-buizen, zoals in deze parkeergarage.</figcaption></figure>
+
 ## De drie typen naast elkaar
 
 | | EM | HF | Mains (230V) |

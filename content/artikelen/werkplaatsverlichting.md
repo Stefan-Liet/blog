@@ -13,6 +13,8 @@ In een werkplaats is licht gereedschap. Te weinig licht maakt nauwkeurig werk la
 
 Voor algemene werkzaamheden in een werkplaats is 300 tot 500 lux op het werkvlak een gangbare richtwaarde. Voor fijn werk, zoals elektronica of spuitwerk, ligt dat hoger, vaak met extra taakverlichting boven de werkbank. Hoe u van lux naar het aantal lampen rekent, leest u in [lumen en lux](/artikelen/lumen-en-lux/).
 
+<figure class="prose-figure"><img src="/images/horeca.webp" alt="Restaurantkeuken met waterdichte LED-armaturen" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Ook in keukens en natte ruimtes is IP65 met goede kleurweergave de standaard.</figcaption></figure>
+
 ## 2. Lichtkleur
 
 Neutraal wit, **4000K**, is in werkplaatsen de standaard: helder en geconcentreerd, zonder het koude, blauwige karakter van 6500K. Kies binnen één ruimte voor één lichtkleur, zodat kleuren overal hetzelfde ogen.

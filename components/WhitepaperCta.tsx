@@ -6,7 +6,6 @@ export function WhitepaperCta() {
     <section className="band wp-band">
       <div className="wrap band__grid">
         <div>
-          <p className="eyebrow eyebrow--inverse">Gratis whitepaper · PDF</p>
           <h2>Checklist verlichting en energie&shy;besparingsplicht 2027</h2>
           <p>
             Welke verlichtingsmaatregelen verplicht zijn, wat u moet melden bij de informatieplicht van 2027 en hoe u in tien stappen

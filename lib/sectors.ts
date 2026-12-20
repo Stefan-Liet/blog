@@ -12,7 +12,6 @@ export type Sector = {
   title: string;
   description: string;
   h1: string;
-  eyebrow: string;
   intro: string;
   photo?: PhotoKey;
   /** Ruimtesoorten uit norms.ts die in de normtabel komen. */
@@ -37,7 +36,6 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw kantoor: 500 lux op het bureau, UGR 19 tegen verblinding en Ra 80. Reken gratis uit hoeveel LED-panelen u nodig heeft, met verbruik en terugverdientijd.",
     h1: "Lichtplan en verlichting voor kantoren",
-    eyebrow: "Kantoorverlichting · NEN-EN 12464-1",
     intro:
       "Goede kantoorverlichting geeft genoeg licht op het bureau, verblindt niet op het beeldscherm en verbruikt weinig stroom. De norm is duidelijk; de vraag is hoeveel armaturen uw ruimte nodig heeft en waar ze komen. Dat rekent u hieronder in een paar minuten uit.",
     photo: "kantoor",
@@ -80,7 +78,6 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw magazijn: 150 lux in gangpaden, 300 lux bij orderpicking. Bereken gratis hoeveel LED-highbays u nodig heeft, inclusief verbruik en terugverdientijd.",
     h1: "Lichtplan en verlichting voor magazijnen",
-    eyebrow: "Magazijnverlichting · highbays en lichtlijnen",
     intro:
       "In een magazijn draait de verlichting vaak twee ploegen of langer. Dat maakt het verschil tussen een goed en een matig lichtplan direct zichtbaar op de energierekening. En wie tussen stellingen picken moet, wil geen donkere vakken onderin.",
     photo: "magazijn",
@@ -122,10 +119,9 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw bedrijfshal of productiehal: 300 lux algemeen, 500 lux bij montage. Reken gratis uit hoeveel LED-highbays u nodig heeft en wat de overstap oplevert.",
     h1: "Lichtplan voor bedrijfshallen en productie",
-    eyebrow: "Bedrijfshalverlichting · LED-highbays",
     intro:
       "Een bedrijfshal is hoog, stoffig en vaak lang in gebruik. Het lichtplan bepaalt hoeveel highbays u ophangt, op welke hoogte en met welke bundel. Dat verschil loopt bij een grote hal snel op tot tientallen armaturen en duizenden euro's stroom per jaar.",
-    photo: "werkplaats",
+    photo: "bedrijfshal",
     normKeys: ["productiehal", "werkplaats", "fijnwerk", "opslag"],
     preset: {
       label: "Productiehal",
@@ -164,7 +160,6 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw werkplaats of garage: 300 tot 500 lux, fijn werk 750 lux, IP65 en Ra 80. Reken gratis uit hoeveel LED-armaturen u nodig heeft.",
     h1: "Lichtplan voor werkplaatsen en garages",
-    eyebrow: "Werkplaatsverlichting · IP65 en goede kleurweergave",
     intro:
       "In een werkplaats moet u details zien, kleuren goed kunnen beoordelen en mag stof of vocht de verlichting niet stilleggen. Het lichtplan zorgt voor genoeg licht op de werkbank en geen schaduw onder de auto of machine.",
     photo: "werkplaats",
@@ -206,10 +201,9 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor scholen en trainingsruimtes: 300 tot 500 lux, UGR 19, goede verticale verlichting op het bord. Reken gratis uit hoeveel LED-armaturen een lokaal nodig heeft.",
     h1: "Lichtplan voor scholen en trainingsruimtes",
-    eyebrow: "Schoolverlichting · klaslokaal en training",
     intro:
       "Leerlingen kijken afwisselend naar hun schrift, een scherm en het bord. Dat vraagt licht dat gelijkmatig is, niet verblindt en ook verticaal goed zit. Veel scholen hangen nog vol TL, waardoor de overstap naar LED zich snel terugverdient.",
-    photo: "tekentafel",
+    photo: "school",
     normKeys: ["klaslokaal", "vergaderruimte", "gang", "kantine", "sanitair"],
     preset: {
       label: "Klaslokaal",
@@ -248,7 +242,6 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw winkel: 300 lux algemeen, 500 lux bij de kassa, Ra 80 of hoger. Bereken gratis de basisverlichting en zie wat de overstap naar LED oplevert.",
     h1: "Lichtplan voor winkels en showrooms",
-    eyebrow: "Winkelverlichting · basis en accent",
     intro:
       "In een winkel verkoopt het licht mee. Een goed lichtplan begint met gelijkmatige basisverlichting en zet daarna producten in de spotlight. De basis rekent u hieronder uit; accentverlichting stemt u daarna af met onze specialist.",
     photo: "winkel",
@@ -290,10 +283,9 @@ export const SECTORS: Sector[] = [
     description:
       "Lichtplan voor uw parkeergarage of laaddock: 75 lux op rijbanen en parkeervakken, meer bij in- en uitritten. Reken gratis uit hoeveel waterdichte LED-armaturen u nodig heeft.",
     h1: "Lichtplan voor parkeergarages en laaddocks",
-    eyebrow: "Parkeergarageverlichting · IP65 en sensoren",
     intro:
       "In een parkeergarage brandt het licht dag en nacht, terwijl er meestal niemand is. Daarom levert juist hier de combinatie van LED en sensoren veel op. Het lichtplan zorgt dat rijbanen, vakken en voetgangersroutes overal veilig verlicht zijn.",
-    photo: "magazijn",
+    photo: "parkeergarage",
     normKeys: ["parkeergarage", "gang", "technisch"],
     preset: {
       label: "Parkeerlaag",
@@ -332,9 +324,9 @@ export const SECTORS: Sector[] = [
     description:
       "Verlichting voor uw horecazaak: 500 lux in de keuken, sfeer in het restaurant. Bereken gratis hoeveel LED-armaturen uw keuken nodig heeft, met verbruik en terugverdientijd.",
     h1: "Lichtplan en verlichting voor horeca",
-    eyebrow: "Horecaverlichting · keuken en restaurant",
     intro:
       "In een horecazaak heeft elke ruimte een ander doel. De keuken is een werkplek met een harde eis uit de norm; in het restaurant draait het om sfeer, en daar schrijft de norm geen lichtniveau voor. Reken hieronder de keuken door, en lees verderop hoe u restaurant en bar aanpakt.",
+    photo: "horeca",
     normKeys: [],
     norms: {
       intro: "Eisen uit NEN-EN 12464-1:2021, tabel 37 (horeca). De tool rekent de bedrijfskeuken door met deze waarden.",
@@ -388,9 +380,9 @@ export const SECTORS: Sector[] = [
     description:
       "Verlichting voor uw showroom: 300 lux algemeen, accentlicht op de producten en een goede kleurweergave. Bereken gratis hoeveel LED-armaturen uw showroom nodig heeft.",
     h1: "Lichtplan en verlichting voor showrooms",
-    eyebrow: "Showroomverlichting · algemeen licht en accenten",
     intro:
       "In een showroom verkoopt het licht mee. Auto's, keukens, meubels of tegels moeten er op hun best uitzien, en klanten moeten prijzen en details goed kunnen zien. Bereken hieronder het algemene licht; accentverlichting op de producten werken we daarna samen met u uit.",
+    photo: "showroom",
     normKeys: [],
     norms: {
       intro: "Een showroom staat niet apart in NEN-EN 12464-1:2021. Wij rekenen met de eisen voor tentoonstellingsruimtes (tabel 39) en voor winkels (tabel 35).",
@@ -441,9 +433,9 @@ export const SECTORS: Sector[] = [
     description:
       "Verlichting voor uw bedrijfsterrein, parkeerplaats of laadperron: welke lichtniveaus EN 12464-2 aanhoudt, wat de regels voor lichthinder zijn en hoe u een plan op maat krijgt.",
     h1: "Terreinverlichting voor bedrijven",
-    eyebrow: "Terreinverlichting · EN 12464-2",
     intro:
       "Een goed verlicht terrein is veiliger voor personeel, bezoekers en vrachtverkeer, en schrikt inbrekers af. Buitenverlichting rekent u anders dan binnen: er is geen plafond dat licht terugkaatst, de mast staat vaak op afstand, en de buren mogen er geen last van hebben. Daarom maken we voor terreinen een plan op maat.",
+    photo: "terrein",
     normKeys: [],
     norms: {
       intro: "Richtwaarden voor buitenwerkplekken uit EN 12464-2, zoals licht.de ze voor de editie van 2014 publiceerde. De huidige editie van 2024 werkt met lichtniveaus en contextfactoren; in uw plan rekenen we met die editie.",
@@ -500,9 +492,9 @@ export const SECTORS: Sector[] = [
     description:
       "Gevelverlichting voor uw bedrijfspand: welke grenswaarden de NSVV-richtlijn voor lichthinder aanhoudt, wat de wet zegt en hoe u de gevel mooi en zonder hinder verlicht.",
     h1: "Gevelverlichting voor bedrijfspanden",
-    eyebrow: "Gevelverlichting · lichthinder",
     intro:
       "Een goed verlichte gevel maakt uw pand 's avonds zichtbaar en geeft een verzorgde indruk. Maar licht dat naar de buren of de hemel straalt, levert klachten op. De kunst is de gevel te verlichten en niet de omgeving. Daarvoor maken we een plan op maat.",
+    photo: "gevel",
     normKeys: [],
     norms: {
       title: "Grenswaarden voor lichthinder",
@@ -562,9 +554,9 @@ export const SECTORS: Sector[] = [
     description:
       "LED-verlichting voor uw sportveld: welke lux de KNVB en de KNLTB vragen, de klassen uit EN 12193, de regels voor uitschakelen om 23.00 uur en hoe u een plan op maat krijgt.",
     h1: "Sportveldverlichting met LED",
-    eyebrow: "Sportveldverlichting · EN 12193",
     intro:
       "Sportverenigingen en gemeenten stappen massaal over op LED: het verbruik daalt flink, het licht is gelijkmatiger en het veld is direct op volle sterkte. Welk lichtniveau u nodig heeft, hangt af van de sport en het niveau waarop gespeeld wordt. Een sportveld rekenen we altijd op maat door.",
+    photo: "sportveld",
     normKeys: [],
     norms: {
       intro: "Gemiddelde verlichtingssterkte en gelijkmatigheid voor buitenvelden. Klasse I is topsport en wedstrijden met publiek, klasse II wedstrijden en training op niveau, klasse III recreatie en training.",
@@ -627,9 +619,9 @@ export const SECTORS: Sector[] = [
     description:
       "LED-verlichting voor padelbanen binnen en buiten: richtwaarden voor recreatie en wedstrijden, verblinding door het glas en een plan op maat met offerte.",
     h1: "Verlichting voor padelbanen",
-    eyebrow: "Padelverlichting · binnen en buiten",
     intro:
       "Padel groeit hard, en een padelbaan vraagt iets anders dan een tennisbaan: de baan is kleiner, de bal komt hoog van de glazen wanden en spelers kijken veel omhoog. Verblinding is daarom het grootste aandachtspunt. Wij rekenen uw banen op maat door.",
+    photo: "padel",
     normKeys: [],
     norms: {
       intro: "Richtwaarden die fabrikanten opgeven op basis van de prestatie-eisen van de KNLTB. Vraag de actuele eisen voor uw competitie altijd na bij de KNLTB.",
@@ -683,9 +675,9 @@ export const SECTORS: Sector[] = [
     description:
       "LED-stalverlichting: wat het Besluit houders van dieren vraagt voor varkens, pluimvee en kalkoenen, het advies voor melkvee, en een plan op maat met offerte.",
     h1: "Stalverlichting met LED",
-    eyebrow: "Stalverlichting · Besluit houders van dieren",
     intro:
       "In een stal is licht geen bijzaak: voor een aantal diersoorten staat het minimale lichtniveau en de donkerperiode in de wet, en bij melkvee heeft licht invloed op de productie. Daarbij moeten armaturen tegen vocht, stof en ammoniak kunnen. Wij maken voor uw stal een plan op maat.",
+    photo: "stal",
     normKeys: [],
     norms: {
       title: "Wat de wet vraagt",

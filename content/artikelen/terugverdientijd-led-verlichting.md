@@ -17,6 +17,8 @@ Voorbeeld: 100 TL-buizen van 36 W worden LED-buizen van 18 W, en ze branden 3.00
 
 100 × (36 − 18) × 3.000 ÷ 1.000 = **5.400 kWh per jaar**
 
+<figure class="prose-figure"><img src="/images/bedrijfshal.webp" alt="Productiehal met LED-highbays" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>In hallen met veel branduren verdient LED zich het snelst terug.</figcaption></figure>
+
 ## Stap 2: besparing in euro's
 
 Vermenigvuldig met uw stroomprijs per kWh. Bij € 0,25 per kWh:

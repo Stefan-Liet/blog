@@ -4,6 +4,9 @@
 // Bronnen (openbare Magento GraphQL-API's):
 //  - gloeilampgoedkoop.nl: Lighto LED TL + armatuur (IP65, waterdicht)
 //  - meerdanlicht.nl:      Lighto LED downlights
+//  - samengestelde armaturen uit losse artikelen (COMBOS): Lighto waterdicht TL-armatuur zonder buizen
+//    (gloeilampgoedkoop) + Lighto LED TL-buis, en Lighto inbouwspot kantelbaar (meerdanlicht) + Lighto
+//    GU10 LED-lamp. De offerte krijgt een regel per onderdeel; de buis/lamp volgt de gekozen lichtkleur.
 // Daarnaast staan hieronder armatuurtypes die nog niet in een webshop staan (panelen, lichtlijnen,
 // highbays). Die krijgen onRequest: true: de tool rekent ermee, de offerte zegt "prijs op aanvraag".
 // Vanaf 4 januari 2027 wordt b2b.lampgoedkoop.nl de bron; alleen SOURCES hieronder verandert dan.
@@ -138,6 +141,85 @@ for (const src of SOURCES) {
   }
   console.log(`${src.shop}: ${items.length} armaturen`);
 }
+
+// ---- Samengestelde armaturen ----
+const products = JSON.parse(fs.readFileSync(new URL("../content/products.json", import.meta.url), "utf8"));
+const group = (slug) => products.groups.find((g) => g.slug === slug)?.products ?? [];
+const KELVIN = { 830: 3000, 840: 4000, 865: 6500 };
+const part = (p, qty = 1) => ({ sku: p.sku, name: p.name, qty, price: p.price ?? null, url: p.url ?? null, inStock: Boolean(p.inStock) });
+const fromItem = (shop, i) => ({
+  sku: i.sku, name: i.name, price: i.price_range?.minimum_price?.final_price?.value ?? null,
+  url: `${shop}/${i.url_key}${i.url_suffix ?? ".html"}`, inStock: i.stock_status === "IN_STOCK", image: i.small_image?.url ?? null,
+});
+
+// Lighto LED TL-buizen (Lighto, EM/Mains), per lengte de krachtigste uitvoering, met varianten per lichtkleur.
+const GLG = "https://gloeilampgoedkoop.nl";
+const tubes150 = (await search(GLG, "Lighto LED TL Buis T8 150cm"))
+  .filter((i) => /^Lighto \| LED TL Buis \| T8 \| \d+W \| 150cm/i.test(i.name))
+  .map((i) => ({ ...fromItem(GLG, i), watt: num(/\| (\d+)W/i, i.name), lumen: null, length: 150, kelvin: KELVIN[num(/-(\d{3})$/, i.sku)] ?? 4000 }));
+const tubes = [...group("led-tl-t8").filter((p) => p.brand === "Lighto" && /EM\/Mains/i.test(p.name)), ...tubes150];
+function tubeFor(length) {
+  const list = tubes.filter((t) => t.length === length);
+  if (!list.length) return null;
+  const maxLm = Math.max(...list.map((t) => t.lumen ?? 0));
+  const top = list.filter((t) => (t.lumen ?? 0) === maxLm);
+  const pick = (k) => top.filter((t) => t.kelvin === k).sort((a, b) => Number(b.inStock) - Number(a.inStock))[0];
+  const base = pick(4000) ?? top[0];
+  const variants = {};
+  for (const k of [3000, 4000, 5000, 6500]) {
+    const v = pick(k) ?? (k === 5000 ? pick(4000) : null);
+    if (v) variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+  }
+  return { base, variants };
+}
+
+const combos = [];
+const housings = (await search(GLG, "Lighto LED TL Armatuur")).filter((i) => /^Lighto \| LED TL Armatuur \|/i.test(i.name));
+for (const i of housings) {
+  const h = fromItem(GLG, i);
+  const n = num(/\|\s*(\d)x\d+W/i, i.name) ?? 1;
+  const len = num(/(\d+)\s*cm/i, i.name);
+  const t = tubeFor(len);
+  if (!t) { console.warn(`geen buis voor ${i.name}`); continue; }
+  const watt = n * (t.base.watt ?? 0);
+  // Lichtstroom: buisopgave x aantal; zonder opgave (150 cm) 110 lm/W. Verlies in de kap is niet bekend: geschat.
+  const lumen = Math.round(n * (t.base.lumen ?? (t.base.watt ?? 0) * 110));
+  combos.push({
+    id: `waterdicht-${h.sku}-buis`.toLowerCase(), sku: null, kind: "waterdicht",
+    name: `Lighto waterdicht armatuur IP65 | ${n}x T8 LED ${len} cm | ${watt}W | met Lighto LED TL-buis`,
+    watt, lumen, lumenEstimated: true, ip: 65, ugr19: false, mounts: ["opbouw", "pendel"], minHeight: 2.4, maxHeight: 6, distribution: "breed",
+    price: Math.round(((h.price ?? 0) + n * (t.base.price ?? 0)) * 100) / 100,
+    inStock: h.inStock && t.base.inStock, url: h.url, image: h.image, source: GLG, onRequest: false,
+    parts: [part(h), { ...part(t.base, n), variants: t.variants }],
+  });
+}
+
+// Inbouwspot kantelbaar (meerdanlicht, per stuk) + Lighto GU10 LED-lamp 4W dimbaar (gloeilampgoedkoop).
+const MDL = "https://meerdanlicht.nl";
+const spotHousing = (await search(MDL, "Lighto Inbouwspot kantelbaar wit rond"))
+  .find((i) => /^Lighto \| Inbouwspot kantelbaar wit rond \| Met GU10 Fitting$/i.test(i.name));
+const gu10 = group("gu10-spots").filter((p) => p.brand === "Lighto" && /\| 4W \| 345lm \|.*Dimbaar/i.test(p.name));
+const lamp = gu10.find((p) => p.kelvin === 3000) ?? gu10[0];
+if (spotHousing && lamp) {
+  const h = fromItem(MDL, spotHousing);
+  const variants = {};
+  for (const k of [3000, 4000, 5000, 6500]) {
+    // Lighto GU10 4W is er in 2700 K en 3000 K; bij koelere keuze blijft het 3000 K.
+    const v = gu10.find((p) => p.kelvin === k) ?? lamp;
+    variants[k] = { sku: v.sku, name: v.name, price: v.price ?? null, url: v.url ?? null, inStock: Boolean(v.inStock) };
+  }
+  combos.push({
+    id: `spot-${h.sku}-gu10`.toLowerCase(), sku: null, kind: "spot",
+    name: "Lighto inbouwspot kantelbaar wit | GU10 | met Lighto LED-spot 4W 345 lm dimbaar",
+    watt: lamp.watt ?? 4, lumen: lamp.lumen ?? 345, lumenEstimated: false, ip: 20, ugr19: false, mounts: ["inbouw"],
+    minHeight: 2.2, maxHeight: 3.5, distribution: "smal",
+    price: Math.round(((h.price ?? 0) + (lamp.price ?? 0)) * 100) / 100,
+    inStock: h.inStock && Boolean(lamp.inStock), url: h.url, image: h.image, source: MDL, onRequest: false,
+    parts: [part(h), { ...part(lamp), variants }],
+  });
+} else console.warn("inbouwspot of GU10-lamp niet gevonden");
+fixtures.push(...combos);
+console.log(`samengesteld: ${combos.length} armaturen`);
 
 fixtures.push(...GENERIC);
 fs.writeFileSync(

@@ -111,6 +111,7 @@ export const KIND_LABELS: Record<string, string> = {
   auto: "Automatisch (beste keuze)",
   paneel: "LED-panelen",
   downlight: "Downlights",
+  spot: "Inbouwspots (GU10)",
   waterdicht: "Waterdichte armaturen",
   lichtlijn: "Lichtlijnen",
   highbay: "Highbays",

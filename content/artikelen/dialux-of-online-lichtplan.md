@@ -22,6 +22,8 @@ Het resultaat is een uitgebreid rapport met isoluxlijnen en valse-kleurenbeelden
 
 **Nadeel:** het kost tijd en kennis. Een ervaren ontwerper is per ruimte al snel een tot enkele uren bezig, en het programma leren kost dagen.
 
+<figure class="prose-figure"><img src="/images/overleg-plattegrond.webp" alt="Facilitair manager en elektricien bespreken een plattegrond" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Een snel plan helpt bij de eerste keuze; de installateur maakt het daarna definitief.</figcaption></figure>
+
 ## Wat een online lichtplan doet
 
 Een online lichtplan rekent met dezelfde natuurkunde, maar vereenvoudigd. De lichtplan-tool van Lampenwijzer werkt zo:

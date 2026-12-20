@@ -78,7 +78,6 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
           <nav className="crumbs" aria-label="Kruimelpad">
             <Link href="/">Home</Link> / <Link href="/lichtplan/">Lichtplan</Link> / <span>{label}</span>
           </nav>
-          <p className="eyebrow">{s.eyebrow}</p>
           <h1>{s.h1}</h1>
           <p>{s.intro}</p>
           <TrustBar compact />
