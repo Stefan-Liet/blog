@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EbpCheck } from "@/components/EbpCheck";
+import { TermLinks } from "@/components/TermLinks";
 import { TrustBar } from "@/components/TrustBar";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { site } from "@/lib/site";
@@ -121,6 +122,7 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <EbpCheck />
+          <TermLinks slugs={["energiebesparingsplicht", "erkende-maatregelen", "branduren", "terugverdientijd", "eia"]} />
           <p className="lp-muted lp-small">
             Deze check is een hulpmiddel, geen juridisch advies. Of de plicht voor uw locatie geldt, en welke maatregelen precies, leest u bij RVO.
           </p>

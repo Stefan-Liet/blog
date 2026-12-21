@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SECTORS, sectorLabel } from "@/lib/sectors";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
+import { TermLinks } from "@/components/TermLinks";
 import { photos } from "@/lib/images";
 import { site } from "@/lib/site";
 
@@ -95,6 +96,7 @@ export default function Page() {
       <section className="section lp-section">
         <div className="wrap">
           <LichtplanTool />
+          <TermLinks label="Begrippen in het lichtplan" slugs={["lux", "ugr", "gelijkmatigheid", "werkvlak", "onderhoudsfactor", "lumenmethode", "nen-en-12464-1"]} />
         </div>
       </section>
       <section className="section">

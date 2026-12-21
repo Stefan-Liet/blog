@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ul className="nav__links">
                 <li><Link href="/onderwerpen/overstappen-op-led/">Overstappen op LED</Link></li>
                 <li><Link href="/onderwerpen/toepassingen/">Toepassingen</Link></li>
-                <li><Link href="/onderwerpen/kennisbank/">Kennisbank</Link></li>
+                <li><Link href="/kennisbank/">Kennisbank</Link></li>
                 <li><Link href="/producten/">Producten</Link></li>
                 <li><Link href="/tl-naar-led/">TL naar LED</Link></li>
               </ul>

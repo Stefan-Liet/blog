@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TlAdvies } from "@/components/TlAdvies";
+import { TermLinks } from "@/components/TermLinks";
 import { TrustBar } from "@/components/TrustBar";
 import { site } from "@/lib/site";
 
@@ -94,6 +95,7 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <TlAdvies />
+          <TermLinks slugs={["t8-en-t5", "voorschakelapparaat", "branduren", "terugverdientijd", "erkende-maatregelen"]} />
         </div>
       </section>
 

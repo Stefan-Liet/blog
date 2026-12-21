@@ -878,3 +878,30 @@ nav.crumbs a { color: var(--muted); }
 .lp-doc__offer-logo { height: 34px; width: auto; display: block; }
 .lp-doc__h3 { margin: var(--space-3) 0 0.4rem; font-size: var(--step-1); }
 .lp-railpick--compact { grid-template-columns: 1fr; }
+
+/* Kennisbank */
+.kb { display: grid; gap: var(--space-4); }
+.kb__jump { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.kb__jump a { font-size: var(--step--1); font-weight: 600; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--steel); }
+.kb__jump a:hover { border-color: var(--ink); }
+.kb__group h2 { font-size: var(--step-2); margin-bottom: var(--space-2); scroll-margin-top: var(--space-4); }
+.kb__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-2); margin: 0; }
+.kb__item { border: 1px solid var(--line); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); background: #fff; display: grid; gap: 0.3rem; align-content: start; }
+.kb__item dt { font-weight: 700; font-size: var(--step-1); }
+.kb__item dt a { color: var(--ink); text-decoration: none; }
+.kb__item dt a:hover { text-decoration: underline; }
+.kb__item dd { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.aside--terms { background: var(--steel); color: var(--ink); border: 1px solid var(--line); }
+.aside--terms h2 { color: var(--ink); }
+.kb__side { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.kb__side a { color: var(--ink); font-weight: 600; }
+.prose a.autolink--term { text-decoration-style: dotted; text-underline-offset: 0.2em; }
+.termlinks { font-size: var(--step--1); color: var(--muted); margin-top: var(--space-2); }
+.termlinks__label { font-weight: 600; color: var(--ink); }
+.termlinks a { color: var(--ink); }
+.readmore { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.readmore h2 { margin-top: 0; }
+.readmore__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.readmore__list li { padding: 0; }
+.readmore__list a { font-weight: 700; color: var(--ink); }
+.readmore__list p { margin: 0.2rem 0 0; font-size: var(--step--1); color: var(--muted); }

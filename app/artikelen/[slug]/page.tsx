@@ -10,6 +10,7 @@ import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { ProductTable } from "@/components/ProductTable";
 import { PromoBlock } from "@/components/Promo";
 import { promosFor, splitWithPromos } from "@/lib/promos";
+import { autoLink } from "@/lib/glossary";
 
 // Dagelijks opnieuw opbouwen, zodat promoties met een begin- of einddatum vanzelf wisselen.
 export const revalidate = 86400;
@@ -44,9 +45,18 @@ export default async function ArticlePage({ params }: Params) {
   const cluster = clusterBySlug(a.cluster);
   const groups = a.products.map(getGroup).filter((g): g is Group => Boolean(g));
   const top = groups.length ? featured(groups[0], 2) : [];
-  const cut = a.html.indexOf("<h2");
-  const intro = cut > 0 ? a.html.slice(0, cut) : a.html;
-  const rest = cut > 0 ? a.html.slice(cut) : "";
+  const html = autoLink(a.html, `/artikelen/${a.slug}/`);
+  const cut = html.indexOf("<h2");
+  const intro = cut > 0 ? html.slice(0, cut) : html;
+  const rest = cut > 0 ? html.slice(cut) : "";
+  // Lees ook: zelfde onderwerp en gedeelde productgroepen eerst, geen artikelen waar de tekst al naar linkt.
+  const linked = new Set([...html.matchAll(/href="\/artikelen\/([^/"]+)\//g)].map((m) => m[1]));
+  const related = getArticles()
+    .filter((o) => o.slug !== a.slug && !linked.has(o.slug))
+    .map((o) => ({ o, score: (o.cluster === a.cluster ? 2 : 0) + o.products.filter((p) => a.products.includes(p)).length }))
+    .sort((x, y) => y.score - x.score || (x.o.date < y.o.date ? 1 : -1))
+    .slice(0, 3)
+    .map((x) => x.o);
   const restParts = splitWithPromos(rest, a.cluster);
   const sidePromo = promosFor("artikel-zijbalk", a.cluster)[0];
   const cover = photoFor(a.image);
@@ -123,6 +133,20 @@ export default async function ArticlePage({ params }: Params) {
             "promo" in part
               ? <PromoBlock key={i} promo={part.promo} />
               : <div key={i} dangerouslySetInnerHTML={{ __html: part.html }} />
+          )}
+          {related.length > 0 && (
+            <nav className="readmore" aria-labelledby="lees-ook">
+              <h2 id="lees-ook">Lees ook</h2>
+              <ul className="readmore__list">
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/artikelen/${r.slug}/`}>{r.title}</Link>
+                    <p>{r.description}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="termlinks"><span className="termlinks__label">Begrip opzoeken?</span> <Link href="/kennisbank/">Naar de kennisbank</Link></p>
+            </nav>
           )}
         </div>
         <aside className="aside-col" aria-label="Producten en tools">

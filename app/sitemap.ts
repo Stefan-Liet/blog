@@ -3,6 +3,7 @@ import { getArticles } from "@/lib/content";
 import { clusters, site } from "@/lib/site";
 import { getGroups } from "@/lib/products";
 import { SECTORS } from "@/lib/sectors";
+import { getTerms } from "@/lib/glossary";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/tl-naar-led/` },
     { url: `${site.url}/energiebesparingsplicht/` },
     { url: `${site.url}/whitepaper/` },
+    { url: `${site.url}/kennisbank/` },
+    ...getTerms().map((t) => ({ url: `${site.url}/kennisbank/${t.slug}/` })),
     { url: `${site.url}/privacy/` },
     { url: `${site.url}/over/` },
     { url: `${site.url}/producten/` },

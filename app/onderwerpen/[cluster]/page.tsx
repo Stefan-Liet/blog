@@ -39,6 +39,7 @@ export default async function ClusterPage({ params }: Params) {
         <div className="wrap">
           <h1>{c.title}</h1>
           <p>{c.intro}</p>
+          {c.slug === "kennisbank" && <p><Link className="btn btn--amber" href="/kennisbank/">Alle begrippen van A tot Z</Link></p>}
         </div>
       </header>
       <section className="section section--steel">

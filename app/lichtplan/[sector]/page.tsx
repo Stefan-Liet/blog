@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
+import { TermLinks } from "@/components/TermLinks";
 import { MaatwerkForm } from "@/components/MaatwerkForm";
 import { TrustBar } from "@/components/TrustBar";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
@@ -87,7 +88,10 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
       <section className="section lp-section">
         <div className="wrap">
           {s.preset ? (
-            <LichtplanTool preset={s.preset} />
+            <>
+              <LichtplanTool preset={s.preset} />
+              <TermLinks label="Begrippen in het lichtplan" slugs={["lux", "ugr", "gelijkmatigheid", "werkvlak", "onderhoudsfactor", "nen-en-12464-1"]} />
+            </>
           ) : s.custom ? (
             <div className="maatwerk">
               <div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Calculator } from "@/components/Calculator";
 import { site } from "@/lib/site";
+import { TermLinks } from "@/components/TermLinks";
 
 export const metadata: Metadata = {
   title: "LED-besparingscalculator",
@@ -20,6 +21,7 @@ export default function Page() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap calc-page">
           <Calculator proUrl={site.proUrl} />
+          <TermLinks slugs={["branduren", "lichtrendement", "voorschakelapparaat", "terugverdientijd", "energiebesparingsplicht"]} />
         </div>
       </section>
     </>

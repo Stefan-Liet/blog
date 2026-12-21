@@ -483,7 +483,7 @@ function Draw({
                 </>
               )}
               <p className="lp-muted lp-small">
-                Norm: {roomType(room.type).lux} lux gemiddeld, {roomType(room.type).task} lux op werkplekken, UGR ≤ {roomType(room.type).ugr}.
+                Norm: {roomType(room.type).lux} <a href="/kennisbank/lux/" target="_blank" rel="noopener">lux</a> gemiddeld, {roomType(room.type).task} lux op werkplekken, <a href="/kennisbank/ugr/" target="_blank" rel="noopener">UGR</a> ≤ {roomType(room.type).ugr}.
               </p>
             </fieldset>
           )}
