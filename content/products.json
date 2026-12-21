@@ -1,6 +1,6 @@
 {
   "source": "https://gloeilampgoedkoop.nl",
-  "fetchedAt": "2026-12-14",
+  "fetchedAt": "2026-12-21",
   "groups": [
     {
       "slug": "led-tl-t8",
@@ -143,7 +143,7 @@
           "dimmable": false,
           "replaces": "vervangt 36W TL buis",
           "price": 2.2,
-          "inStock": true,
+          "inStock": false,
           "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/0/6097721175104.png",
           "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-110lm-120cm-830-warm-wit-vervangt-36w-tl-buis-conventioneel-em.html"
         },
@@ -283,7 +283,7 @@
           "dimmable": false,
           "replaces": "vervangt 36W TL buis",
           "price": 4.25,
-          "inStock": true,
+          "inStock": false,
           "image": "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/0/6097722245240.png",
           "url": "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t8-18w-160lm-120cm-830-warm-wit-vervangt-36w-tl-buis-conventioneel-em.html"
         },
@@ -534,7 +534,7 @@
           ],
           "watt": 9,
           "lumen": 990,
-          "length": 85,
+          "length": null,
           "colour": "865 Daglicht",
           "kelvin": 6500,
           "fitting": "T5",
@@ -646,7 +646,7 @@
           ],
           "watt": 17,
           "lumen": 2720,
-          "length": 55,
+          "length": null,
           "colour": "840 Koel Wit",
           "kelvin": 4000,
           "fitting": "T5",

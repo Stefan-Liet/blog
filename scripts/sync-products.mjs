@@ -55,6 +55,10 @@ function kelvinOf(s) {
   return code ? parseInt(code[1] + code[2], 10) * 100 : null;
 }
 
+// Bekende fouten in de webshopnaam: de lengte in de naam past niet bij het
+// vervangen vermogen. Lengte niet tonen tot de naam in de shop is gecorrigeerd.
+const BAD_LENGTH = new Set(["700028", "700024"]);
+
 function parse(item) {
   const parts = item.name.split("|").map((s) => s.trim()).filter(Boolean);
   const brand = parts[0];
@@ -66,7 +70,7 @@ function parse(item) {
     specs: parts.slice(1),
     watt: num(/(?:^|\|)\s*(\d+(?:[.,]\d+)?)\s*W\b/i, all),
     lumen: num(/(\d+(?:[.,]\d+)?)\s*(?:lm|lumen)\b/i, all),
-    length: num(/(\d+(?:[.,]\d+)?)\s*cm\b/i, all),
+    length: BAD_LENGTH.has(item.sku) ? null : num(/(\d+(?:[.,]\d+)?)\s*cm\b/i, all),
     colour: parts.find((p) => /^(8|9)\d\d\b|\d{4}K/.test(p)) ?? null,
     kelvin: kelvinOf(all),
     fitting: parts.find((p) => /^(T5|T8|G23|2G7|G24[dq]-\d|GX24[dq]-\d|2G11|GU10)/i.test(p))?.replace(/ Fitting$/i, "") ?? null,
