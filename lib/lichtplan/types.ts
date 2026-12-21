@@ -68,6 +68,8 @@ export type Fixture = {
   image: string | null;
   source: string | null;
   onRequest: boolean;
+  /** Vaste lichtkleur van een armatuur met geïntegreerde LED (bijv. downlights); ontbreekt als de lichtkleur kiesbaar is. */
+  kelvin?: number;
   /**
    * Armatuur dat uit losse artikelen bestaat (behuizing + buis of lamp). De offerte krijgt dan
    * een regel per onderdeel; price is de som. variants: dezelfde buis of lamp in een andere lichtkleur.

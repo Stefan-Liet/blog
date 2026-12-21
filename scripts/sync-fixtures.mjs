@@ -116,7 +116,9 @@ const GENERIC = [
     watt: 200, lumen: 30000, ip: 65, ugr19: false, mounts: ["pendel"], minHeight: 8, maxHeight: 16, distribution: "smal", estimatePrice: 160,
   },
 ].map((f) => ({
-  sku: null, lumenEstimated: true, price: null, inStock: false, url: null, image: null, source: null, onRequest: true, ...f,
+  sku: null, lumenEstimated: true, price: null, inStock: false, url: null, source: null, onRequest: true,
+  // Illustratie (geen productfoto): deze armaturen leveren we op aanvraag.
+  image: `/images/armaturen/${f.kind}.png`, ...f,
 }));
 
 const fixtures = [];
