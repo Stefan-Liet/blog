@@ -13,7 +13,7 @@ const DESC =
 
 export const metadata: Metadata = pageMeta("/energiebesparingsplicht/", { title: TITLE, description: DESC });
 
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-29";
 
 const MEASURES: [string, string, string][] = [
   ["GF1", "Pas een regeling toe op de verlichting, zodat deze buiten gebruikstijden niet onnodig brandt", "Altijd (zelfstandig moment): aanwezigheidsdetectie, tijdschakeling of centraal uit."],
@@ -21,11 +21,42 @@ const MEASURES: [string, string, string][] = [
   ["GF3", "Vervang TL5-fluorescentiebuizen door ledbuizen", "Bij meer dan 6.100 branduren per jaar of bij grootschalige vervanging."],
   ["GF4", "Vervang gloei-, halogeen- en spaarlampen door ledlampen", "Bij meer dan 600 branduren per jaar, één-op-één."],
   ["GF5", "Vervang gasontladingslampen door ledlampen", "Bij meer dan 1.000 branduren per jaar."],
+  ["GF6", "Vervang montagebalken en lichtlijnen met TL8-buizen door ledarmaturen", "Bij opbouw- en pendelarmaturen met TL8. Kijk bij RVO wanneer de maatregel voor uw situatie geldt."],
   ["GG1", "Vervang armaturen met TL-buizen door ledarmaturen (buitenverlichting)", "Op een natuurlijk moment, zoals renovatie of vervanging."],
   ["FG1", "Plaats een tijdklok samen met een daglichtregeling (terreinverlichting)", "Voor verlichting van terreinen en parkeerplaatsen."],
 ];
 
+/** Wat er in 2027 verandert, volgens IPLO (geraadpleegd 29 december 2026). */
+const CHANGES: [string, string, string][] = [
+  ["Terugverdientijd", "Maatregelen tot 5 jaar", "Maatregelen tot 7 jaar"],
+  ["Ondergrens", "50.000 kWh of 25.000 m³ aardgasequivalent", "Blijft gelijk. Een eerder genoemde verhoging naar 100.000 kWh staat niet in het voorstel."],
+  ["Erkende maatregelenlijst (EML)", "Lijst uit 2023", "Bijgewerkt naar de huidige techniek en kosten"],
+  ["Energieprijzen in de berekening", "Vaste prijzen uit de huidige regeling", "Opnieuw vastgesteld"],
+  ["Wie rapporteert", "Voor veel locaties nog de drijver van de inrichting", "Degene die de maatregel moet uitvoeren"],
+  ["Onderzoeksplicht", "Geldt voor een aantal grote energieverbruikers", "Een deel van deze sectoren gaat naar de informatieplicht"],
+];
+
+const REPORT_STEPS: [string, string][] = [
+  ["Bepaal of u eronder valt", "Pak de jaarafrekening van stroom en gas per locatie en doe de Wetchecker van RVO."],
+  ["Loop de verlichting na", "Noteer per ruimte het type lamp, het aantal en de branduren. Daarmee ziet u welke GF-maatregelen gelden."],
+  ["Voer de maatregelen uit", "Of kies een alternatief dat minstens evenveel bespaart. Bewaar facturen en foto's."],
+  ["Regel eHerkenning", "Vraag niveau 2+ aan met een machtiging voor RVO, of machtig een intermediair."],
+  ["Dien de rapportage in", "Geef per maatregel aan: uitgevoerd, niet uitgevoerd of alternatief. Uiterlijk 1 december 2027."],
+];
+
 const FAQ: [string, string][] = [
+  [
+    "Wat verandert er in 2027 aan de energiebesparingsplicht?",
+    "Volgens het voorstel gaat de terugverdientijd van 5 naar 7 jaar en komt er een bijgewerkte erkende maatregelenlijst. De ondergrens van 50.000 kWh of 25.000 m³ aardgasequivalent blijft gelijk. De beoogde ingangsdatum is 1 juli 2027.",
+  ],
+  [
+    "Welke nieuwe EML-maatregelen komen er in 2027?",
+    "De definitieve lijst is er nog niet. In 2026 lag een concept ter consultatie. Doordat maatregelen tot 7 jaar mee gaan tellen, kunnen er maatregelen bij komen. Wij werken deze pagina bij zodra de lijst is gepubliceerd.",
+  ],
+  [
+    "Is LED-verlichting sinds 2020 verplicht?",
+    "Nee, er is geen algemene LED-verplichting ingegaan in 2020. De verwarring komt door de informatieplicht, waarvoor bedrijven voor het eerst in 2019 moesten rapporteren. Alleen wie onder de energiebesparingsplicht valt, moet de erkende maatregelen voor verlichting nemen.",
+  ],
   [
     "Wanneer valt mijn bedrijf onder de energiebesparingsplicht?",
     "Als een locatie per jaar 50.000 kWh elektriciteit of 25.000 m³ aardgasequivalent of meer verbruikt. De grens geldt per locatie, niet per bedrijf. Er zijn uitzonderingen, bijvoorbeeld voor locaties die alleen zelf opgewekte duurzame energie gebruiken en voor vrijstaande gebouwen kleiner dan 50 m².",
@@ -147,6 +178,39 @@ export default function Page() {
             Twijfelt u tussen ledbuizen en nieuwe armaturen? Lees <Link href="/artikelen/led-buis-of-nieuw-armatuur/">LED-buis of nieuw armatuur</Link>,
             of laat de <Link href="/lichtplan/">lichtplan-tool</Link> beide varianten doorrekenen met terugverdientijd.
           </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Wijzigingen in 2027: wat verandert er?</h2>
+            <p>Het voorstel naast de regels van nu. Tot publicatie in het Staatsblad gelden de huidige regels.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr><th scope="col">Onderwerp</th><th scope="col">Nu</th><th scope="col">Voorstel voor 2027</th></tr>
+              </thead>
+              <tbody>
+                {CHANGES.map(([a, b, c]) => <tr key={a}><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p className="lp-small">
+            Voor verlichting is vooral de terugverdientijd van belang. Een nieuw LED-armatuur dat zich in zes jaar terugverdient, valt nu buiten de
+            plicht en straks waarschijnlijk erbinnen. Hoe u dat uitrekent, leest u in{" "}
+            <Link href="/artikelen/terugverdientijd-led-verlichting/">de terugverdientijd van LED-verlichting berekenen</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--steel">
+        <div className="wrap">
+          <h2>In vijf stappen voldoen aan de informatieplicht</h2>
+          <ol className="lp-how">
+            {REPORT_STEPS.map(([a, b]) => <li key={a}><strong>{a}</strong><span>{b}</span></li>)}
+          </ol>
         </div>
       </section>
 

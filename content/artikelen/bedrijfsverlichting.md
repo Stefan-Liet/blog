@@ -2,6 +2,7 @@
 title: "Bedrijfsverlichting: de complete gids voor LED in uw bedrijfspand"
 description: "Bedrijfsverlichting op LED in zes stappen: inventariseren, de norm per ruimte (lux, UGR, Ra), armatuurkeuze, lichtplan, besparing en energiebesparingsplicht."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "bedrijfshal"
 cluster: "toepassingen"
 products: ["led-tl-t8", "led-tl-t5"]
@@ -78,6 +79,33 @@ Vergelijk armaturen altijd op **lichtrendement** (lumen per watt van het complet
 - **IP-klasse** in stoffige of vochtige ruimtes: de lichtplantool kiest daar minimaal IP54;
 - **lichtkleur**: 4000 K is gangbaar in kantoren en werkruimtes, in magazijnen en hallen wordt ook 5000 K gebruikt;
 - een **dimbare driver** als u nu of later sensoren wilt toepassen.
+
+## Welke lichtkleur past bij welke bedrijfsruimte?
+
+De norm schrijft geen lichtkleur voor. De keuze hangt af van het werk en van de sfeer die u wilt. Dit is een gangbare indeling:
+
+| Ruimte | Lichtkleur | Waarom |
+|---|---|---|
+| Kantoor, vergaderruimte | 4000 K, neutraal wit | Helder zonder kil te ogen, sluit aan op daglicht |
+| Ontvangst, kantine, restaurant | 3000 K, warm wit | Rustiger, past bij pauze en ontvangst |
+| Winkel, showroom | 3000 tot 4000 K, bij voorkeur Ra 90 | Kleuren van producten komen beter uit |
+| Werkplaats, productie | 4000 tot 5000 K | Details en contrast zijn beter te zien |
+| Magazijn, loods | 4000 tot 5000 K | Etiketten zijn goed leesbaar |
+| Kleurcontrole, lakwerk | 5000 tot 6500 K met Ra 90 of hoger | Kleuren zijn betrouwbaar te beoordelen |
+
+Houd binnen één ruimte één lichtkleur aan. Meer uitleg staat bij [kleurtemperatuur](/kennisbank/kleurtemperatuur/).
+
+## LED-verlichting voor bedrijfshal en magazijn: aantallen
+
+In een hal bepaalt de hoogte het type armatuur en het gebruik het aantal. Deze aantallen komen uit de lichtplantool, voor een open hal van 8 meter hoog met high bays van 100 W en 15.000 lumen:
+
+| Hal | Opslag, 150 lux | Orderpicking, 300 lux | Productie, 300 lux |
+|---|---|---|---|
+| 20 × 15 m (300 m²) | 6 stuks, 600 W | 12 stuks, 1.200 W | 12 stuks, 1.200 W |
+| 30 × 20 m (600 m²) | 12 stuks, 1.200 W | 20 stuks, 2.000 W | 24 stuks, 2.400 W |
+| 60 × 40 m (2.400 m²) | 48 stuks, 4.800 W | 70 stuks, 7.000 W | 88 stuks, 8.800 W |
+
+Een productiehal vraagt meer armaturen dan orderpicking bij hetzelfde luxniveau. De tool rekent daar met meer vervuiling, dus met een lagere onderhoudsfactor. In de kleinste hal komt de gelijkmatigheid op 0,59, net onder de 0,60 uit de norm. Laat dat narekenen of voeg een rij toe. Staan er stellingen, dan verandert de indeling: zie [magazijnverlichting](/lichtplan/magazijn/) en [verlichting voor een bedrijfshal](/lichtplan/bedrijfshal/).
 
 ## Stap 4: maak een lichtplan
 
@@ -164,6 +192,14 @@ Elk type bedrijfsruimte heeft eigen eisen en valkuilen. Op deze pagina's staat d
 - [Terrein](/lichtplan/terrein/), [gevel](/lichtplan/gevel/), [sportveld](/lichtplan/sportveld/), [padel](/lichtplan/padel/) en [stal](/lichtplan/stal/): plan op maat.
 
 ## Veelgestelde vragen
+
+### Welke lichtkleur is geschikt voor mijn bedrijfsruimte?
+
+Voor kantoren en werkplaatsen is 4000 K de gangbare keuze. In een kantine of ontvangstruimte past 3000 K, in een hal of magazijn 4000 tot 5000 K. Houd één lichtkleur per ruimte aan.
+
+### Welke LED-verlichting is geschikt voor een bedrijfsterrein buiten?
+
+Buiten kiest u armaturen met minimaal IP65 die het licht naar beneden richten, zodat u de buren niet hindert. Voor werkplekken buiten geldt een andere norm: EN 12464-2. De lichtniveaus en regels staan bij [terreinverlichting](/lichtplan/terrein/).
 
 ### Hoeveel lux is nodig in een bedrijfspand?
 

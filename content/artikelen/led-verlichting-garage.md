@@ -2,6 +2,7 @@
 title: "LED-verlichting voor de garage en het garagebedrijf"
 description: "LED-verlichting voor uw garage: 300 lux in de werkplaats, 500 lux bij reparatie, 300 lux in de showroom en 75 lux in het parkeerdeel. Per zone de eisen en tips."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "werkplaats"
 cluster: "toepassingen"
 products: ["led-tl-t8"]
@@ -77,6 +78,22 @@ Voor rijbanen en parkeervakken vraagt de norm 75 lux. Bij in- en uitritten is da
 
 Noodverlichting op vluchtroutes regelt u apart. Meer over parkeerverlichting vindt u op de pagina [lichtplan voor parkeergarages](/lichtplan/parkeergarage/).
 
+## Verlichting voor berging, loods en garagebox
+
+Niet elke garage is een werkplaats. Staan er alleen spullen of een bedrijfsbus, dan heeft u veel minder licht nodig. Een berging of opslag kan met 150 tot 200 lux toe. Wordt er gewerkt, dan gaat u naar 300 lux.
+
+| Ruimte | Gebruik | Aantal waterdichte armaturen | Samen |
+|---|---|---|---|
+| Berging 4 × 3 m, 2,6 m hoog | Opslag en techniek, 200 lux | 2 van 36 W (3.960 lm) | 7.920 lm, 72 W |
+| Berging 6 × 5 m, 2,6 m hoog | Opslag en techniek, 200 lux | 4 van 36 W (3.960 lm) | 15.840 lm, 144 W |
+| Garage 6 × 3 m, 3 m hoog | Werken, 300 lux | 6 van 18 W (2.880 lm) | 17.280 lm, 108 W |
+| Garage 6 × 6 m, 3 m hoog | Werken, 300 lux | 6 van 36 W (5.760 lm) | 34.560 lm, 216 W |
+| Loods 10 × 8 m, 3 m hoog | Opslag, 150 lux | 9 van 18 W (2.880 lm) | 25.920 lm, 162 W |
+
+Deze aantallen zijn doorgerekend met de [lichtplantool](/lichtplan/). In een onverwarmde ruimte kan condens ontstaan. Kies daarom ook in een berging of loods een gesloten armatuur, minimaal IP44 en bij voorkeur IP65. Is de loods hoger dan ongeveer 5 meter, dan komen [high bays](/artikelen/led-high-bay/) in beeld.
+
+Loopt u er vaak met volle handen naar binnen, dan is een [bewegingssensor](/artikelen/verlichting-met-bewegingssensor/) handig. Het licht brandt dan ook niet de hele nacht door.
+
 ## Van TL naar LED in een bestaande garage
 
 Veel garages hangen nog vol TL-armaturen met T8-buizen. U heeft twee routes:
@@ -87,6 +104,14 @@ Veel garages hangen nog vol TL-armaturen met T8-buizen. U heeft twee routes:
 De afweging leest u in [LED-buis of nieuw armatuur?](/artikelen/led-buis-of-nieuw-armatuur/). Wat u daarmee bespaart, berekent u met de [LED-besparingscalculator](/calculators/led-besparing/).
 
 ## Veelgestelde vragen
+
+### Hoeveel lumen heb ik nodig voor een garage?
+
+Reken voor een garage waarin u werkt op ongeveer 950 lumen per m², en voor alleen opslag op 300 tot 650 lumen per m². Een garage van 6 × 3 meter komt voor 300 lux uit op zo'n 17.000 lumen, verdeeld over zes armaturen. Eén felle lamp in het midden geeft vooral schaduw.
+
+### Welke LED-verlichting is geschikt voor een berging of loods?
+
+Een gesloten LED-armatuur van 120 of 150 cm met IP65 is de gangbare keuze. Het kan tegen stof en condens en verlicht de ruimte breed. In een loods hoger dan ongeveer 5 meter kiest u een high bay.
 
 ### Hoeveel lux heeft een garage nodig?
 

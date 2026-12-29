@@ -2,6 +2,7 @@
 title: "LED-panelen 60x60 vergelijken: waar u op let"
 description: "Een LED paneel 60x60 kiezen voor kantoor of school: maat, lumen per watt, UGR<19, backlit of edgelit, driver en montage. Met rekenvoorbeeld per m²."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "kantoor"
 cluster: "vergelijken"
 products: []
@@ -99,6 +100,39 @@ Leg ze in drie rijen van vijf. De onderlinge afstand is dan 1,92 m in de lengte 
 
 Uw eigen ruimte rekent u het snelst uit met het [gratis lichtplan voor kantoren](/lichtplan/kantoor/). Voor klaslokalen is er een aparte pagina: [lichtplan voor scholen](/lichtplan/school/).
 
+## Hoeveel lumen moet een paneel 60x60 geven?
+
+Panelen van 60x60 verschillen flink in lichtstroom. Hoe minder lumen per paneel, hoe meer panelen u nodig heeft. Voor het kantoor uit het voorbeeld hierboven, met 56.800 lumen in totaal:
+
+| Lichtstroom per paneel | Aantal panelen | Oppervlakte per paneel |
+|---|---|---|
+| 3.000 lm | 19 | 3,6 m² |
+| 3.600 lm | 16 | 4,3 m² |
+| 4.000 lm | 15 | 4,6 m² |
+| 4.400 lm | 13 | 5,3 m² |
+
+Rond af op een aantal dat in een regelmatig raster past. Een zuinig paneel met weinig lumen is dus niet vanzelf voordeliger: u koopt er meer en laat er meer monteren.
+
+## LED-paneel 60x60 als opbouw
+
+Heeft u een betonnen of gipsplafond, dan monteert u hetzelfde paneel in een opbouwframe. Dat is een metalen rand die u op het plafond schroeft.
+
+1. Kies een frame dat past bij de dikte van uw paneel. Een backlit-paneel is dikker dan een edgelit-paneel, en de driver moet er ook in passen.
+2. Schroef drie zijden van het frame op het plafond.
+3. Laat de installateur de driver aansluiten.
+4. Schuif het paneel erin en zet de vierde zijde vast.
+
+Een opbouwpaneel steekt enkele centimeters uit. In een lage ruimte is dat prettiger dan een pendel.
+
+## TL-armatuur 4x18 W vervangen door een paneel
+
+1. Meet de tegel en controleer of het raster 600 of 625 mm is.
+2. Schakel de groep uit en controleer of de spanning eraf is.
+3. Til het oude armatuur uit het raster en laat het loskoppelen.
+4. Sluit de driver van het nieuwe paneel aan. Zonder stekkerverbinding is dat werk voor een installateur.
+5. Leg het paneel in het raster en de driver erboven, los van isolatiemateriaal.
+6. Lever de TL-buizen apart in, niet bij het restafval: er zit kwik in.
+
 ## Vergelijking met het TL-armatuur 4x18 W
 
 Het klassieke inlegarmatuur met vier TL-buizen van 60 cm gebruikt met een conventioneel voorschakelapparaat zo'n 90 W. Een LED-paneel van 36 W geeft ongeveer evenveel licht.
@@ -117,6 +151,14 @@ U kunt ook de TL-buizen vervangen door LED-buizen en het armatuur laten hangen. 
 Controleer de maat van het raster (600 of 625 mm), lumen per watt van het armatuur, UGR onder 19 voor kantoor en klas, kleurweergave minimaal Ra 80 (volgens NEN-EN 12464-1), een flikkervrije driver en de juiste montageset.
 
 ## Veelgestelde vragen
+
+### Hoeveel watt is een LED-paneel 60x60?
+
+Meestal tussen 25 en 40 W. In onze tool rekenen we met 36 W en 4.000 lumen. Vergelijk panelen op lumen, want een paneel met minder watt kan evenveel licht geven.
+
+### Kan een LED-paneel 60x60 als opbouw op het plafond?
+
+Ja, met een opbouwframe. Let op dat het frame hoog genoeg is voor het paneel en de driver.
 
 ### Wat is het verschil tussen een LED-paneel 60x60 en 62x62?
 

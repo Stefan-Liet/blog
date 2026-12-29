@@ -232,7 +232,33 @@ Zeventien bestaande pagina's zijn uitgebreid, samen van ongeveer 7.000 naar 14.7
 
 Hele brede termen zoals "lux" en "lumen" hebben ook andere betekenissen; dat volume is dus niet volledig haalbaar. Meet per pagina in Search Console na vier tot zes weken, rond eind januari 2027.
 
-**Volgende ronde:** `stralingshoek`, `levensduur-led`, `ugr-waarde`, `terugverdientijd-led-verlichting` en de sectorpagina's `parkeergarage`, `padel` en `stal`. Die hebben minder zoekvolume.
+##### Top 25 op vertoningen (29 december 2026)
+
+De 25 pagina's met de meeste vertoningen in Search Console (26 september t/m 26 december 2026) zijn nu allemaal verdiept. `/kennisbank/t8-en-t5/` telt niet mee: die verwijst door naar `/artikelen/t5-of-t8-led-tl/`. Acht pagina's zaten al in de tabel hierboven: TL vervangen, T5 of T8, IP-waarde, lumen en lux, erkende maatregelen, EM/HF/mains, lichtregeling en kleurtemperatuur. De andere zeventien:
+
+| Pagina | Vertoningen | Toegevoegd, op basis van zoekopdrachten |
+|---|---:|---|
+| `/artikelen/bedrijfsverlichting/` | 255 | lichtkleur per bedrijfsruimte, aantallen voor bedrijfshal en magazijn |
+| `/artikelen/led-tl-buis/` | 212 | tl buis lengte, mini tl buis, starter |
+| `/energiebesparingsplicht/` | 202 | wijzigingen 2027, EML 2027, informatieplicht in stappen, maatregel GF6 |
+| `/artikelen/led-verlichting-garage/` | 137 | berging, loods, lumen per garage |
+| `/artikelen/led-high-bay/` | 105 | UFO, low bay, onderlinge afstand |
+| `/artikelen/led-lichtlijn/` | 98 | soorten lijnverlichting, indirect, lichtlijn of high bay per hoogte |
+| `/artikelen/werkplaatsverlichting/` | 96 | aantallen per werkplaats, werkbank |
+| `/artikelen/led-paneel-60x60/` | 94 | opbouw, lumen per paneel, 4x18 W vervangen |
+| `/lichtplan/parkeergarage/` | 85 | aantallen, besparing met sensoren |
+| `/onderwerpen/overstappen-op-led/` | 84 | keuzetabel per lamptype, stappen |
+| `/lichtplan/padel/` | 68 | automatisch schakelen, stroomkosten |
+| `/lichtplan/` | 46 | onderdelen van een lichtplan, openbare ruimte |
+| `/tl-naar-led/` | 45 | besparing per buis, 58 watt, dubbel armatuur |
+| `/lichtplan/kantoor/` | 42 | lichtplan kantoor in stappen, verlichting per plek |
+| `/onderwerpen/energie-besparen/` | 42 | verbruik per lamp, vijf maatregelen |
+| `/artikelen/lichtberekening/` | 40 | lumen per m2, voorbeeld werkplaats, meten |
+| `/lichtplan/gevel/` | 39 | gevel uitlichten en aanlichten |
+
+Na publicatie van de definitieve EML (verwacht mei 2027) moeten `/energiebesparingsplicht/` en `/kennisbank/erkende-maatregelen/` worden bijgewerkt.
+
+**Volgende ronde:** `stralingshoek`, `levensduur-led`, `ugr-waarde`, `terugverdientijd-led-verlichting` en de sectorpagina `stal`. Die hebben minder zoekvolume.
 
 #### Golf 3: verder binnen
 

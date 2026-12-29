@@ -39,7 +39,24 @@ const STEPS = [
   ["Lichtplan en offerte", "Aantal en plaats van de armaturen, lux per ruimte en per werkplek, verbruik en een indicatieve offerte."],
 ];
 
+/** Onderdelen van een goed lichtplan en waar u ze voor gebruikt. */
+const PARTS: [string, string, string][] = [
+  ["Plattegrond met armaturen", "Waar elk armatuur komt en hoe ver ze uit elkaar hangen", "De installateur"],
+  ["Verlichtingssterkte (lux)", "Hoeveel licht er gemiddeld en per werkplek valt", "Toets aan NEN-EN 12464-1"],
+  ["Gelijkmatigheid (U0)", "Of er geen donkere plekken ontstaan", "Toets aan NEN-EN 12464-1"],
+  ["Productlijst", "Type, vermogen, lichtstroom, UGR en IP-waarde", "Inkoop en vergelijken van offertes"],
+  ["Verbruik en besparing", "kWh per jaar, naast de huidige verlichting", "Beslissing en energiebesparingsplicht"],
+];
+
 const FAQ: [string, string][] = [
+  [
+    "Kan ik ook een lichtplan voor een openbare ruimte maken?",
+    "Voor openbare gebouwen zoals een school, bibliotheek of parkeergarage wel: daar rekent de tool met dezelfde norm. Voor straten, pleinen en terreinen buiten gelden andere normen. Daarvoor maakt een specialist een plan op maat.",
+  ],
+  [
+    "Krijg ik ook gratis lichtadvies?",
+    `Ja. Een specialist van ${site.owner} kijkt het plan na en neemt contact op als er iets beter kan, bijvoorbeeld een ander armatuur of een sensor. Dat kost niets en verplicht u tot niets.`,
+  ],
   [
     "Wat is een lichtplan?",
     "Een lichtplan laat zien hoeveel armaturen een ruimte nodig heeft, waar ze komen en hoeveel licht er op de werkplekken valt. Voor bedrijfsruimtes is de norm NEN-EN 12464-1 het uitgangspunt: die schrijft per taak een minimale verlichtingssterkte, gelijkmatigheid, verblindingswaarde (UGR) en kleurweergave voor.",
@@ -162,6 +179,25 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Wat staat er in een lichtplan?</h2>
+            <p>Een verlichtingsplan is meer dan een tekening met stippen. Controleer of deze vijf onderdelen erin staan, ook als u een plan van een ander krijgt.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead><tr><th scope="col">Onderdeel</th><th scope="col">Wat het laat zien</th><th scope="col">Waarvoor u het gebruikt</th></tr></thead>
+              <tbody>{PARTS.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="lp-small">
+            Bekijk een <Link href="/artikelen/lichtplan-voorbeeld/">uitgewerkt voorbeeld van een lichtplan</Link>, begin met een{" "}
+            <Link href="/lichtplan/kantoor/">lichtplan voor uw kantoor</Link> of lees hoe u zelf een{" "}
+            <Link href="/artikelen/lichtberekening/">lichtberekening maakt</Link>.
+          </p>
         </div>
       </section>
       <section className="section">

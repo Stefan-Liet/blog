@@ -2,7 +2,7 @@
 title: "De beste verlichting voor een werkplaats"
 description: "Verlichting voor een werkplaats: 300 lux algemeen, 500 lux op de werkplek, plus lichtkleur, kleurweergave, IP-waarde en een rekenvoorbeeld voor 150 m²."
 date: "2026-12-08"
-updated: "2026-12-20"
+updated: "2026-12-29"
 image: "werkplaats"
 cluster: "toepassingen"
 products: ["led-tl-t8"]
@@ -66,6 +66,30 @@ Een raster van 7 × 3 geeft gemiddeld ongeveer 309 lux. Een raster van 6 × 4 (2
 
 Dit is het algemene licht. De 500 lux op de werkplekken controleert u apart. Teken uw werkbanken in bij het [lichtplan voor werkplaatsen](/lichtplan/werkplaats/), dan rekent de tool dat per werkplek na.
 
+## Hoeveel armaturen per werkplaats?
+
+Voor de meest gangbare maten rekenden we het aantal door met de lichtplantool. Uitgangspunt: 300 lux, een plafond van 4 meter en waterdichte LED-armaturen van 120 cm.
+
+| Werkplaats | Armaturen | Resultaat | Vermogen | Verbruik per jaar |
+|---|---|---|---|---|
+| 6 × 5 m (30 m²) | 6 dubbele van 36 W | 379 lux | 216 W | 540 kWh |
+| 10 × 8 m (80 m²) | 20 enkele van 18 W | 300 lux | 360 W | 900 kWh |
+| 15 × 10 m (150 m²) | 35 enkele van 18 W | 310 lux | 630 W | 1.575 kWh |
+| 20 × 15 m (300 m²) | 63 enkele van 18 W | 306 lux | 1.134 W | 2.835 kWh |
+
+Een enkel armatuur geeft hier 2.880 lumen, een dubbel 5.760 lumen. Het verbruik geldt bij 2.500 branduren. Met dubbele armaturen hangt u er minder op, maar valt het licht minder gelijkmatig. In een grotere werkplaats zijn langere of sterkere armaturen vaak sneller te monteren.
+
+## Verlichting boven de werkbank
+
+Op de werkbank vraagt de norm 500 lux, bij fijn werk 750 lux. Dat haalt u met een extra armatuur vlak boven de bank:
+
+1. Hang het armatuur aan de voorkant van de bank, iets voor uw hoofd. Hangt het achter u, dan werkt u in uw eigen schaduw.
+2. Houd ongeveer 1 tot 1,5 meter boven het werkblad aan. Hoger verliest u licht, lager zit het in de weg.
+3. Kies dezelfde lichtkleur als de rest van de ruimte.
+4. Zet de werkbank op een eigen schakelaar. Dan brandt het extra licht alleen als er iemand werkt.
+
+Rechtshandigen werken prettig met licht van linksvoor, linkshandigen met licht van rechtsvoor.
+
 ## Garagebedrijf?
 
 Een autobedrijf heeft naast de werkplaats vaak een showroom, een brug, een spuitcabine en een stalling, elk met eigen eisen. Die zones behandelen we in [LED-verlichting voor de garage en het garagebedrijf](/artikelen/led-verlichting-garage/).
@@ -75,6 +99,14 @@ Een autobedrijf heeft naast de werkplaats vaak een showroom, een brug, een spuit
 Veel werkplaatsen hebben nog TL-armaturen met T8-buizen van 120 of 150 cm. Vervangen door LED TL-buizen is dan de snelste stap. Begin bij de [overstapgids TL naar LED](/artikelen/tl-vervangen-door-led/) en reken de besparing door met de [calculator](/calculators/led-besparing/). Zijn de oude armaturen vergeeld of niet waterdicht, lees dan eerst [LED-buis of nieuw armatuur?](/artikelen/led-buis-of-nieuw-armatuur/).
 
 ## Veelgestelde vragen
+
+### Hoeveel lumen heb ik nodig voor een werkplaats?
+
+Reken op ongeveer 650 tot 750 lumen per m² voor 300 lux in een middelgrote werkplaats. Bij 80 m² is dat ruim 55.000 lumen. In een kleine of hoge ruimte heeft u meer nodig, omdat er meer licht op de wanden valt.
+
+### Hoe verlicht ik een werkbank?
+
+Met een apart armatuur aan de voorkant van de bank, 1 tot 1,5 meter boven het blad. Zo haalt u 500 lux op de werkplek zonder de hele ruimte feller te maken.
 
 ### Hoeveel lux heeft een werkplaats nodig?
 

@@ -2,6 +2,7 @@
 title: "Lichtberekening: zo rekent u met de lumenmethode"
 description: "Een lichtberekening met de lumenmethode: de formule, elke factor uitgelegd en een uitgewerkt rekenvoorbeeld om lux te berekenen voor een kantoor van 80 m²."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "luxmeter"
 cluster: "kennisbank"
 products: []
@@ -93,6 +94,42 @@ Bij 5 × 4 staan de armaturen 2 meter uit elkaar. Dat is ruim binnen de vuistreg
 
 Ter vergelijking: de snelle vuistregel uit ons artikel over lumen en lux rekent met een totale correctie van 0,5. Hier is UF × MF = 0,62. In een lichte, ruime kamer komt u dus met minder armaturen toe dan de vuistregel suggereert. In een smalle, hoge of vuile ruimte valt het juist slechter uit.
 
+## Vuistregel: hoeveel lumen per m²?
+
+Voor een eerste schatting hoeft u de ruimte-index niet uit te rekenen. Deze tabel geeft de benodigde lumen per m² bij een middelgrote ruimte (k = 2) en breedstralende armaturen:
+
+| Gewenst | Schone, lichte ruimte (UF 0,75, MF 0,8) | Industriële ruimte, schoon (UF 0,67, MF 0,8) | Industriële ruimte, vuil (UF 0,67, MF 0,7) |
+|---|---|---|---|
+| 100 lux | 170 lm/m² | 190 lm/m² | 215 lm/m² |
+| 150 lux | 250 lm/m² | 280 lm/m² | 320 lm/m² |
+| 200 lux | 335 lm/m² | 375 lm/m² | 425 lm/m² |
+| 300 lux | 500 lm/m² | 560 lm/m² | 640 lm/m² |
+| 500 lux | 835 lm/m² | 935 lm/m² | 1.065 lm/m² |
+
+Vermenigvuldig met de oppervlakte en deel door de lumen per armatuur. Een kleine of hoge ruimte heeft al snel een derde meer nodig.
+
+## Tweede rekenvoorbeeld: werkplaats van 10 × 8 meter, 300 lux
+
+1. **Nuttige hoogte:** plafond op 4 meter, werkbank op 0,85 meter: 3,15 meter.
+2. **Ruimte-index:** 80 ÷ (3,15 × 18) = 80 ÷ 56,7 = 1,41.
+3. **Benuttingsfactor:** industriële reflecties, brede bundel, tussen 0,57 (k = 1,25) en 0,61 (k = 1,5): 0,60.
+4. **Onderhoudsfactor:** 0,7, want een werkplaats is stoffig.
+5. **Lichtstroom:** 300 × 80 ÷ (0,60 × 0,7) = 24.000 ÷ 0,42 ≈ 57.100 lumen.
+6. **Aantal:** met armaturen van 2.880 lumen: 57.100 ÷ 2.880 = 19,8, dus **20 armaturen**.
+
+De lichtplantool komt voor dezelfde werkplaats ook op 20 armaturen uit, met 300 lux en een gelijkmatigheid van 0,65. Per m² is dat ruim 700 lumen: meer dan de vuistregel, omdat deze ruimte een lagere ruimte-index heeft.
+
+## Lichtberekening controleren met een luxmeter
+
+Een berekening is een voorspelling. Meten laat zien of die klopt.
+
+1. Meet als het donker is of sluit daglicht af, en laat de verlichting eerst een kwartier branden.
+2. Verdeel de ruimte in een raster van gelijke vakken en meet in het midden van elk vak, op werkhoogte.
+3. Tel de waarden op en deel door het aantal metingen: dat is het gemiddelde.
+4. Deel de laagste waarde door het gemiddelde: dat is de gelijkmatigheid.
+
+Een nieuwe installatie hoort boven de normwaarde uit te komen. Bij een onderhoudsfactor van 0,8 meet u voor 500 lux bij oplevering ongeveer 625 lux.
+
 ## Grenzen van de lumenmethode
 
 De lumenmethode geeft een **gemiddelde** over de hele ruimte. Een aantal dingen ziet u er niet mee:
@@ -125,6 +162,14 @@ Voor een begroting, een besparingsberekening of een eenvoudige rechthoekige ruim
 Meer hierover in [DIALux of een online lichtplan?](/artikelen/dialux-of-online-lichtplan/).
 
 ## Veelgestelde vragen
+
+### Hoe maak ik een lichtberekening voor een werkplaats?
+
+Zoek de normwaarde op (300 lux), bepaal oppervlakte en hoogte, en deel lux × oppervlakte door de benuttingsfactor en een onderhoudsfactor van 0,7. Voor 10 × 8 meter komt u op ongeveer 57.000 lumen.
+
+### Hoeveel lumen per m² heb ik nodig?
+
+Voor 500 lux op kantoor ongeveer 835 lumen per m², voor 300 lux in een werkplaats 640 lumen of meer. In kleine en hoge ruimtes is het hoger.
 
 ### Hoe bereken ik hoeveel lux ik heb?
 

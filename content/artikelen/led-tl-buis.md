@@ -2,6 +2,7 @@
 title: "LED TL-buis: alles over LED TL-verlichting op één pagina"
 description: "LED TL-buis kiezen: T8 of T5, lengte, wattage, lichtkleur en EM, HF of mains. Met vervangtabel, lumenvergelijking en een rekenvoorbeeld voor de besparing."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "tlVervangen"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
@@ -48,6 +49,27 @@ Bekijk de actuele uitvoeringen bij [LED TL-buizen T8](/producten/led-tl-t8/) en 
 Uit de tabel blijkt iets wat vaak over het hoofd wordt gezien. Bij hetzelfde vermogen bestaan er buizen met heel verschillende lichtstromen. Een LED T8 van 120 cm met 1.980 lm geeft ongeveer 59% van het licht van de oude TL-buis (1.980 ÷ 3.350). De uitvoering met 2.880 lm komt op 86%.
 
 In een berging of trappenhuis is minder licht vaak geen probleem. In een werkplaats of een magazijn met orderpicking wel. De keuzehulp waarschuwt daarom als een LED-buis onder 80% van de oude lichtstroom uitkomt. Hoe u lichtstroom en vermogen tegen elkaar afweegt, leest u in [lumen per watt](/artikelen/lumen-per-watt/).
+
+## Exacte lengte van een TL-buis meten
+
+De maten 60, 120 en 150 cm zijn afgerond. Meet de glazen buis zonder de pinnen en zoek de maat op. Het wattage staat aan het uiteinde op de oude buis.
+
+| Type | Vermogen TL | Lengte zonder pinnen | Zo heet hij in de winkel |
+|---|---|---|---|
+| T8 | 18 W | ca. 590 mm | 60 cm |
+| T8 | 30 W | ca. 895 mm | 90 cm |
+| T8 | 36 W | ca. 1.200 mm | 120 cm |
+| T8 | 58 W | ca. 1.500 mm | 150 cm |
+| T5 | 14 of 24 W | ca. 549 mm | 55 cm |
+| T5 | 21 of 39 W | ca. 849 mm | 85 cm |
+| T5 | 28 of 54 W | ca. 1.149 mm | 115 cm |
+| T5 | 35, 49 of 80 W | ca. 1.449 mm | 145 cm |
+
+Bij T5 horen er twee of drie vermogens bij één lengte. Het hoogste vermogen is de HO-uitvoering, met veel meer licht. Kijk dus altijd naar lengte én wattage.
+
+### Kleine en mini TL-buizen
+
+Onder een keukenkastje, in een noodverlichtingsarmatuur of in een vitrine zit soms een korte, dunne buis. Dat is meestal ook een T5 met G5-fitting, in de maten 4 W (ca. 136 mm), 6 W (ca. 212 mm), 8 W (ca. 288 mm) of 13 W (ca. 517 mm). Voor deze maten is een compleet LED-armatuurtje vaak handiger dan een losse LED-buis. Vervang een buis in een noodverlichtingsarmatuur nooit zomaar door LED: het armatuur is met de oorspronkelijke lamp gekeurd.
 
 ## Lichtkleur en kleurweergave
 
@@ -136,6 +158,18 @@ Reken uw eigen situatie door met de [LED-besparingscalculator](/calculators/led-
 Gaat het om meer dan een paar ruimten, of twijfelt u of het lichtniveau na de overstap nog klopt? Teken het pand in de [lichtplan-tool](/lichtplan/). U kiest per ruimte "Bestaande ombouwen" of "Nieuwe armaturen" en ziet het aantal buizen of armaturen, het verbruik en de terugverdientijd. Voor een werkplaats begint u het snelst bij [het lichtplan voor werkplaatsen](/lichtplan/werkplaats/).
 
 ## Veelgestelde vragen
+
+### Heeft een LED TL-buis een starter nodig?
+
+Alleen in een armatuur met een magnetisch voorschakelapparaat. Daar vervangt u de oude starter door de LED-starter die bij de buis hoort. Bij een HF-buis en bij een mains-buis is er geen starter in het circuit.
+
+### Kan ik een TL-buis zonder starter vervangen door LED?
+
+Ja, maar let op het type. Een armatuur zonder starter heeft meestal een elektronisch voorschakelapparaat. U kiest dan een HF-buis die op de compatibiliteitslijst staat, of u laat het armatuur ombouwen naar netspanning.
+
+### Hoe meet ik de lengte van een TL-buis?
+
+Meet het glas zonder de pinnen. Komt u uit op ongeveer 590, 1.200 of 1.500 mm, dan heeft u een T8 van 60, 120 of 150 cm. Bij ongeveer 549, 849, 1.149 of 1.449 mm is het een T5.
 
 ### Kan ik een LED TL-buis zomaar in mijn oude armatuur zetten?
 

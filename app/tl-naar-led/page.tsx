@@ -10,11 +10,29 @@ const TITLE = "TL naar LED: keuzehulp en rekenmodule voor LED-buis of armatuur";
 const DESC =
   "Welke LED-buis past in uw TL-armatuur, of is een nieuw armatuur slimmer? Vul uw situatie in en vergelijk LED-buis, ombouw en nieuw armatuur op besparing en terugverdientijd.";
 const URL = "/tl-naar-led/";
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-29";
 
 export const metadata: Metadata = pageMeta("/tl-naar-led/", { title: TITLE, description: DESC });
 
+/** Besparing per buis: systeemvermogen incl. voorschakelapparaat (zelfde factoren als de lichtplantool), 2.500 uur, € 0,25 per kWh. */
+const PER_TUBE: string[][] = [
+  ["T8 18 W, 60 cm", "22,5 W", "9 W", "34 kWh", "€ 8"],
+  ["T8 36 W, 120 cm", "45 W", "18 W", "68 kWh", "€ 17"],
+  ["T8 58 W, 150 cm", "69,6 W", "22 W", "119 kWh", "€ 30"],
+  ["T5 14 W, 55 cm", "15,4 W", "9 W", "16 kWh", "€ 4"],
+  ["T5 21 W, 85 cm", "23,1 W", "12 W", "28 kWh", "€ 7"],
+  ["T5 28 W, 115 cm", "30,8 W", "18 W", "32 kWh", "€ 8"],
+];
+
 const FAQ: [string, string][] = [
+  [
+    "Welke LED-buis vervangt een TL-buis van 58 watt?",
+    "Een LED-buis van 150 cm met ongeveer 22 W. In ons assortiment zit die als set met een waterdicht armatuur. U bespaart per buis ongeveer 119 kWh per jaar bij 2.500 branduren.",
+  ],
+  [
+    "Kan ik een dubbel TL-armatuur ombouwen naar LED?",
+    "Ja, met twee LED-buizen. Soms is één buis genoeg, als er nu te veel licht is; laat dat eerst narekenen. Bij een duo-schakeling op één magnetisch voorschakelapparaat staan de buizen in serie: gebruik dan alleen buizen die de fabrikant daarvoor geschikt noemt.",
+  ],
   [
     "Kan ik een TL-buis zomaar vervangen door een LED-buis?",
     "Bij T8 met een starter (magnetisch voorschakelapparaat) meestal wel: u plaatst de LED-buis en vervangt de starter door een LED-starter. Bij een elektronisch voorschakelapparaat (HF) werkt alleen een HF-ledbuis die met dat apparaat compatibel is, of u laat het armatuur ombouwen naar netspanning.",
@@ -114,6 +132,22 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+          <div className="section__head" style={{ marginTop: "var(--space-5)" }}>
+            <h2>Wat bespaart u per TL-buis?</h2>
+            <p>Per buis, bij 2.500 branduren per jaar en € 0,25 per kWh. Vermenigvuldig met uw aantal buizen.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr><th scope="col">TL-buis</th><th scope="col">Verbruik nu, met voorschakelapparaat</th><th scope="col">LED-buis op netspanning</th><th scope="col">Besparing per jaar</th><th scope="col">In euro</th></tr>
+              </thead>
+              <tbody>{PER_TUBE.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+          <p className="lp-small">
+            Blijft het oude voorschakelapparaat in het armatuur zitten, dan is de besparing iets kleiner. Let bij de keuze ook op de lumen: niet elke
+            LED-buis geeft evenveel licht als de oude TL. De maten en lichtstromen staan in <Link href="/artikelen/led-tl-buis/">LED TL-buis kiezen</Link>.
+          </p>
           <div className="section__head" style={{ marginTop: "var(--space-5)" }}>
             <h2>Drie manieren om over te stappen</h2>
             <p>Welke route past, hangt af van het voorschakelapparaat, de staat van de armaturen en de ruimte.</p>

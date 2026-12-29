@@ -53,6 +53,31 @@ export const SECTORS: Sector[] = [
     example: { w: 12, d: 8, text: "Een kantoortuin van 12 × 8 meter met een systeemplafond op 2,7 meter, die nu verlicht wordt met oudere TL-armaturen." },
     tables: [
       {
+        title: "Lichtplan voor een kantoor in vijf stappen",
+        intro: "Zo komt u van een lege plattegrond naar een verlichtingsplan dat klopt met de norm.",
+        head: ["Stap", "Wat u doet", "Waar u op let"],
+        rows: [
+          ["1. Plattegrond", "Teken de ruimtes of upload een tekening", "Noteer ook de plafondhoogte en het soort plafond"],
+          ["2. Bureaus", "Teken de werkplekken in", "Zet beeldschermen haaks op het raam"],
+          ["3. Norm per ruimte", "500 lux bij bureaus, 100 lux op de gang", "Gangen en toiletten hoeven niet zo licht als het kantoor"],
+          ["4. Armaturen", "Kies het type en verdeel ze in een raster", "UGR maximaal 19 bij beeldschermen"],
+          ["5. Regeling", "Verdeel de ruimte in schakelgroepen", "Een aparte groep langs het raam, sensoren op gang en toilet"],
+        ],
+      },
+      {
+        title: "Verlichting per plek in het kantoor",
+        intro: "Een kantoorpand heeft meer dan alleen bureaus. Per plek de norm, met ons advies voor lichtkleur en regeling.",
+        head: ["Plek", "Norm", "Lichtkleur", "Regeling"],
+        rows: [
+          ["Werkplekken", "500 lux, UGR 19", "4000 K", "Daglichtregeling bij het raam"],
+          ["Vergaderruimte", "500 lux, UGR 19", "3000 tot 4000 K", "Dimbaar, met aanwezigheidssensor"],
+          ["Receptie", "300 lux, UGR 22", "3000 tot 4000 K", "Tijdschakeling"],
+          ["Kantine", "200 lux, UGR 22", "3000 K", "Aanwezigheidssensor"],
+          ["Gang", "100 lux, UGR 28", "4000 K", "Aanwezigheidssensor"],
+          ["Toilet", "200 lux, UGR 25", "4000 K", "Aanwezigheidssensor"],
+        ],
+      },
+      {
         title: "Welk armatuur past in uw kantoor?",
         intro: "Het plafond bepaalt de keuze. Voor alle werkplekken met een beeldscherm geldt UGR maximaal 19.",
         head: ["Armatuur", "Past bij", "Let op"],
@@ -89,6 +114,8 @@ export const SECTORS: Sector[] = [
       "Gangen en toiletten zonder sensor: daar brandt het licht het langst voor niemand.",
     ],
     faq: [
+      ["Wat staat er in een lichtplan voor een kantoor?", "Een plattegrond met de plaats van elk armatuur, het aantal lux op de bureaus, de gelijkmatigheid, het vermogen en het verbruik per jaar. Bij ons hoort er ook een productlijst met indicatieve offerte bij."],
+      ["Welke lichtkleur is het best voor een kantoor?", "4000 K, neutraal wit, is de gangbare keuze voor bureauwerk. In een kantine of ontvangstruimte past 3000 K. Houd per ruimte één lichtkleur aan."],
       ["Hoeveel lux is nodig op een kantoor?", "Voor lezen, schrijven en beeldschermwerk vraagt NEN-EN 12464-1 gemiddeld 500 lux op het werkvlak, met een gelijkmatigheid (U0) van minimaal 0,6. Vergaderruimtes ook 500 lux, een receptie 300 lux, een kantine 200 lux en gangen 100 lux."],
       ["Wat betekent UGR 19?", "UGR is de maat voor verblinding door armaturen. Voor kantoorwerk geldt maximaal 19. Fabrikanten geven de UGR-waarde van een armatuur op; zonder die opgave weet u niet of het paneel geschikt is voor beeldschermwerk."],
       ["Hoeveel LED-panelen heb ik nodig per m²?", "Als vuistregel ongeveer één paneel van 3.600 lumen per 4 tot 5 m² bij 500 lux en een plafond van 2,7 meter. Het precieze aantal hangt af van de vorm van de ruimte, de plafondhoogte en het paneel; de tool hierboven rekent het voor uw ruimte uit."],
@@ -324,6 +351,31 @@ export const SECTORS: Sector[] = [
       current: "tl-t8",
     },
     example: { w: 40, d: 30, text: "Een parkeerlaag van 40 × 30 meter met een betonplafond op 2,8 meter, die nu verlicht wordt met oudere TL-armaturen." },
+    tables: [
+      {
+        title: "Hoeveel armaturen heeft een parkeergarage nodig?",
+        intro: "Doorgerekend met de lichtplantool: betonplafond op 2,8 meter en enkele waterdichte LED-armaturen van 120 cm (18 W, 2.880 lumen).",
+        head: ["Parkeerlaag", "Armaturen", "Resultaat", "Vermogen"],
+        rows: [
+          ["20 × 16 m (320 m²)", "20 stuks", "94 lux", "360 W"],
+          ["40 × 30 m (1.200 m²)", "80 stuks", "109 lux", "1.440 W"],
+          ["60 × 32 m (1.920 m²)", "120 stuks", "102 lux", "2.160 W"],
+          ["80 × 32 m (2.560 m²)", "160 stuks", "102 lux", "2.880 W"],
+        ],
+        note: "De norm is 75 lux. U komt hoger uit omdat het plafond laag is: de armaturen mogen dan niet te ver uit elkaar hangen. In- en uitritten rekent u apart.",
+      },
+      {
+        title: "Wat besparen LED en sensoren in een parkeergarage?",
+        intro: "Voor de laag van 40 × 30 meter, waar het licht dag en nacht brandt (8.760 uur per jaar), bij € 0,25 per kWh.",
+        head: ["Situatie", "Verbruik per jaar", "Kosten per jaar"],
+        rows: [
+          ["Oude TL-armaturen, 4.800 W", "42.050 kWh", "€ 10.510"],
+          ["LED zonder sensoren, 1.440 W", "12.610 kWh", "€ 3.150"],
+          ["LED met sensoren, 70% van de tijd gedimd tot 20%", "5.550 kWh", "€ 1.390"],
+        ],
+        note: "Hoe vaak uw garage leeg is, bepaalt de winst van de sensoren. De 70 procent is een aanname; bij een bewonersgarage kan het meer zijn, bij een winkelcentrum minder.",
+      },
+    ],
     advice: [
       ["Waterdichte armaturen langs de rijbanen", "Een waterdicht LED-armatuur (IP65, IK08 of hoger) boven de rijbaan verlicht ook de koppen van de parkeervakken. Plaats ze in de lengterichting van de rijbaan."],
       ["Sensoren met terugdimmen", "Armaturen die terugdimmen naar 10 tot 30 procent als er niemand is, en volledig opkomen bij een auto of voetganger, besparen extra in alle uren dat er niemand rijdt of loopt. Hoeveel, hangt af van de bezetting van uw garage."],
@@ -336,11 +388,16 @@ export const SECTORS: Sector[] = [
       "Armaturen met een lage IK-klasse op plekken waar busjes met een dakrek rijden.",
     ],
     faq: [
+      ["Welke LED-verlichting is geschikt voor een parkeergarage?", "Een gesloten armatuur van 120 of 150 cm met IP65 en een hoge slagvastheid (IK08 of hoger). Kies een uitvoering die kan dimmen op een sensor, want het licht brandt vaak dag en nacht."],
+      ["Geldt dezelfde norm voor een parkeerterrein buiten?", "Nee. Voor een parkeerterrein buiten geldt EN 12464-2, met andere waarden en met regels voor lichthinder. Zie de pagina over terreinverlichting."],
+      ["Moet het licht in een parkeergarage altijd aan blijven?", "Helemaal uit is onveilig en onprettig als er iemand binnenkomt. Terugdimmen naar 10 tot 30 procent werkt beter: er blijft zicht en het licht komt direct op bij beweging."],
       ["Hoeveel lux is nodig in een parkeergarage?", "NEN-EN 12464-1 vraagt 75 lux op rijbanen en parkeervakken, 300 lux overdag bij in- en uitritten (75 lux 's nachts) en 300 lux bij kassa's en betaalautomaten."],
       ["Wat levert LED met sensoren op in een parkeergarage?", "Ten opzichte van oudere TL-armaturen (ca. 48 lm/W als systeem) verbruikt LED van 130 lm/W voor hetzelfde licht ongeveer 60 procent minder. Met sensoren die terugdimmen als er niemand is, bespaart u daarbovenop in alle lege uren. De tool rekent de LED-besparing voor uw garage uit."],
       ["Is LED in een parkeergarage verplicht?", "Valt de locatie onder de energiebesparingsplicht (vanaf 50.000 kWh of 25.000 m³ aardgasequivalent per jaar), dan moet u maatregelen nemen die zich binnen vijf jaar terugverdienen. In een garage waar de verlichting dag en nacht brandt, haalt LED met aanwezigheidsdetectie die grens vaak ruim. Reken het voor uw eigen garage na met de tool hierboven."],
     ],
     related: [
+      { href: "/lichtplan/terrein/", label: "Verlichting parkeerterrein buiten" },
+      { href: "/artikelen/verlichting-met-bewegingssensor/", label: "Verlichting met bewegingssensor" },
       { href: "/energiebesparingsplicht/", label: "Energiebesparingsplicht en verlichting" },
       { href: "/artikelen/led-buis-of-nieuw-armatuur/", label: "LED-buis of nieuw armatuur?" },
       { href: "/lichtplan/magazijn/", label: "Lichtplan voor een magazijn" },
@@ -553,6 +610,32 @@ export const SECTORS: Sector[] = [
         { name: "goal", label: "Wat wilt u bereiken?", placeholder: "Bijvoorbeeld: logo uitlichten, gevel egaal aanlichten" },
       ],
     },
+    tables: [
+      {
+        title: "Gevel uitlichten of aanlichten: vijf manieren",
+        intro: "Aanlichten betekent dat u de hele gevel egaal verlicht. Uitlichten betekent dat u een deel laat opvallen, zoals een ingang, kolom of logo. Vaak is uitlichten genoeg, met minder stroom en minder hinder.",
+        head: ["Techniek", "Plaats van het armatuur", "Effect", "Let op"],
+        rows: [
+          ["Strijklicht", "Vlak bij de gevel, langs de muur gericht", "Laat baksteen en structuur goed zien", "Oneffenheden in stucwerk vallen ook op"],
+          ["Egaal aanlichten", "Op enige afstand, met een brede bundel", "Rustig, gelijkmatig beeld", "Meeste kans op strooilicht en hinder"],
+          ["Omlaag langs de gevel", "Onder de dakrand of luifel", "Verlicht ook het pad langs het pand", "Minste licht naar de hemel"],
+          ["Op en neer", "Halverwege de gevel, tussen ramen of naast deuren", "Verticale lijnen, geschikt voor kolommen", "De bundel omhoog mag niet boven de daklijn uitkomen"],
+          ["Logo of ingang", "Kleine spot of verlichte letters", "Trekt de aandacht naar één punt", "Vraag na of er reclameregels gelden"],
+        ],
+      },
+      {
+        title: "Welke bundel en lichtkleur bij uw gevel?",
+        intro: "Het materiaal bepaalt hoeveel licht de gevel terugkaatst. Een donkere gevel vraagt meer licht dan een witte.",
+        head: ["Gevel", "Lichtkleur", "Bundel"],
+        rows: [
+          ["Rode of bruine baksteen", "2700 tot 3000 K", "Smal, als strijklicht"],
+          ["Wit stucwerk", "3000 tot 4000 K", "Breed, op enige afstand"],
+          ["Hout", "2700 tot 3000 K", "Smal tot middel"],
+          ["Metaal of beplating", "4000 K", "Breed; pas op voor spiegeling"],
+          ["Glas", "Licht van binnenuit", "Een glasgevel aanlichten werkt nauwelijks: het licht gaat erdoorheen of spiegelt"],
+        ],
+      },
+    ],
     advice: [
       ["Van dichtbij en naar de gevel toe", "Armaturen dicht bij de gevel, gericht langs de gevel omhoog of omlaag, verlichten het pand en weinig daarbuiten. Van ver weg aanstralen kost meer licht en verblindt sneller."],
       ["Zo min mogelijk boven de daklijn", "Licht dat langs de gevel de lucht in gaat, is verspild en vergroot de hinder. Richt van boven naar beneden waar dat kan, of gebruik armaturen met een smalle bundel."],
@@ -565,6 +648,8 @@ export const SECTORS: Sector[] = [
       "Koel wit op baksteen: de gevel oogt grauw. Warm wit haalt de kleur van de steen beter naar voren.",
     ],
     faq: [
+      ["Wat is het verschil tussen een gevel aanlichten en uitlichten?", "Bij aanlichten verlicht u de hele gevel zo gelijkmatig mogelijk. Bij uitlichten legt u de nadruk op een onderdeel, zoals de ingang, een kolom of het logo. Uitlichten kost minder stroom."],
+      ["Hoe voorkom ik lichthinder door gevelverlichting?", "Verlicht alleen wat nodig is, scherm de lichtbron af zodat niemand erin kijkt, kies warm wit licht en zet de verlichting 's nachts uit. Dat zijn ook de maatregelen die het Informatiepunt Leefomgeving noemt."],
       ["Mag ik mijn gevel zomaar verlichten?", "Meestal wel, maar u heeft een zorgplicht om lichthinder te voorkomen (Besluit activiteiten leefomgeving). Uw gemeente kan in het omgevingsplan eigen regels stellen, bijvoorbeeld voor reclame of in een beschermd gebied. Vraag het bij twijfel na bij de gemeente."],
       ["Hoeveel licht mag er op de woning van de buren vallen?", "Volgens de NSVV-richtlijn lichthinder maximaal 2 tot 25 lux overdag en in de avond, afhankelijk van de omgevingszone, en 1 tot 4 lux tussen 23.00 en 07.00 uur. Het is een richtlijn; gemeenten nemen hem vaak over."],
       ["Wat is een omgevingszone?", "De richtlijn deelt de omgeving in van E1 (natuurgebied, heel donker) tot E4 (stadscentrum of bedrijventerrein). Hoe donkerder de omgeving, hoe strenger de grenzen."],
@@ -674,6 +759,31 @@ export const SECTORS: Sector[] = [
         { name: "level", label: "Gebruik", placeholder: "Bijvoorbeeld: recreatief en competitie" },
       ],
     },
+    tables: [
+      {
+        title: "Padelbaanverlichting automatisch schakelen",
+        intro: "Bij een onbemande baan wilt u licht als er gespeeld wordt, en geen licht als de baan leeg is. Dit zijn de gangbare manieren.",
+        head: ["Manier", "Hoe het werkt", "Past bij"],
+        rows: [
+          ["Drukknop met timer", "Speler drukt, licht gaat na een vaste tijd uit", "Kleine vereniging, één of twee banen"],
+          ["Tijdschakelaar", "Licht volgt vaste speeltijden en gaat om 23.00 uur uit", "Vaste trainingsavonden, buitenbanen"],
+          ["Koppeling met het reserveringssysteem", "Het licht gaat per baan aan bij de start van een boeking en erna weer uit", "Padelclub of hal met online boeken"],
+          ["Aanwezigheidssensor", "Licht dimt of dooft als er niemand op de baan is", "Als aanvulling, tegen vergeten licht"],
+        ],
+        note: "Werkt u met een boekingssysteem zoals Playtomic, vraag dan bij die leverancier na welke lichtsturing het ondersteunt. Kies de armaturen en drivers pas daarna.",
+      },
+      {
+        title: "Wat kost de verlichting van een padelbaan aan stroom?",
+        intro: "Rekenvoorbeeld voor één baan met acht armaturen van 200 W, samen 1,6 kW, bij € 0,25 per kWh.",
+        head: ["Gebruik per jaar", "Verbruik op vol vermogen", "Kosten", "Gedimd tot 60%"],
+        rows: [
+          ["500 uur", "800 kWh", "€ 200", "€ 120"],
+          ["1.000 uur", "1.600 kWh", "€ 400", "€ 240"],
+          ["2.000 uur", "3.200 kWh", "€ 800", "€ 480"],
+        ],
+        note: "Aantal en vermogen zijn een aanname om mee te rekenen, geen advies. Het juiste aantal volgt uit het lichtplan voor uw baan.",
+      },
+    ],
     advice: [
       ["Armaturen buiten de baan", "Plaats de armaturen langs de zijkanten, buiten het speelveld en niet recht boven de baan. Dan kijken spelers bij een lob niet recht in het licht."],
       ["Let op het glas", "De glazen achterwanden weerspiegelen licht. Armaturen met een asymmetrische bundel en afscherming voorkomen dat spelers en publiek verblind worden."],
@@ -686,6 +796,8 @@ export const SECTORS: Sector[] = [
       "Buitenbanen zonder afscherming naar de omgeving: klachten van omwonenden.",
     ],
     faq: [
+      ["Kan de verlichting van een padelbaan automatisch aan en uit?", "Ja. Dat kan met een knop en timer, een tijdschakelaar of een koppeling met het reserveringssysteem. Met een koppeling brandt het licht alleen tijdens een geboekte baan."],
+      ["Wat kost de verlichting van een padelbaan per uur?", "Dat is het vermogen maal de stroomprijs. Een baan met 1,6 kW aan LED-verlichting kost bij € 0,25 per kWh ongeveer € 0,40 per uur."],
       ["Hoeveel lux heeft een padelbaan nodig?", "Fabrikanten geven op basis van de KNLTB-eisen voor buitenbanen 200 lux recreatief, 300 lux voor nationale competitie en 500 lux internationaal. Binnen liggen de waarden hoger: 300, 500 en 750 lux. Vraag voor uw competitie de actuele eisen na bij de KNLTB."],
       ["Hoeveel armaturen heeft een padelbaan nodig?", "Dat hangt af van het niveau, de hoogte van de palen en het armatuur. Gangbaar is een opstelling met armaturen aan beide lange zijden; wij rekenen het voor uw baan uit."],
       ["Mag de verlichting van een padelbaan 's avonds aan?", "Buiten moet sportverlichting uit tussen 23.00 en 07.00 uur en als er niet gesport wordt. Uw gemeente kan in het omgevingsplan andere tijden vastleggen."],

@@ -2,6 +2,7 @@
 title: "LED-lichtlijn: wanneer kiest u een lichtlijnsysteem?"
 description: "Een LED-lichtlijn geeft doorlopend licht boven gangpaden, productielijnen en schappen. Wanneer past een lichtlijn beter dan losse armaturen of high bays?"
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "magazijn"
 cluster: "vergelijken"
 products: []
@@ -61,6 +62,38 @@ Bij een lichtlijnsysteem loopt vaak een draagprofiel met doorgaande bedrading do
 
 Ook losse lichtlijnen zijn vaak door te koppelen. Of een bepaald armatuur doorverbindbaar is, en hoeveel armaturen er maximaal op één voeding mogen, staat in de specificatie van de fabrikant. Vraag ernaar voordat u de bekabeling plant.
 
+## Soorten lijnverlichting
+
+Met lijnverlichting worden verschillende producten bedoeld. Ze lijken op elkaar, maar zijn voor ander werk gemaakt.
+
+| Soort | Kenmerk | Waar u het gebruikt |
+|---|---|---|
+| Lichtlijnsysteem | Draagprofiel met doorgaande bedrading en losse lichtunits | Magazijn, productie, supermarkt |
+| Losse of koppelbare lichtlijn | Compleet armatuur van 120 of 150 cm, soms door te koppelen | Kleinere hal, winkel, opslag |
+| Pendelende lijn | Slank profiel aan staaldraad, vaak met UGR < 19-optiek | Kantoor, vergadertafel, balie |
+| Inbouwlijn | Profiel dat gelijk ligt met het plafond | Kantoor, gang, ontvangst |
+| Indirecte lichtlijn | Schijnt geheel of deels tegen het plafond | Kantoor en ontvangst, als aanvulling |
+| Ledstrip in profiel | Dunne strip voor sfeer en accent | Balie, meubel, nis; geen hoofdverlichting |
+
+**Indirect licht** maakt een ruimte rustig, omdat u de lichtbron niet ziet. Het kost wel meer lumen: het licht kaatst eerst via het plafond. Een lijn die zowel omlaag als omhoog schijnt, is op kantoor vaak een goede tussenweg. Vraag altijd de UGR-tabel op als er beeldschermen staan.
+
+## Lichtlijn of high bay per hoogte: doorgerekend
+
+We rekenden hetzelfde magazijn van 30 × 20 meter door op vier hoogtes, met 300 lux voor orderpicking:
+
+| Hoogte van de hal | Lichtlijnen van 50 W | High bays van 100 W |
+|---|---|---|
+| 5 m | 48 stuks, 2.400 W, 337 lux | Te laag |
+| 6 m | 48 stuks, 2.400 W, 320 lux | 35 stuks, 3.500 W, 583 lux |
+| 7 m | 48 stuks, 2.400 W, 305 lux | 24 stuks, 2.400 W, 388 lux |
+| 8 m | 54 stuks, 2.700 W, 326 lux | 20 stuks, 2.000 W, 312 lux |
+
+Bij 6 meter is de lichtlijn duidelijk zuiniger, bij 8 meter de high bay. Rond 7 meter verbruiken ze evenveel. Bij 7 en 8 meter komt de gelijkmatigheid van de lichtlijnen op 0,58 en 0,57, net onder de 0,60 uit de norm.
+
+## Oude TL-lichtlijnen vervangen
+
+Heeft u lichtlijnen of montagebalken met T8-buizen, dan staat vervanging door LED-armaturen op de erkende maatregelenlijst: [maatregel GF6 van RVO](https://www.rvo.nl/energiemaatregelen/gf6). Kijk daar wanneer de maatregel voor uw situatie geldt. Voor sommige bestaande draagprofielen bestaan LED-inzetunits. De rail en de bekabeling blijven dan hangen. Noteer daarvoor het merk en type van de rail.
+
 ## Rekenvoorbeeld: magazijn met orderpicking
 
 Een magazijn van 30 × 20 m heeft een open dak op 7 m. Er wordt gepickt, dus de norm vraagt 300 lux. We rekenen met de lumenmethode, zoals de [lichtplan-tool](/lichtplan/) dat doet:
@@ -94,6 +127,14 @@ Twee dingen om op te letten:
 Heeft u een smalle of asymmetrische optiek nodig, of een doorverbindbaar systeem, zet dat dan bij uw aanvraag. Dan hoort u of het leverbaar is.
 
 ## Veelgestelde vragen
+
+### Wat is een lichtlijn?
+
+Een lichtlijn is een lang, smal armatuur, of een rij gekoppelde armaturen, die een doorlopende lijn licht geeft. Bedrijven gebruiken hem boven gangpaden, productielijnen, schappen en bureaus.
+
+### Is lijnverlichting geschikt voor een kantoor?
+
+Ja, als de lichtlijn een optiek heeft met UGR onder 19. Hang de lijn evenwijdig aan de kijkrichting, naast het bureau en niet recht boven het beeldscherm.
 
 ### Vanaf welke hoogte is een lichtlijn zinvol?
 

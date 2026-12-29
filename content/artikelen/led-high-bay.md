@@ -39,6 +39,31 @@ Bij een lage hal bepaalt de onderlinge afstand het aantal, niet de lichtstroom. 
 
 Lager dan ongeveer 5 meter is een high bay meestal niet de beste keuze. Het licht is dan te geconcentreerd en u krijgt felle vlekken onder elk armatuur. Een [lichtlijn](/artikelen/led-lichtlijn/) of een waterdicht armatuur past daar beter. Een overzicht van alle typen staat in [LED-armaturen voor bedrijven](/artikelen/led-armatuur/).
 
+## Wat is een high bay? UFO, lineair en low bay
+
+High bay betekent letterlijk 'hoge hal'. Het is de verzamelnaam voor armaturen die op grote hoogte hangen en hun licht gericht naar beneden sturen. U komt drie vormen tegen:
+
+| Vorm | Hoe ziet het eruit | Past bij |
+|---|---|---|
+| UFO high bay | Rond en plat, met de LED's in een ring of schijf | Open hallen, productie, sporthal, loods |
+| Lineaire high bay | Langwerpig, met een lange lens | Gangpaden tussen stellingen |
+| Low bay | Zelfde bouw met een brede bundel en minder lumen | Hallen van ongeveer 4 tot 6 meter |
+
+De ronde UFO-lamp is het meest verkocht. Hij is compact, hangt aan één haak en is snel te vervangen. Tussen hoge stellingen verliest hij licht aan de bovenkant van de rekken; daar werkt een lineaire uitvoering of een [lichtlijn](/artikelen/led-lichtlijn/) beter.
+
+## Hoeveel meter tussen high bays?
+
+De onderlinge afstand volgt uit de hoogte boven het werkvlak. Bij een smalle bundel houdt u hooguit 1 × die hoogte aan, bij een brede bundel hooguit 1,5 ×.
+
+| Hoogte van de hal | Hoogte boven het werkvlak | Afstand bij smalle bundel | Afstand bij brede bundel |
+|---|---|---|---|
+| 6 m | 4,65 m | max. 4,6 m | max. 6,9 m |
+| 8 m | 6,65 m | max. 6,6 m | max. 9,9 m |
+| 10 m | 8,65 m | max. 8,6 m | max. 12,9 m |
+| 12 m | 10,65 m | max. 10,6 m | max. 15,9 m |
+
+Gerekend met een werkvlak op 0,85 meter en een ophanging van een halve meter. Dit zijn maxima. Voor de gelijkmatigheid is dichter bij elkaar vaak nodig. Tot de wand houdt u ongeveer de helft van de onderlinge afstand aan.
+
 ## Stralingshoek: breed of smal
 
 De bundel bepaalt hoe het licht zich over de vloer verdeelt.
@@ -128,6 +153,14 @@ Kiest u een armatuur zonder dimbare driver, dan kunt u later geen sensoren meer 
 In de [lichtplan-tool](/lichtplan/) vult u de afmetingen, de hoogte en het gebruik van uw hal in. U ziet direct hoeveel high bays nodig zijn, het verbruik en wat de overstap van HPI of SON oplevert.
 
 ## Veelgestelde vragen
+
+### Wat is een LED high bay?
+
+Een LED high bay is een krachtig armatuur voor hallen vanaf ongeveer 5 meter hoog. Hij hangt aan een haak of pendel en stuurt het licht gebundeld naar de vloer. De ronde uitvoering heet ook wel UFO-lamp.
+
+### Wat is het verschil tussen een high bay en een low bay?
+
+De hoogte waarvoor ze bedoeld zijn. Een low bay heeft een brede bundel en past bij ongeveer 4 tot 6 meter. Een high bay geeft meer lumen en bundelt het licht, voor hallen daarboven.
 
 ### Vanaf welke hoogte gebruikt u een high bay?
 
