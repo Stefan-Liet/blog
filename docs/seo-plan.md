@@ -5,7 +5,7 @@ Opgesteld op 29 december 2026. Bronnen: Search Console (13 t/m 26 december), Ahr
 ## Kern
 
 1. **Top 10** is haalbaar voor specifieke zoekopdrachten en de rekenhulpen. Voor brede termen als "bedrijfsverlichting" duurt het langer: daar staan nu alleen webshops, en lampenwijzer.nl heeft nog geen autoriteit (Domain Rating 0).
-2. **2.000 vertoningen per dag** vraagt ongeveer vier keer zoveel als nu (gemiddeld 469 per dag over 22 t/m 26 december). Het plan voegt 49 pagina's toe, in drie golven.
+2. **Het doel is 1 miljoen vertoningen per maand**, ruim 33.000 per dag. Dat is zo'n 70 keer de stand van eind december (gemiddeld 469 per dag over 22 t/m 26 december). De 49 pagina's uit de eerste drie golven brengen ons richting 2.000 per dag: dat is de eerste mijlpaal, niet het eindpunt. Zie "Doel 2".
 3. **Eerst repareren, dan uitbreiden.** Google heeft een deel van de site nog niet opgehaald, en meerdere pagina's concurreren met elkaar op hetzelfde zoekwoord.
 
 ## Waar we nu staan
@@ -33,7 +33,7 @@ Opgesteld op 29 december 2026. Bronnen: Search Console (13 t/m 26 december), Ahr
 | Doel | Meting |
 |---|---|
 | Top 10 voor de prioriteitspagina's | Positie per pagina op het vaste hoofdzoekwoord hieronder |
-| 2.000+ vertoningen per dag | Gemiddelde over 7 dagen |
+| 1 miljoen vertoningen per maand | Som over 28 dagen, met tussenstappen van 60.000 en 300.000 |
 | De vertoningen zijn echt iets waard | Aandeel vertoningen op positie 1 t/m 20, nu 9% |
 
 Stuur niet op de gemiddelde positie van de hele site. Nieuwe pagina's beginnen laag en trekken dat gemiddelde omlaag, ook als het goed gaat. Vertoningen rond positie 70 leveren bovendien vrijwel geen klikken op.
@@ -85,7 +85,47 @@ Met een permanente doorverwijzing (301). Eerst de unieke tekst overnemen en de i
 
 Zonder verwijzingen blijft de top 10 voor concurrerende termen moeilijk. Begin met een redactionele link vanaf de eigen winkels waar dat past. Bied daarna de energiebesparingsplicht-check, de checklist en de lichtplantool aan bij installateurs, brancheverenigingen en vakmedia. Koop geen links.
 
-## Doel 2: naar 2.000+ vertoningen per dag
+## Doel 2: naar 1 miljoen vertoningen per maand
+
+Een pagina krijgt grofweg hoogstens één vertoning per zoekopdracht. Voor 1 miljoen vertoningen moeten we dus zichtbaar zijn bij minstens 1 miljoen zoekopdrachten per maand.
+
+### Hoeveel zoekvraag is er?
+
+Steekproef uit Ahrefs op 29 december 2026: 1.435 Nederlandse zoekwoorden rond verlichting, vooral termen met 90 of meer zoekopdrachten per maand. De indeling is automatisch gemaakt en dus een schatting. Langere, zeldzame zoekopdrachten zitten er niet in.
+
+| Groep | Voorbeelden | Zoekopdrachten p/m |
+|---|---|---:|
+| A. Zakelijk en techniek | led tl armatuur, noodverlichting, ip65, lumen, kantoorverlichting | 164.000 |
+| B. Breed, ook zakelijk bruikbaar | buitenverlichting, bewegingssensor, dimmer, inbouwspots, fittingen, led strip | 293.000 |
+| C. Wonen, merken en winkels | staande lamp, lamp slaapkamer, hue, ikea, kerstverlichting | 347.000 |
+| Niet bruikbaar | wisselkoers "euro tl", Salvador Dalí, hotels en filmhuizen | 276.000 |
+
+Zijn we bij twee derde van de zoekopdrachten zichtbaar, dezelfde aanname als voor de eerste mijlpaal, dan komt dat neer op:
+
+| Bereik | Vertoningen p/m | Per dag |
+|---|---:|---:|
+| Alleen A | ± 110.000 | ± 3.600 |
+| A en B | ± 305.000 | ± 10.000 |
+| A, B en C | ± 535.000 | ± 17.500 |
+
+**Conclusie:** met alleen zakelijke onderwerpen in Nederland is 1 miljoen niet haalbaar. De rest moet komen van langere zoekopdrachten, van Vlaanderen en van een bredere onderwerpkeuze. Hoeveel de eerste twee opleveren, is nog niet gemeten.
+
+### Mijlpalen
+
+| Mijlpaal | Nodig | Omvang, ruwe schatting |
+|---|---|---|
+| 1. 60.000 per maand (2.000 per dag) | Golf 1 t/m 3 | 49 pagina's |
+| 2. 300.000 per maand (10.000 per dag) | Groep A compleet en groep B, met verwijzingen van andere sites | ± 200 extra pagina's |
+| 3. 1.000.000 per maand (33.000 per dag) | Keuze maken: Vlaanderen erbij, groep C erbij, of allebei | Bepalen na mijlpaal 1 |
+
+De omvang gaat uit van ongeveer 1.250 tot 1.500 zoekopdrachten per pagina, zoals bij de 49 geplande pagina's.
+
+- **Eerst groep B.** Kandidaten voor golf 4: buitenverlichting met sensor, bewegingssensor, schemerschakelaar, led dimmer, inbouwspots, bouwlamp, railverlichting, led strip en fittingen E27 en E14. Steeds vanuit een bedrijf bekeken: entree, terrein, winkel of bouwplaats.
+- **Groep C past nu niet bij de site.** De lichtplanmaker rekent met normen voor bedrijfsruimtes. Bezoekers die een slaapkamerlamp zoeken, worden geen lead.
+- **Autoriteit wordt de rem.** Bij groep B staan vooral grote webshops bovenaan. Zonder verwijzingen van andere sites blijven honderden nieuwe pagina's laag staan of buiten de index.
+- **Leads blijven de maat.** Beoordeel elke golf ook op afgeronde lichtplannen, niet alleen op vertoningen.
+
+### Mijlpaal 1: 2.000 vertoningen per dag
 
 2.000 per dag is ongeveer 61.000 per maand.
 
@@ -95,7 +135,7 @@ Zonder verwijzingen blijft de top 10 voor concurrerende termen moeilijk. Begin m
 | 49 nieuwe pagina's | 60.690 |
 | Samen | 91.370 |
 
-Het doel vraagt dus vertoningen bij ongeveer twee derde van deze zoekopdrachten, plus wat er aan langere zoekopdrachten bij komt. Dat is ambitieus maar mogelijk. Twee kanttekeningen:
+Deze mijlpaal vraagt dus vertoningen bij ongeveer twee derde van deze zoekopdrachten, plus wat er aan langere zoekopdrachten bij komt. Dat is ambitieus maar mogelijk. Twee kanttekeningen:
 
 - **De vier IP-pagina's zijn samen goed voor 18.150 zoekopdrachten.** Ze passen bij de site, maar een deel van de zoekers bedoelt een stopcontact of telefoon. Verwacht hier veel vertoningen en minder klanten.
 - **Zoekvolumes zijn schattingen.** Ahrefs en OpenSEO lopen soms flink uiteen: "tl vervangen door led" is 200 bij de een en 90 bij de ander.
@@ -123,7 +163,7 @@ Het doel vraagt dus vertoningen bij ongeveer twee derde van deze zoekopdrachten,
 
 Volume is de som van de meegetelde zoekwoorden, meestal uit Ahrefs en voor enkele termen uit OpenSEO.
 
-#### Golf 1
+#### Golf 1 (live sinds 29 december 2026)
 
 | Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
 |---|---|---|---:|
@@ -313,11 +353,12 @@ Google kan titels en beschrijvingen zelf aanpassen in de zoekresultaten. Dat is 
 
 | Stap | Inhoud | Door naar de volgende stap als |
 |---|---|---|
-| 1. Basis | Metadata, samenvoegen, structured data, sitemap, interne links | De build en de metadatacontrole slagen |
-| 2. Prioriteitspagina's | Besparingscalculator uitbreiden, daarna de overige pagina's uit doel 1 | De pagina's live staan |
-| 3. Golf 1 | 13 pagina's, waaronder twee rekenhulpen | Minstens 80% is geïndexeerd |
+| 1. Basis (live) | Metadata, samenvoegen, structured data, sitemap, interne links | De build en de metadatacontrole slagen |
+| 2. Prioriteitspagina's (live) | Besparingscalculator uitbreiden, daarna de overige pagina's uit doel 1 | De pagina's live staan |
+| 3. Golf 1 (live) | 13 pagina's, waaronder twee rekenhulpen | Minstens 80% is geïndexeerd |
 | 4. Golf 2 | 16 pagina's, met noodverlichting als nieuw onderwerp | Minstens 80% is geïndexeerd |
-| 5. Golf 3 | 20 pagina's | Meten en bijsturen |
+| 5. Golf 3 | 20 pagina's | Mijlpaal 1 is gehaald: 60.000 vertoningen per maand |
+| 6. Golf 4 en verder | Groep B, in golven van 15 tot 20 pagina's | Minstens 80% is geïndexeerd en het aantal lichtplannen groeit mee |
 
 Controleer wekelijks de indexatie, de posities van de prioriteitspagina's en de vertoningen per dag. Staat een prioriteitspagina na acht weken nog buiten de top 30, dan bekijken we opnieuw of het zoekwoord en het type pagina kloppen.
 
