@@ -59,7 +59,7 @@ Een wanddimmer is prima voor één groep lampen: een vergaderruimte, een bar of 
 | Koppelen met sensor of daglicht | Beperkt | Ja |
 | Past bij | Horeca, vergaderruimte, kleine winkel | Kantoor, school, hal |
 
-LED-panelen en high bays dimt u bijna nooit met een gewone wanddimmer. Kijk eerst welke [LED-driver](/kennisbank/led-driver/) erin zit. Alles over sensoren en DALI leest u bij [lichtregeling](/kennisbank/lichtregeling/).
+LED-panelen en high bays dimt u bijna nooit met een gewone wanddimmer. Kijk eerst welke [LED-driver](/kennisbank/led-driver/) erin zit. Dimmen via een app kan met slimme lampen, zie [slimme kantoorverlichting](/artikelen/slimme-kantoorverlichting/). Alles over sensoren en DALI leest u bij [lichtregeling](/kennisbank/lichtregeling/).
 
 ## Een dimmer aansluiten
 

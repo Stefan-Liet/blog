@@ -13,7 +13,7 @@ import { clusterBySlug, clusters } from "@/lib/site";
 const CLUSTER_PRODUCTS: Record<string, string[]> = {
   "overstappen-op-led": ["led-tl-t8", "led-tl-t5", "led-pl-c", "led-pl-s", "led-pl-l"],
   toepassingen: ["led-tl-t8", "led-tl-t5", "gu10-spots"],
-  vergelijken: ["led-tl-t8", "led-tl-t5", "led-pl-c", "led-pl-s", "led-pl-l", "gu10-spots"],
+  vergelijken: ["led-tl-t8", "led-tl-t5", "led-pl-c", "led-pl-s", "led-pl-l", "gu10-spots", "slimme-led-lampen"],
   "energie-besparen": ["led-tl-t8", "led-tl-t5", "led-pl-l"],
 };
 

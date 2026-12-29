@@ -213,7 +213,7 @@ Uitgangspunt sinds 29 december 2026: eerst de diepte in op binnenverlichting. Al
 | `/kennisbank/dali/` | dali dimmer, dali driver | 500 |
 | `/artikelen/loodsverlichting/` | loods verlichting, led verlichting voor loods | 650 |
 | `/artikelen/industriele-verlichting/` | industriele verlichting, industriele led verlichting | 400 |
-| `/artikelen/slimme-kantoorverlichting/` | slimme kantoorverlichting, slimme verlichting kantoor | 410 |
+| `/artikelen/slimme-kantoorverlichting/` (live, met `/producten/slimme-led-lampen/`) | slimme kantoorverlichting, slimme verlichting kantoor | 410 |
 | `/artikelen/high-bay-100w-150w-200w/` | led high bay 200w, 100w en 150w | 450 |
 | `/artikelen/led-paneel-60x120/` | led paneel 60x120 | 350 |
 | `/kennisbank/g9-fitting/` | g9 fitting, fitting g9 | 1.400 |

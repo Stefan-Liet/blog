@@ -117,7 +117,7 @@ export default async function ArticlePage({ params }: Params) {
           {top.length > 0 && (
             <div className="inline-products" aria-label="Aanbevolen producten">
               <p className="inline-products__head">
-                Meteen bestellen? Dit zijn de zuinigste vervangers op voorraad.
+                {a.products[0] === "slimme-led-lampen" ? "Meteen bestellen? Slimme lampen van Lighto op voorraad." : "Meteen bestellen? Dit zijn de zuinigste vervangers op voorraad."}
               </p>
               <div className="pgrid pgrid--inline">
                 {top.map((p) => <ProductCard key={p.sku} product={p} compact />)}
@@ -187,7 +187,7 @@ export default async function ArticlePage({ params }: Params) {
           <div className="wrap">
             <div className="section__head">
               <h2 id="producten">Passende producten</h2>
-              <p>Lighto is het eigen merk van {site.owner}. Prijzen excl. btw, omgerekend van gloeilampgoedkoop.nl op {formatDate(productsFetchedAt)}.</p>
+              <p>Lighto is het eigen merk van {site.owner}. Prijzen excl. btw, omgerekend van gloeilampgoedkoop.nl op {formatDate(groups[0]?.fetchedAt ?? productsFetchedAt)}.</p>
             </div>
             {groups.map((g) => (
               <div key={g.slug} className="pgroup">

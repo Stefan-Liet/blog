@@ -12,6 +12,8 @@ export const GROUPS = [
   { slug: "led-pl-s", category: "led-pl/led-pl-s-lampen", title: "LED PL-S-lampen" },
   { slug: "led-pl-l", category: "led-pl/led-pl-l-lampen", title: "LED PL-L-lampen" },
   { slug: "gu10-spots", category: "led/gu10-spots", title: "LED GU10-spots" },
+  // Alleen losse lampen van het eigen merk; de productpagina's noemen ze dimbaar via de app.
+  { slug: "slimme-led-lampen", category: "smart", title: "Slimme LED-lampen", only: /^Lighto \| Slimme LED(?!.*\d+ stuks)/i, dimmable: true },
 ];
 
 const QUERY = (cat, page) => `{
@@ -67,9 +69,9 @@ function parse(item) {
     watt: num(/(?:^|\|)\s*(\d+(?:[.,]\d+)?)\s*W\b/i, all),
     lumen: num(/(\d+(?:[.,]\d+)?)\s*(?:lm|lumen)\b/i, all),
     length: num(/(\d+(?:[.,]\d+)?)\s*cm\b/i, all),
-    colour: parts.find((p) => /^(8|9)\d\d\b|\d{4}K/.test(p)) ?? null,
+    colour: parts.find((p) => /^(8|9)\d\d\b(?!\s*(?:lm|lumen))|\d{4}K/.test(p)) ?? null,
     kelvin: kelvinOf(all),
-    fitting: parts.find((p) => /^(T5|T8|G23|2G7|G24[dq]-\d|GX24[dq]-\d|2G11|GU10)/i.test(p))?.replace(/ Fitting$/i, "") ?? null,
+    fitting: parts.find((p) => /^(T5|T8|G23|2G7|G24[dq]-\d|GX24[dq]-\d|2G11|GU10|E27|E14)/i.test(p))?.replace(/ Fitting$/i, "") ?? null,
     driver: parts.find((p) => /^(EM|HF|Mains)/i.test(p)) ?? null,
     dimmable: /\bdimbaar\b/i.test(all),
     replaces: (parts.find((p) => /^vervangt/i.test(p)) || null),
@@ -80,11 +82,18 @@ function parse(item) {
   };
 }
 
-const out = { source: SHOP, fetchedAt: new Date().toISOString().slice(0, 10), groups: [] };
+// Met een groep als argument wordt alleen die groep ververst: node scripts/sync-products.mjs slimme-led-lampen
+const old = JSON.parse(fs.readFileSync(new URL("../content/products.json", import.meta.url), "utf8"));
+const out = { source: SHOP, fetchedAt: process.argv[2] ? old.fetchedAt : new Date().toISOString().slice(0, 10), groups: [] };
 for (const g of GROUPS) {
-  const items = (await fetchCategory(g.category)).map(parse);
+  if (process.argv[2] && process.argv[2] !== g.slug) {
+    out.groups.push(old.groups.find((o) => o.slug === g.slug));
+    continue;
+  }
+  const { only, dimmable, ...group } = g;
+  const items = (await fetchCategory(g.category)).filter((i) => !only || only.test(i.name)).map(parse).map((p) => (dimmable ? { ...p, dimmable } : p));
   console.log(`${g.slug}: ${items.length} producten`);
-  out.groups.push({ ...g, products: items });
+  out.groups.push({ ...group, fetchedAt: new Date().toISOString().slice(0, 10), products: items });
 }
 fs.writeFileSync(new URL("../content/products.json", import.meta.url), JSON.stringify(out, null, 2));
 console.log("Geschreven: content/products.json");

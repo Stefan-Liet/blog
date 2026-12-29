@@ -24,6 +24,6 @@ In hallen en magazijnen levert regeling vaak de grootste extra besparing op. Een
 
 Valt uw locatie onder de [energiebesparingsplicht](/energiebesparingsplicht/), dan is een regeling een [erkende maatregel](/kennisbank/erkende-maatregelen/): GF1, "pas een regeling toe op de verlichting, zodat deze buiten gebruikstijden niet onnodig brandt". Volgens RVO (gecontroleerd augustus 2026) is die altijd zelfstandig uitvoerbaar, zonder voorwaarde voor branduren of terugverdientijd. RVO noemt als voorbeelden aanwezigheidsdetectie, tijdgestuurde regeling en centraal uit met veegschakeling.
 
-Welke sensor waar past, leest u in [verlichting met bewegingssensor](/artikelen/verlichting-met-bewegingssensor/). Voor hallen staat meer in [LED high bay](/artikelen/led-high-bay/), voor een enkele groep lampen in [LED-dimmer kiezen](/artikelen/led-dimmer/).
+Wat dat in een kantoor oplevert, leest u in [slimme kantoorverlichting](/artikelen/slimme-kantoorverlichting/). Welke sensor waar past, leest u in [verlichting met bewegingssensor](/artikelen/verlichting-met-bewegingssensor/). Voor hallen staat meer in [LED high bay](/artikelen/led-high-bay/), voor een enkele groep lampen in [LED-dimmer kiezen](/artikelen/led-dimmer/).
 
 Regeling werkt het best als het aantal armaturen klopt. Begin daarom met [een lichtplan voor uw ruimte](/lichtplan/).

@@ -185,6 +185,10 @@
   "/producten/gu10-spots/": {
     "title": "GU10 LED-spots vergelijken op lumen, watt en prijs"
   },
+  "/producten/slimme-led-lampen/": {
+    "title": "Slimme LED-lampen van Lighto met Matter vergelijken",
+    "description": "Slimme LED-lampen van Lighto met E27, E14 en GU10 naast elkaar: lumen, watt, lichtkleur en prijs excl. btw. Dimbaar via de app, met Matter via wifi."
+  },
   "/onderwerpen/overstappen-op-led/": {
     "title": "Overstappen op LED: gidsen voor TL, PL en halogeen"
   },

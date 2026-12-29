@@ -32,6 +32,7 @@ Een andere waarde nodig? Gebruik de rekenhulp [lumen naar watt](/calculators/lum
 
 - **Lichtkleur.** 2700 of [3000 K](/kennisbank/3000-kelvin/) voor sfeer, [4000 K](/kennisbank/4000-kelvin/) voor werk.
 - **Dimmen.** Kies een lamp waar 'dimbaar' op staat en een [LED-dimmer](/artikelen/led-dimmer/) die erbij past.
+- **Bediening.** [Slimme LED-lampen](/producten/slimme-led-lampen/) dimt u via een app, zonder dimmer in de muur.
 - **Ruimte.** Een LED-lamp van hoog vermogen kan groter zijn dan de oude gloeilamp. Meet de kap.
 - **Warmte.** In een kleine gesloten kap wordt een LED-lamp warm en gaat hij korter mee. Kijk of de lamp daarvoor geschikt is.
 

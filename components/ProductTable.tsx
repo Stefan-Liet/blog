@@ -5,6 +5,7 @@ const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" 
 const n = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
 
 export function ProductTable({ products, caption }: { products: Product[]; caption?: string }) {
+  const replaces = products.some((p) => p.replaces);
   return (
     <div className="ptable-wrap">
       <table className="ptable">
@@ -15,7 +16,7 @@ export function ProductTable({ products, caption }: { products: Product[]; capti
             <th scope="col">Lichtstroom</th>
             <th scope="col">lm per W</th>
             <th scope="col">Lichtkleur</th>
-            <th scope="col">Vervangt</th>
+            {replaces && <th scope="col">Vervangt</th>}
             <th scope="col">Prijs</th>
             <th scope="col"><span className="sr-only">Link</span></th>
           </tr>
@@ -29,7 +30,7 @@ export function ProductTable({ products, caption }: { products: Product[]; capti
                   <div>
                     <p className="ptable__name">{p.brand} {[p.fitting, p.length ? `${p.length} cm` : null].filter(Boolean).join(" ")}</p>
                     <p className="ptable__sub">
-                      {[p.driver, p.dimmable ? "dimbaar" : null, `art. ${p.sku}`].filter(Boolean).join(", ")}
+                      {[/^Slimme/.test(p.specs[0] ?? "") ? p.specs[2] : null, p.driver, p.dimmable ? "dimbaar" : null, `art. ${p.sku}`].filter(Boolean).join(", ")}
                     </p>
                   </div>
                 </div>
@@ -38,7 +39,7 @@ export function ProductTable({ products, caption }: { products: Product[]; capti
               <td>{p.lumen != null ? `${n.format(p.lumen)} lm` : "onbekend"}</td>
               <td className="ptable__eff">{efficacy(p) ?? "onbekend"}</td>
               <td>{p.colour ?? "onbekend"}</td>
-              <td>{p.replaces?.replace(/^vervangt\s*/i, "") ?? "onbekend"}</td>
+              {replaces && <td>{p.replaces?.replace(/^vervangt\s*/i, "") ?? "onbekend"}</td>}
               <td>
                 {p.price != null ? eur.format(exVat(p.price)!) : "op aanvraag"}
                 {!p.inStock && <span className="ptable__stock">niet op voorraad</span>}

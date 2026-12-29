@@ -30,6 +30,8 @@ De vermogens komen uit onze [lichtplanmaker](/lichtplan/). Of u de helft haalt, 
 | Hoogfrequent (radar) | Meet beweging met radiogolven | Toilet met hokjes, trappenhuis | Dunne wanden: hij kan beweging in de ruimte ernaast zien |
 | Aanwezigheidsmelder | Ziet ook kleine bewegingen | Kantoor, vergaderruimte, klaslokaal | Hoge hal, tenzij hij daarvoor gemaakt is |
 
+Wilt u sensoren, daglicht en dimmen combineren? Lees dan [slimme kantoorverlichting](/artikelen/slimme-kantoorverlichting/).
+
 Een gewone bewegingssensor boven een bureau is een bekende ergernis: het licht gaat uit terwijl u zit te typen. Kies daar altijd een aanwezigheidsmelder.
 
 ## Los, ingebouwd of per groep?

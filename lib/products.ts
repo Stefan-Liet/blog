@@ -24,6 +24,8 @@ export type Group = {
   slug: string;
   category: string;
   title: string;
+  /** Eigen peildatum als alleen deze groep is ververst. */
+  fetchedAt?: string;
   products: Product[];
 };
 
@@ -52,6 +54,10 @@ export const GROUP_INFO: Record<string, { intro: string; article?: { slug: strin
   "gu10-spots": {
     intro: "LED-spots met GU10-fitting voor inbouwspots in winkels, horeca en kantoren. In de tabel staan de spots waarvan de lichtstroom bekend is.",
     article: { slug: "led-inbouwspots", title: "LED-inbouwspots voor bedrijven: hoeveel en welke?" },
+  },
+  "slimme-led-lampen": {
+    intro: "Slimme lampen van Lighto met E27-, E14- en GU10-fitting, dimbaar en instelbaar via een app. Ze werken via wifi met Matter; u heeft een Matter-controller nodig, zoals een slimme speaker of hub.",
+    article: { slug: "slimme-kantoorverlichting", title: "Slimme kantoorverlichting: wat loont en wat niet?" },
   },
 };
 

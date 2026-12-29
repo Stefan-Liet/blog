@@ -88,6 +88,7 @@ const PAGE_LINKS: { phrases: string[]; href: string }[] = [
   { phrases: ["led-panelen", "led-paneel"], href: "/artikelen/led-paneel/" },
   { phrases: ["led-inbouwspots", "inbouwspots", "inbouwspot"], href: "/artikelen/led-inbouwspots/" },
   { phrases: ["railverlichting"], href: "/artikelen/railverlichting/" },
+  { phrases: ["slimme kantoorverlichting", "slimme verlichting", "slimme lampen"], href: "/artikelen/slimme-kantoorverlichting/" },
   { phrases: ["led-dimmer"], href: "/artikelen/led-dimmer/" },
   { phrases: ["halogeenlampen", "halogeenspots", "halogeen"], href: "/artikelen/halogeen-vervangen-door-led/" },
   { phrases: ["waterdichte armaturen", "waterdicht armatuur", "waterdicht led-armatuur", "waterdichte led-armaturen"], href: "/artikelen/waterdicht-tl-armatuur/" },
