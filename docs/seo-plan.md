@@ -60,7 +60,7 @@ Stuur niet op de gemiddelde positie van de hele site. Nieuwe pagina's beginnen l
 | `/artikelen/tl-vervangen-door-led/` | tl vervangen door led | Redelijk | Stappen met schema per type, ombouwen, dubbele buis en zonder starter erin verwerken |
 | `/lichtplan/kantoor/` | kantoorverlichting | Redelijk | Uitbreiden met armatuurkeuze en voorbeeldplan |
 | `/artikelen/werkplaatsverlichting/` | werkplaatsverlichting | Redelijk | `/lichtplan/werkplaats/` gaat over berekenen, dit artikel over kiezen |
-| `/artikelen/led-paneel-60x60/` | led paneel 60x60 | Redelijk | Vergelijkingstabel met echte producten |
+| `/artikelen/led-paneel-60x60/` | led paneel 60x60 | Redelijk | Vergelijkingstabel met echte producten, zodra panelen met prijs in het assortiment staan |
 | `/energiebesparingsplicht/` | energiebesparingsplicht verlichting | Redelijk | Op verlichting richten. De brede term is van RVO, IPLO en brancheverenigingen |
 | `/artikelen/led-tl-buis/` | led tl buis | Lange termijn | Hoofdpagina van alle TL-artikelen |
 | `/artikelen/bedrijfsverlichting/` | bedrijfsverlichting | Lange termijn | Hoofdpagina van alle sectoren |
@@ -218,6 +218,13 @@ Google kan titels en beschrijvingen zelf aanpassen in de zoekresultaten. Dat is 
 - De achtervoeging "| Lampenwijzer" wordt niet langer automatisch aan elke titel geplakt.
 - Structured data toevoegen: `WebApplication` voor de calculators en kruimelpad voor artikelen, begrippen en producten.
 - `lastmod` in de sitemap voor alle pagina's, niet alleen artikelen.
+
+### AI-assistenten (ChatGPT, Claude, Perplexity, Gemini)
+
+- `robots.txt` laat alle crawlers toe, ook die van AI-assistenten.
+- `/llms.txt` wordt bij elke build opgebouwd uit de inhoud en zet de lichtplanmaker bovenaan: voor wie, kosten, invoer, uitkomst en grenzen.
+- `/lichtplan/` beschrijft de tool in korte feiten en met doorgerekende voorbeelden, zodat een assistent er een antwoord op kan baseren en ernaar kan verwijzen.
+- Of een assistent ook echt doorverwijst, is niet te sturen. Meet het via verwijzend verkeer van onder meer chatgpt.com en perplexity.ai.
 
 ### Nieuwe titels en beschrijvingen voor bestaande pagina's
 

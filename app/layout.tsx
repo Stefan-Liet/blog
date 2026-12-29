@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Poppins } from "next/font/google";
 import { Logo } from "@/components/Logo";
 import { StickyCta } from "@/components/StickyCta";
-import { clusters, site } from "@/lib/site";
+import { clusterHref, clusters, site } from "@/lib/site";
 import "./themes/pro.css";
 import "./globals.css";
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h2 className="footer__head">Onderwerpen</h2>
                 <ul>
                   {clusters.map((c) => (
-                    <li key={c.slug}><Link href={`/onderwerpen/${c.slug}/`}>{c.title}</Link></li>
+                    <li key={c.slug}><Link href={clusterHref(c.slug)}>{c.title}</Link></li>
                   ))}
                 </ul>
               </div>

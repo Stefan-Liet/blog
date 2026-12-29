@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle } from "@/lib/content";
-import { autoLink, getTerm, getTerms } from "@/lib/glossary";
+import { autoLink, getTerm, getTerms, termLinksFor } from "@/lib/glossary";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -14,16 +15,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = getTerm((await params).slug);
   if (!t) return {};
-  const title = `${t.term}: wat is het?`;
-  return { title, description: t.short, alternates: { canonical: `/kennisbank/${t.slug}/` }, openGraph: { title, description: t.short } };
+  return pageMeta(`/kennisbank/${t.slug}/`, { title: `${t.term}: wat is het?`, description: t.short });
 }
 
 export default async function TermPage({ params }: Params) {
   const t = getTerm((await params).slug);
   if (!t) notFound();
   const self = `/kennisbank/${t.slug}/`;
-  const related = t.related.map(getTerm).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const related = termLinksFor(t.related);
   const articles = t.articles.map(getArticle).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const crumbLd = { "@context": "https://schema.org", ...breadcrumbLd([["Kennisbank", "/kennisbank/"], [t.term, self]]) };
   const ld = {
     "@context": "https://schema.org",
     "@type": "DefinedTerm",
@@ -36,6 +37,7 @@ export default async function TermPage({ params }: Params) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <header className="article-head">
         <div className="wrap">
           <ol className="crumbs">
@@ -64,7 +66,7 @@ export default async function TermPage({ params }: Params) {
             <div className="aside aside--terms">
               <h2>Gerelateerde begrippen</h2>
               <ul className="kb__side">
-                {related.map((r) => <li key={r.slug}><Link href={`/kennisbank/${r.slug}/`}>{r.term}</Link></li>)}
+                {related.map((r) => <li key={r.slug}><Link href={r.href}>{r.term}</Link></li>)}
               </ul>
               <Link className="aside__link" href="/kennisbank/">Alle begrippen</Link>
             </div>

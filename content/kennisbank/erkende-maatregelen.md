@@ -7,7 +7,7 @@ articles: ["led-buis-of-nieuw-armatuur", "tl-vervangen-door-led"]
 group: "Normen, kosten en regels"
 ---
 
-De **erkende maatregelenlijst** (EML) is een lijst van energiebesparende maatregelen die zich binnen vijf jaar terugverdienen. Valt uw locatie onder de [energiebesparingsplicht](/kennisbank/energiebesparingsplicht/), dan voert u elke maatregel uit die op u van toepassing is. Een voorbeeld: TL8-buizen vervangen door ledbuizen bij meer dan 1.600 branduren per jaar.
+De **erkende maatregelenlijst** (EML) is een lijst van energiebesparende maatregelen die zich binnen vijf jaar terugverdienen. Valt uw locatie onder de [energiebesparingsplicht](/energiebesparingsplicht/), dan voert u elke maatregel uit die op u van toepassing is. Een voorbeeld: TL8-buizen vervangen door ledbuizen bij meer dan 1.600 branduren per jaar.
 
 ## Hoe de lijst werkt
 

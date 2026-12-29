@@ -1,0 +1,274 @@
+{
+  "/": {
+    "title": "Zakelijke verlichting: advies en lichtplan | Lampenwijzer",
+    "description": "Praktisch verlichtingsadvies voor bedrijven. Maak gratis een lichtplan, bereken uw besparing met LED en lees welke lamp bij uw ruimte past."
+  },
+  "/calculators/led-besparing/": {
+    "title": "LED-besparing berekenen: gratis calculator | Lampenwijzer",
+    "description": "Bereken wat uw bedrijf per jaar bespaart met LED. Vul aantal lampen, wattage, branduren en stroomprijs in en zie direct het verschil in kWh en euro’s."
+  },
+  "/lichtplan/": {
+    "title": "Lichtplan maken voor uw bedrijf: gratis en online",
+    "description": "Maak gratis online een lichtplan voor uw bedrijfspand. Upload de plattegrond en zie hoeveel armaturen u nodig heeft volgens NEN-EN 12464-1."
+  },
+  "/tl-naar-led/": {
+    "title": "TL naar LED: keuzehulp voor buis, ombouw of armatuur",
+    "description": "Welke LED-buis past in uw TL-armatuur, of is een nieuw armatuur slimmer? Vul uw situatie in en vergelijk de besparing en de terugverdientijd."
+  },
+  "/energiebesparingsplicht/": {
+    "title": "Energiebesparingsplicht 2027: check uw verlichting",
+    "description": "Valt uw bedrijf onder de energiebesparingsplicht? Doe de check, zie welke maatregelen voor verlichting gelden en wat er in 2027 verandert."
+  },
+  "/whitepaper/": {
+    "title": "Checklist energiebesparingsplicht 2027 (gratis pdf)",
+    "description": "Gratis checklist voor ondernemers en facility managers: valt u onder de energiebesparingsplicht en wat meldt u vóór 1 december 2027 over verlichting?"
+  },
+  "/lichtplan/kantoor/": {
+    "title": "Kantoorverlichting: 500 lux en UGR 19 in uw lichtplan",
+    "description": "Kantoorverlichting volgens de norm: 500 lux op het bureau, UGR 19 en Ra 80. Bereken gratis hoeveel LED-panelen u nodig heeft, met verbruik."
+  },
+  "/lichtplan/magazijn/": {
+    "title": "Magazijnverlichting: lux, armaturen en lichtplan",
+    "description": "Magazijnverlichting met LED: 150 lux in gangpaden, 300 lux bij orderpicking. Bereken gratis het aantal highbays, het verbruik en de terugverdientijd."
+  },
+  "/lichtplan/bedrijfshal/": {
+    "title": "LED-verlichting bedrijfshal: bereken uw lichtplan",
+    "description": "LED-verlichting voor uw bedrijfshal: 300 lux algemeen, 500 lux bij montage. Bereken gratis hoeveel highbays u nodig heeft en wat de overstap oplevert."
+  },
+  "/lichtplan/werkplaats/": {
+    "title": "Verlichting werkplaats berekenen: gratis lichtplan"
+  },
+  "/lichtplan/school/": {
+    "title": "Schoolverlichting: lichtplan voor het klaslokaal",
+    "description": "Schoolverlichting met LED: 300 tot 500 lux, UGR 19 en goed licht op het bord. Bereken gratis hoeveel armaturen een lokaal nodig heeft."
+  },
+  "/lichtplan/winkel/": {
+    "title": "Winkelverlichting: lux, kleurweergave en lichtplan",
+    "description": "Winkelverlichting met LED: 300 lux algemeen, 500 lux bij de kassa en Ra 80 of hoger. Bereken gratis de basisverlichting en uw besparing."
+  },
+  "/lichtplan/parkeergarage/": {
+    "title": "Verlichting parkeergarage: LED, lux en sensoren",
+    "description": "Verlichting voor parkeergarage of laaddock: 75 lux op rijbanen en vakken, meer bij in- en uitritten. Bereken gratis het aantal LED-armaturen."
+  },
+  "/lichtplan/horeca/": {
+    "title": "Horecaverlichting: licht voor keuken, zaal en bar",
+    "description": "Horecaverlichting: 500 lux in de keuken en sfeer in het restaurant. Bereken gratis hoeveel LED-armaturen uw keuken nodig heeft, met verbruik."
+  },
+  "/lichtplan/showroom/": {
+    "title": "Showroomverlichting: basislicht en accenten plannen",
+    "description": "Showroomverlichting: 300 lux algemeen, accentlicht op producten en goede kleurweergave. Bereken gratis hoeveel LED-armaturen u nodig heeft."
+  },
+  "/lichtplan/terrein/": {
+    "title": "Terreinverlichting: lux, regels en plan op maat",
+    "description": "Terreinverlichting voor bedrijfsterrein, parkeerplaats of laadperron: de lichtniveaus uit EN 12464-2, regels voor lichthinder en een plan op maat."
+  },
+  "/lichtplan/gevel/": {
+    "title": "Gevelverlichting bedrijfspand: regels en lichtplan",
+    "description": "Gevelverlichting voor uw bedrijfspand: de grenswaarden voor lichthinder, wat de wet zegt en hoe u de gevel mooi en zonder overlast verlicht."
+  },
+  "/lichtplan/sportveld/": {
+    "title": "Sportveldverlichting: lux voor voetbal en tennis",
+    "description": "LED-sportveldverlichting: welke lux KNVB en KNLTB vragen, de klassen uit EN 12193 en de regels rond 23.00 uur. Met een plan op maat."
+  },
+  "/lichtplan/padel/": {
+    "title": "Padelbaanverlichting: hoeveel lux en welke armaturen?"
+  },
+  "/lichtplan/stal/": {
+    "title": "Stalverlichting: eisen en LED voor vee en pluimvee",
+    "description": "LED-stalverlichting: wat de wet vraagt voor varkens, pluimvee en kalkoenen, het advies voor melkvee en een plan op maat met offerte."
+  },
+  "/kennisbank/": {
+    "title": "Kennisbank verlichting: van lux en lumen tot UGR",
+    "description": "Begrippen over bedrijfsverlichting kort uitgelegd: lumen, lux, UGR, kleurweergave, IP-waarde en branduren, met de getallen die u nodig heeft."
+  },
+  "/kennisbank/benuttingsfactor/": {
+    "title": "Benuttingsfactor: betekenis en waarden bij verlichting"
+  },
+  "/kennisbank/branduren/": {
+    "title": "Branduren van verlichting: betekenis en berekening"
+  },
+  "/kennisbank/eia/": {
+    "title": "EIA voor LED-verlichting: zo werkt de aftrek"
+  },
+  "/kennisbank/erkende-maatregelen/": {
+    "title": "Erkende maatregelenlijst (EML) voor verlichting",
+    "description": "De erkende maatregelenlijst (EML) noemt maatregelen die zich binnen 5 jaar terugverdienen, zoals TL8 naar LED bij meer dan 1.600 branduren."
+  },
+  "/kennisbank/flikkering/": {
+    "title": "Flikkering van LED: oorzaken, risico’s en oplossing",
+    "description": "Flikkering is het snel wisselen van de lichtsterkte, vaak door een slechte driver. Lees wat de risico’s zijn en hoe u flikkerend licht voorkomt."
+  },
+  "/kennisbank/gelijkmatigheid/": {
+    "title": "Gelijkmatigheid (U0) van verlichting uitgelegd"
+  },
+  "/kennisbank/ik-waarde/": {
+    "title": "IK-waarde: betekenis en tabel voor slagvastheid"
+  },
+  "/kennisbank/ip-waarde/": {
+    "title": "IP-waarde: betekenis en tabel van IP20 tot IP68"
+  },
+  "/kennisbank/kleurtemperatuur/": {
+    "title": "Lichtkleur in kelvin: van 2700K tot 6500K"
+  },
+  "/kennisbank/kleurweergave/": {
+    "title": "Ra-waarde en CRI: kleurweergave van verlichting"
+  },
+  "/kennisbank/led-driver/": {
+    "title": "LED-driver: wat is het en welke heeft u nodig?",
+    "description": "Een LED-driver zet 230 V om in de stroom die de LED’s nodig hebben. Hij bepaalt mede de levensduur, de flikkering en of een armatuur dimbaar is."
+  },
+  "/kennisbank/levensduur-led/": {
+    "title": "Levensduur van LED: L70, L80 en B10 uitgelegd"
+  },
+  "/kennisbank/lichtregeling/": {
+    "title": "Lichtregeling: sensoren, daglicht en DALI vergeleken",
+    "description": "Lichtregeling schakelt of dimt verlichting automatisch met sensoren, tijdschakeling of DALI. Lees welke regeling past en wat u ermee bespaart."
+  },
+  "/kennisbank/lichtrendement/": {
+    "title": "Lichtrendement: betekenis en formule in lm/W"
+  },
+  "/kennisbank/lumen/": {
+    "title": "Wat is lumen? Betekenis en waarden per lamp"
+  },
+  "/kennisbank/lumenmethode/": {
+    "title": "Lumenmethode: formule en stappen in het kort"
+  },
+  "/kennisbank/lux/": {
+    "title": "Wat is lux? Betekenis en waarden per werkplek"
+  },
+  "/kennisbank/onderhoudsfactor/": {
+    "title": "Onderhoudsfactor verlichting: waarden en formule"
+  },
+  "/kennisbank/reflectiefactor/": {
+    "title": "Reflectiefactor van plafond, wand en vloer"
+  },
+  "/kennisbank/ruimte-index/": {
+    "title": "Ruimte-index berekenen: formule en voorbeeld"
+  },
+  "/kennisbank/stralingshoek/": {
+    "title": "Stralingshoek van LED: welke hoek kiest u?"
+  },
+  "/kennisbank/voorschakelapparaat/": {
+    "title": "Voorschakelapparaat: EM of HF herkennen bij TL"
+  },
+  "/kennisbank/werkvlak/": {
+    "title": "Werkvlak: op welke hoogte meet u de lux?"
+  },
+  "/over/": {
+    "title": "Over Lampenwijzer: wie we zijn en hoe we werken",
+    "description": "Lampenwijzer geeft zakelijk verlichtingsadvies en is een initiatief van Lampgoedkoop Pro. Lees hoe we werken en omgaan met producten en links."
+  },
+  "/privacy/": {
+    "title": "Privacyverklaring | Lampenwijzer",
+    "description": "Lees hoe Lampenwijzer en Lampgoedkoop Pro omgaan met uw gegevens, onder meer bij de lichtplantool, de offerteaanvraag en de checklist."
+  },
+  "/producten/": {
+    "title": "LED-lampen vergelijken: TL, PL en GU10-spots",
+    "description": "Vergelijk LED TL-buizen, PL-lampen en GU10-spots op vermogen, lichtstroom, lumen per watt en prijs. Zo kiest u de juiste vervanger voor uw bedrijf."
+  },
+  "/producten/led-tl-t8/": {
+    "title": "LED TL T8 vergelijken: 60 en 120 cm op lm/W en prijs"
+  },
+  "/producten/led-tl-t5/": {
+    "title": "LED TL T5 vergelijken: G5-buizen op watt en lumen",
+    "description": "Vergelijk LED-vervangers voor T5-buizen met G5-fitting. Er zijn buizen voor netspanning en voor HF: zie per product welke bij u past."
+  },
+  "/producten/led-pl-c/": {
+    "title": "LED PL-C vergelijken: G24d-lampen op watt en lumen"
+  },
+  "/producten/led-pl-s/": {
+    "title": "LED PL-S vergelijken: G23-lampen op watt en lumen"
+  },
+  "/producten/led-pl-l/": {
+    "title": "LED PL-L vergelijken: 2G11-lampen op watt en lumen"
+  },
+  "/producten/gu10-spots/": {
+    "title": "GU10 LED-spots vergelijken op lumen, watt en prijs"
+  },
+  "/onderwerpen/overstappen-op-led/": {
+    "title": "Overstappen op LED: gidsen voor TL, PL en halogeen"
+  },
+  "/onderwerpen/toepassingen/": {
+    "title": "Verlichting per ruimte: kantoor, hal en werkplaats"
+  },
+  "/onderwerpen/vergelijken/": {
+    "title": "Verlichting vergelijken: armaturen, panelen en buizen"
+  },
+  "/onderwerpen/energie-besparen/": {
+    "title": "Energie besparen met verlichting in uw bedrijf",
+    "description": "Wat kost verlichting uw bedrijf per jaar en wanneer is LED terugverdiend? Lees hoe u rekent en welke regels er voor bedrijven gelden."
+  },
+  "/artikelen/lichtberekening/": {
+    "title": "Lichtberekening maken: formule en rekenvoorbeeld"
+  },
+  "/artikelen/lichtadvies-voor-bedrijven/": {
+    "title": "Lichtadvies voor bedrijven: inhoud en kosten"
+  },
+  "/artikelen/led-verlichting-garage/": {
+    "title": "LED-verlichting garage: lux en armaturen per zone",
+    "description": "LED-verlichting voor uw garage: 300 lux in de werkplaats, 500 lux bij reparatie en 75 lux in het parkeerdeel. Met eisen en tips per zone."
+  },
+  "/artikelen/led-tl-buis/": {
+    "title": "LED TL-buis kiezen: maat, wattage en type"
+  },
+  "/artikelen/led-paneel-60x60/": {
+    "title": "LED-paneel 60x60 kiezen: lumen, UGR en montage"
+  },
+  "/artikelen/led-lichtlijn/": {
+    "title": "LED-lichtlijn: wanneer kiest u lijnverlichting?"
+  },
+  "/artikelen/led-high-bay/": {
+    "title": "LED high bay kiezen: hoogte, lumen en stralingshoek"
+  },
+  "/artikelen/led-downlight/": {
+    "title": "LED-downlight kiezen: lumen, zaagmaat en UGR"
+  },
+  "/artikelen/led-armatuur/": {
+    "title": "LED-armatuur kiezen: welk type past bij uw ruimte?",
+    "description": "Welk LED-armatuur past bij uw ruimte? Vergelijk paneel, lichtlijn, high bay, downlight en spot op montagehoogte, IP-waarde en UGR."
+  },
+  "/artikelen/bedrijfsverlichting/": {
+    "title": "Bedrijfsverlichting: LED kiezen in zes stappen",
+    "description": "Bedrijfsverlichting op LED in zes stappen: inventarisatie, de norm per ruimte, armatuurkeuze, lichtplan, besparing en energiebesparingsplicht."
+  },
+  "/artikelen/ugr-waarde/": {
+    "title": "UGR-waarde: betekenis en grenswaarden per ruimte",
+    "description": "De UGR-waarde geeft aan hoeveel verblinding verlichting geeft. Zie de grens voor kantoor, werkplaats en magazijn en herken een armatuur met UGR < 19."
+  },
+  "/artikelen/nen-en-12464-1/": {
+    "title": "NEN-EN 12464-1: luxwaarden en eisen per ruimte",
+    "description": "NEN-EN 12464-1 uitgelegd: lux, gelijkmatigheid, verblinding en kleurweergave, met de waarden per ruimte en de wijzigingen in de versie van 2021."
+  },
+  "/artikelen/lumen-per-watt/": {
+    "title": "Lumen per watt: zo vergelijkt u armaturen eerlijk",
+    "description": "Lumen per watt bepaalt wat uw licht aan stroom kost. Lees hoe u het uitrekent en welke waarden normaal zijn voor TL, halogeen en LED."
+  },
+  "/artikelen/led-buis-of-nieuw-armatuur/": {
+    "title": "LED-buis in oud TL-armatuur of nieuw armatuur?"
+  },
+  "/artikelen/dialux-of-online-lichtplan/": {
+    "title": "DIALux of online lichtplan: wanneer kiest u wat?",
+    "description": "DIALux rekent een ruimte nauwkeurig door, een online lichtplan is in minuten klaar. Lees wanneer het snelle plan volstaat en wanneer niet."
+  },
+  "/artikelen/tl-vervangen-door-led/": {
+    "title": "TL vervangen door LED: stappen, type en bedrading"
+  },
+  "/artikelen/t5-of-t8-led-tl/": {
+    "title": "T5 of T8: verschil, maten en de juiste LED-buis"
+  },
+  "/artikelen/werkplaatsverlichting/": {
+    "title": "Werkplaatsverlichting met LED: lux, kleur en IP"
+  },
+  "/artikelen/em-hf-mains-led-tl/": {
+    "title": "EM, HF of mains: welke LED TL past in uw armatuur?"
+  },
+  "/artikelen/lumen-en-lux/": {
+    "title": "Verschil tussen lumen en lux, met rekenvoorbeeld"
+  },
+  "/artikelen/terugverdientijd-led-verlichting/": {
+    "title": "Terugverdientijd LED-verlichting berekenen in 3 stappen"
+  },
+  "/artikelen/pl-c-of-pl-s/": {
+    "title": "PL-C of PL-S: verschil en de juiste LED-vervanger"
+  }
+}

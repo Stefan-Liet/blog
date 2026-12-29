@@ -22,7 +22,7 @@ Dimmen kan alleen met een dimbare [LED-driver](/kennisbank/led-driver/). Kiest u
 
 In hallen en magazijnen levert regeling vaak de grootste extra besparing op. Een high bay met aanwezigheidssensor die in een leeg gangpad terugdimt naar 10 tot 20 procent, staat het grootste deel van de tijd gedimd. Let op een sensor die geschikt is voor de montagehoogte.
 
-Valt uw locatie onder de [energiebesparingsplicht](/kennisbank/energiebesparingsplicht/), dan is een regeling een [erkende maatregel](/kennisbank/erkende-maatregelen/): GF1, "pas een regeling toe op de verlichting, zodat deze buiten gebruikstijden niet onnodig brandt". Volgens RVO (gecontroleerd augustus 2026) is die altijd zelfstandig uitvoerbaar, zonder voorwaarde voor branduren of terugverdientijd. RVO noemt als voorbeelden aanwezigheidsdetectie, tijdgestuurde regeling en centraal uit met veegschakeling.
+Valt uw locatie onder de [energiebesparingsplicht](/energiebesparingsplicht/), dan is een regeling een [erkende maatregel](/kennisbank/erkende-maatregelen/): GF1, "pas een regeling toe op de verlichting, zodat deze buiten gebruikstijden niet onnodig brandt". Volgens RVO (gecontroleerd augustus 2026) is die altijd zelfstandig uitvoerbaar, zonder voorwaarde voor branduren of terugverdientijd. RVO noemt als voorbeelden aanwezigheidsdetectie, tijdgestuurde regeling en centraal uit met veegschakeling.
 
 Meer over sensoren in hallen leest u in [LED high bay](/artikelen/led-high-bay/).
 

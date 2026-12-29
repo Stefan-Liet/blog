@@ -50,8 +50,38 @@ export function getTerm(slug: string) {
   return getTerms().find((t) => t.slug === slug);
 }
 
+export type TermLink = { slug: string; term: string; short: string; group: string; href: string };
+
+/**
+ * Begrippen met een eigen artikel of pagina. Ze staan wel in het kennisbankoverzicht, maar linken direct naar die
+ * pagina, zodat er geen twee pagina's op hetzelfde zoekwoord staan. De oude adressen verwijzen door in next.config.
+ */
+const LINKED_TERMS: (TermLink & { synonyms: string[] })[] = [
+  { slug: "nen-en-12464-1", term: "NEN-EN 12464-1", short: "NEN-EN 12464-1 is de Europese norm voor verlichting van werkplekken binnen. Hij noemt per ruimte de lux, gelijkmatigheid, UGR en Ra, zoals 500 lux voor kantoor.", synonyms: ["nen-en 12464-1", "nen-en-12464-1"], group: "Normen, kosten en regels", href: "/artikelen/nen-en-12464-1/" },
+  { slug: "ugr", term: "UGR", short: "UGR (Unified Glare Rating) drukt hinderlijke verblinding uit in één getal, meestal tussen 10 en 30. Voor kantoor- en beeldschermwerk geldt maximaal 19.", synonyms: ["ugr", "ugr-waarde", "verblindingswaarde"], group: "Licht en meten", href: "/artikelen/ugr-waarde/" },
+  { slug: "t8-en-t5", term: "T8 en T5 (TL-buizen)", short: "T8 en T5 zijn TL-buizen met een diameter van 26 mm en 16 mm. Een T8 van 120 cm is 36 W, een T5 van 115 cm 28 W. Ze passen niet in elkaars armatuur.", synonyms: ["t8-buis", "t5-buis", "t8-buizen", "t5-buizen"], group: "Armaturen en techniek", href: "/artikelen/t5-of-t8-led-tl/" },
+  { slug: "terugverdientijd", term: "Terugverdientijd", short: "De terugverdientijd is de investering gedeeld door de besparing per jaar. Een LED-project van € 2.700 dat € 1.350 per jaar bespaart, is in 2 jaar terugverdiend.", synonyms: ["terugverdientijd", "terugverdientijden"], group: "Normen, kosten en regels", href: "/artikelen/terugverdientijd-led-verlichting/" },
+  { slug: "energiebesparingsplicht", term: "Energiebesparingsplicht", short: "Verbruikt een locatie 50.000 kWh of 25.000 m³ aardgasequivalent per jaar of meer, dan moet u alle maatregelen nemen die zich binnen 5 jaar terugverdienen.", synonyms: ["energiebesparingsplicht", "informatieplicht"], group: "Normen, kosten en regels", href: "/energiebesparingsplicht/" },
+];
+
+/** Alle begrippen met hun adres: eigen kennisbankpagina of het artikel dat het begrip behandelt. */
+export function getTermLinks(): TermLink[] {
+  return [...getTerms().map((t) => ({ slug: t.slug, term: t.term, short: t.short, group: t.group, href: `/kennisbank/${t.slug}/` })), ...LINKED_TERMS].sort((a, b) =>
+    a.term.localeCompare(b.term, "nl"),
+  );
+}
+
+export const termLinksFor = (slugs: string[]) => {
+  const all = getTermLinks();
+  return slugs.map((s) => all.find((t) => t.slug === s)).filter((t): t is TermLink => Boolean(t));
+};
+
+/** Belangrijkste pagina van de site: telt nooit mee voor het maximum aantal links, zodat hij altijd een plek krijgt. */
+const LICHTPLAN = "/lichtplan/";
+
 /** Vaste zinsdelen die naar een verdiepend artikel of een tool linken (eerste voorkomen per pagina). */
 const PAGE_LINKS: { phrases: string[]; href: string }[] = [
+  { phrases: ["lichtplan"], href: LICHTPLAN },
   { phrases: ["led-panelen", "led-paneel"], href: "/artikelen/led-paneel-60x60/" },
   { phrases: ["led-downlights", "led-downlight", "downlights"], href: "/artikelen/led-downlight/" },
   { phrases: ["high bay", "highbay", "high bays"], href: "/artikelen/led-high-bay/" },
@@ -65,7 +95,6 @@ const PAGE_LINKS: { phrases: string[]; href: string }[] = [
   { phrases: ["werkplaatsverlichting"], href: "/artikelen/werkplaatsverlichting/" },
   { phrases: ["mains led", "mains-led"], href: "/artikelen/em-hf-mains-led-tl/" },
   { phrases: ["tl vervangen door led", "tl vervangen"], href: "/artikelen/tl-vervangen-door-led/" },
-  { phrases: ["lichtplan"], href: "/lichtplan/" },
 ];
 
 type Rule = { re: RegExp; href: string; title?: string };
@@ -83,6 +112,7 @@ function rules(selfHref: string): Rule[] {
     out.push({ re: new RegExp(`(?<![\\p{L}\\p{N}-])(${alt})(?![\\p{L}\\p{N}]|-[\\p{L}\\p{N}])`, "iu"), href, title });
   };
   for (const t of getTerms()) add(t.synonyms, `/kennisbank/${t.slug}/`, t.short);
+  for (const t of LINKED_TERMS) add(t.synonyms, t.href, t.short);
   for (const p of PAGE_LINKS) add(p.phrases, p.href);
   return out;
 }
@@ -116,7 +146,8 @@ export function autoLink(html: string, selfHref: string, opts: { maxTerms?: numb
     let segs: (string | { html: string })[] = [text];
     for (const r of [...pending]) {
       const isTerm = r.href.startsWith("/kennisbank/");
-      if (isTerm ? terms >= maxTerms : pages >= maxPages) continue;
+      const isMain = r.href === LICHTPLAN;
+      if (!isMain && (isTerm ? terms >= maxTerms : pages >= maxPages)) continue;
       const i = segs.findIndex((s) => typeof s === "string" && r.re.test(s));
       if (i < 0) continue;
       const s = segs[i] as string;
@@ -125,7 +156,7 @@ export function autoLink(html: string, selfHref: string, opts: { maxTerms?: numb
       segs = [...segs.slice(0, i), s.slice(0, m.index), { html: link }, s.slice(m.index + m[1].length), ...segs.slice(i + 1)];
       pending = pending.filter((p) => p !== r);
       if (isTerm) terms++;
-      else pages++;
+      else if (!isMain) pages++;
     }
     return segs.map((s) => (typeof s === "string" ? s : s.html)).join("");
   });

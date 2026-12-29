@@ -4,7 +4,8 @@ import Link from "next/link";
 import { photoFor, photos } from "@/lib/images";
 import { notFound } from "next/navigation";
 import { formatDate, getArticle, getArticles } from "@/lib/content";
-import { clusterBySlug, site } from "@/lib/site";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { clusterBySlug, clusterHref, site } from "@/lib/site";
 import { comparable, featured, getGroup, productsFetchedAt, type Group } from "@/lib/products";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { ProductTable } from "@/components/ProductTable";
@@ -24,19 +25,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
-  return {
-    title: a.title,
-    description: a.description,
-    alternates: { canonical: `/artikelen/${a.slug}/` },
+  const photo = photoFor(a.image);
+  return pageMeta(`/artikelen/${a.slug}/`, a, {
     openGraph: {
-      title: a.title,
-      description: a.description,
       type: "article",
       publishedTime: a.date,
       ...(a.updated ? { modifiedTime: a.updated } : {}),
-      ...(photoFor(a.image) ? { images: [{ url: photoFor(a.image)!.src, width: 1600, height: 1067 }] } : {}),
+      ...(photo ? { images: [{ url: photo.src, width: 1600, height: 1067 }] } : {}),
     },
-  };
+  });
 }
 
 export default async function ArticlePage({ params }: Params) {
@@ -75,6 +72,11 @@ export default async function ArticlePage({ params }: Params) {
     ...(cover ? { image: `${site.url}${cover.src}` } : {}),
   };
 
+  const crumbLd = {
+    "@context": "https://schema.org",
+    ...breadcrumbLd([...(cluster ? [[cluster.title, clusterHref(cluster.slug)] as [string, string]] : []), [a.title, `/artikelen/${a.slug}/`]]),
+  };
+
   const faqLd = a.faq.length
     ? {
         "@context": "https://schema.org",
@@ -86,12 +88,13 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <header className="article-head">
         <div className="wrap">
           <ol className="crumbs">
             <li><Link href="/">Home</Link></li>
-            {cluster && <li><Link href={`/onderwerpen/${cluster.slug}/`}>{cluster.title}</Link></li>}
+            {cluster && <li><Link href={clusterHref(cluster.slug)}>{cluster.title}</Link></li>}
           </ol>
           <h1>{a.title}</h1>
           <p className="lede">{a.description}</p>

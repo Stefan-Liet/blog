@@ -2,6 +2,7 @@
 title: "TL vervangen door LED: de complete overstapgids"
 description: "Welke LED TL-buis past in uw armatuur, wat er aan de bedrading verandert en hoe u de overstap voor een heel pand aanpakt."
 date: "2026-12-14"
+updated: "2026-12-29"
 image: "tlVervangen"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
@@ -35,6 +36,25 @@ Het voorschakelapparaat bepaalt welke LED-buis werkt. Er zijn drie hoofdtypen:
 De verschillen, en wanneer u welke kiest, staan in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/).
 
 > Ombouwen naar Mains is werk voor een vakbekwaam installateur. Na de aanpassing hoort er een label in het armatuur dat aangeeft dat er geen TL-buis meer in mag.
+
+### Bedrading per type
+
+| Type LED-buis | Starter | Voorschakelapparaat | Bedrading |
+|---|---|---|---|
+| EM | Vervangen door LED-starter | Blijft zitten | Niet aanpassen |
+| HF | Niet aanwezig | Blijft zitten, moet compatibel zijn | Niet aanpassen |
+| Mains, aansluiting aan één kant | Verwijderen | Uit het circuit halen | Fase en nul op dezelfde kant van de buis |
+| Mains, aansluiting aan twee kanten | Verwijderen | Uit het circuit halen | Fase op de ene kant, nul op de andere |
+
+Welke van de twee mains-aansluitingen geldt, staat in het schema bij de buis. Volg altijd dat schema: een verkeerde aansluiting kan kortsluiting geven.
+
+### TL-armatuur zonder starter
+
+Ziet u geen starter, dan zit er meestal een elektronisch voorschakelapparaat (HF) in. Een EM-buis past daar niet bij. Kies een HF-buis die op de compatibiliteitslijst staat, of laat het armatuur ombouwen naar mains.
+
+### Armatuur met twee buizen
+
+Vervang bij een dubbel armatuur altijd beide buizen tegelijk. Kijk ook naar het schema op het voorschakelapparaat. Bij twee korte buizen van 18 W staan ze vaak in serie op één apparaat van 36 W, en niet elke LED-buis is daarvoor geschikt. Het datablad van de buis vermeldt dat. Is de buis niet geschikt voor serieschakeling, dan is ombouwen naar mains de oplossing.
 
 ## Stap 3: kies vermogen, lichtstroom en lichtkleur
 

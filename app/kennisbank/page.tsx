@@ -1,24 +1,20 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { PostList } from "@/components/PostList";
 import { getArticles } from "@/lib/content";
-import { GROUPS, getTerms } from "@/lib/glossary";
+import { GROUPS, getTermLinks } from "@/lib/glossary";
 import { site } from "@/lib/site";
 
 const TITLE = "Kennisbank verlichting: begrippen van lux tot UGR";
 const DESC =
   "Alle begrippen achter bedrijfsverlichting kort uitgelegd: lumen, lux, UGR, kleurweergave, onderhoudsfactor, IP-waarde, branduren en meer, met de getallen die u nodig heeft.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: "/kennisbank/" },
-  openGraph: { title: TITLE, description: DESC },
-};
+export const metadata: Metadata = pageMeta("/kennisbank/", { title: TITLE, description: DESC });
 
 export default function KennisbankPage() {
-  const terms = getTerms();
+  const terms = getTermLinks();
   const posts = getArticles().filter((a) => a.cluster === "kennisbank");
   const ld = {
     "@context": "https://schema.org",
@@ -26,14 +22,14 @@ export default function KennisbankPage() {
     name: "Kennisbank verlichting",
     url: `${site.url}/kennisbank/`,
     inLanguage: "nl-NL",
-    hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.short, url: `${site.url}/kennisbank/${t.slug}/` })),
+    hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.short, url: `${site.url}${t.href}` })),
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="page-head">
         <div className="wrap">
-          <h1>Kennisbank</h1>
+          <h1>Kennisbank verlichting</h1>
           <p>De begrippen achter elke lampkeuze, kort uitgelegd en met de getallen die u nodig heeft. Klik op een begrip voor de uitleg en de toepassing in de praktijk.</p>
         </div>
       </header>
@@ -51,7 +47,7 @@ export default function KennisbankPage() {
                 <dl className="kb__list">
                   {list.map((t) => (
                     <div key={t.slug} className="kb__item">
-                      <dt><Link href={`/kennisbank/${t.slug}/`}>{t.term}</Link></dt>
+                      <dt><Link href={t.href}>{t.term}</Link></dt>
                       <dd>{t.short}</dd>
                     </div>
                   ))}

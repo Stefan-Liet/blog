@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { TlAdvies } from "@/components/TlAdvies";
 import { TermLinks } from "@/components/TermLinks";
@@ -11,12 +12,7 @@ const DESC =
 const URL = "/tl-naar-led/";
 const UPDATED = "2026-12-20";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESC },
-};
+export const metadata: Metadata = pageMeta("/tl-naar-led/", { title: TITLE, description: DESC });
 
 const FAQ: [string, string][] = [
   [
@@ -102,6 +98,23 @@ export default function Page() {
       <section className="section section--steel">
         <div className="wrap">
           <div className="section__head">
+            <h2>Past LED-TL in uw bestaande armatuur?</h2>
+            <p>Kijk naar de starter en de dikte van de buis. Dan weet u in de meeste gevallen genoeg.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr><th scope="col">Wat u ziet</th><th scope="col">Wat het betekent</th><th scope="col">Welke LED-buis past</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Buis van 26 mm dik, met een starter</td><td>T8 op een magnetisch voorschakelapparaat (EM)</td><td>LED T8 voor EM, met LED-starter</td></tr>
+                <tr><td>Buis van 26 mm dik, zonder starter</td><td>Meestal T8 op een elektronisch voorschakelapparaat (HF)</td><td>LED T8 voor HF als het apparaat compatibel is, anders ombouwen</td></tr>
+                <tr><td>Buis van 16 mm dik</td><td>T5, altijd op een elektronisch voorschakelapparaat</td><td>LED T5 voor HF als het apparaat compatibel is, anders ombouwen</td></tr>
+                <tr><td>Broze fittingen, verkleurde kap of vocht in het armatuur</td><td>Het armatuur is aan vervanging toe</td><td>Geen: kies een nieuw LED-armatuur</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="section__head" style={{ marginTop: "var(--space-5)" }}>
             <h2>Drie manieren om over te stappen</h2>
             <p>Welke route past, hangt af van het voorschakelapparaat, de staat van de armaturen en de ruimte.</p>
           </div>

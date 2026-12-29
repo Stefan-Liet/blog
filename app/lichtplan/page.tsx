@@ -1,20 +1,37 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SECTORS, sectorLabel } from "@/lib/sectors";
+import { SECTORS, sectorExample, sectorLabel } from "@/lib/sectors";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { LichtplanTool } from "@/components/lichtplan/Tool";
 import { TermLinks } from "@/components/TermLinks";
 import { photos } from "@/lib/images";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Lichtplan maken voor uw bedrijfspand – gratis en volgens de norm",
-  description:
-    "Maak gratis een lichtplan voor kantoor, magazijn, werkplaats of winkel. Upload uw plattegrond, teken ruimtes en werkplekken in en ontvang direct een plan volgens NEN-EN 12464-1, met productlijst en offerte.",
-  alternates: { canonical: "/lichtplan/" },
-  openGraph: { images: [{ url: photos.tekentafel.src, width: 1600, height: 1067 }] },
-};
+export const metadata: Metadata = pageMeta(
+  "/lichtplan/",
+  { title: "Lichtplan maken voor uw bedrijf", description: "Maak gratis een lichtplan voor uw bedrijfspand volgens NEN-EN 12464-1." },
+  { openGraph: { images: [{ url: photos.tekentafel.src, width: 1600, height: 1067 }] } },
+);
+
+/** De lichtplanmaker in feiten: voor bezoekers die willen weten wat ze krijgen, en voor zoekmachines en AI-assistenten. */
+const FACTS: [string, string][] = [
+  ["Voor wie", "Ondernemers, facility managers en installateurs. Voor bedrijfsruimtes, niet voor woonkamers of andere woonruimtes."],
+  ["Kosten", "Gratis en vrijblijvend. U heeft geen account nodig."],
+  ["Wat u invult", "Een plattegrond (JPG of PNG) of zelf getekende ruimtes, met per ruimte het gebruik, de plafondhoogte en het soort plafond."],
+  ["Wat u krijgt", "Aantal en plaats van de armaturen, lux per ruimte en werkplek, verbruik, besparing, productlijst en een indicatieve offerte."],
+  ["Norm", "NEN-EN 12464-1:2021, voor zeventien soorten bedrijfsruimtes."],
+  ["Controle", `Een specialist van ${site.owner} controleert het plan voordat u een definitieve offerte krijgt.`],
+];
+
+const EXAMPLES = ["kantoor", "magazijn", "bedrijfshal", "werkplaats", "winkel", "parkeergarage"].flatMap((slug) => {
+  const s = SECTORS.find((x) => x.slug === slug);
+  const ex = s && sectorExample(s);
+  return s?.example && s.preset && ex?.r.fixture ? [{ s, r: ex.r, w: s.example.w, d: s.example.d, h: s.preset.room.ceilingHeight }] : [];
+});
+const kind = (name: string) => (/highbay/i.test(name) ? "highbays" : /downlight/i.test(name) ? "downlights" : /waterdicht/i.test(name) ? "waterdichte armaturen" : /paneel/i.test(name) ? "panelen" : "armaturen");
+const num = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
 
 const STEPS = [
   ["Upload of teken", "Een plattegrond als JPG of PNG, of teken op een raster. Eén bekende maat is genoeg om op schaal te rekenen."],
@@ -59,7 +76,8 @@ export default function Page() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Lampenwijzer lichtplantool",
+        name: "Lampenwijzer lichtplanmaker",
+        alternateName: ["Lichtplantool", "Online lichtplan maken"],
         url: `${site.url}/lichtplan/`,
         applicationCategory: "DesignApplication",
         operatingSystem: "Web",
@@ -67,6 +85,15 @@ export default function Page() {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         description: metadata.description,
+        audience: { "@type": "BusinessAudience", audienceType: "Ondernemers, facility managers en installateurs in Nederland" },
+        featureList: [
+          "Plattegrond uploaden of ruimtes tekenen",
+          "Aantal en plaats van armaturen berekenen met de lumenmethode",
+          "Toetsing aan NEN-EN 12464-1: lux, gelijkmatigheid en UGR",
+          "Lux per werkplek controleren",
+          "Verbruik, besparing en terugverdientijd",
+          "Productlijst en indicatieve offerte",
+        ],
         provider: { "@id": `${site.url}/#organisatie` },
       },
       {
@@ -74,6 +101,7 @@ export default function Page() {
         name: "Een lichtplan maken voor een bedrijfspand",
         step: STEPS.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text })),
       },
+      breadcrumbLd([["Lichtplan maken", "/lichtplan/"]]),
       {
         "@type": "FAQPage",
         mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
@@ -86,7 +114,7 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="page-head lp-head">
         <div className="wrap">
-          <h1>Lichtplan maken voor uw bedrijfspand</h1>
+          <h1>Gratis online een lichtplan maken voor uw bedrijf</h1>
           <p>
             Teken uw ruimtes in en zie hoeveel armaturen u nodig heeft om aan de norm te voldoen. U ontvangt het plan met
             productlijst en een indicatieve offerte van {site.owner}, prijzen excl. btw.
@@ -97,6 +125,43 @@ export default function Page() {
         <div className="wrap">
           <LichtplanTool />
           <TermLinks label="Begrippen in het lichtplan" slugs={["lux", "ugr", "gelijkmatigheid", "werkvlak", "onderhoudsfactor", "lumenmethode", "nen-en-12464-1"]} />
+        </div>
+      </section>
+      <section className="section section--steel">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Wat doet de lichtplanmaker?</h2>
+            <p>De lichtplanmaker van Lampenwijzer berekent online hoeveel armaturen een bedrijfsruimte nodig heeft om aan de norm te voldoen, en waar ze moeten komen.</p>
+          </div>
+          <dl className="example">
+            {FACTS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>Voorbeelden: hoeveel armaturen heeft een ruimte nodig?</h2>
+            <p>Doorgerekend met dezelfde module als de tool. Uw eigen ruimte kan anders uitvallen door hoogte, plafond en indeling.</p>
+          </div>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr><th scope="col">Ruimte</th><th scope="col">Afmeting en hoogte</th><th scope="col">Norm</th><th scope="col">Uitkomst</th><th scope="col">Vermogen</th></tr>
+              </thead>
+              <tbody>
+                {EXAMPLES.map(({ s, r, w, d, h }) => (
+                  <tr key={s.slug}>
+                    <th scope="row"><Link href={`/lichtplan/${s.slug}/`}>{sectorLabel(s)}</Link></th>
+                    <td>{w} × {d} m, {num.format(h ?? 0)} m hoog</td>
+                    <td>{r.targetLux} lux</td>
+                    <td>{r.count} {kind(r.fixture!.name)} van {num.format(r.fixture!.watt)} W, {r.achievedLux} lux</td>
+                    <td>{num.format(r.watt / r.area)} W/m²</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       <section className="section">

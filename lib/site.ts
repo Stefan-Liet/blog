@@ -53,6 +53,9 @@ export const clusters: Cluster[] = [
   },
 ];
 
+/** De kennisbank heeft een eigen overzicht; de overige onderwerpen staan onder /onderwerpen/. */
+export const clusterHref = (slug: string) => (slug === "kennisbank" ? "/kennisbank/" : `/onderwerpen/${slug}/`);
+
 export function clusterBySlug(slug: string) {
   return clusters.find((c) => c.slug === slug);
 }

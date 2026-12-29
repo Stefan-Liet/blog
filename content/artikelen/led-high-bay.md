@@ -2,6 +2,7 @@
 title: "LED high bay: verlichting voor hallen vanaf 5 meter"
 description: "Een LED high bay verlicht hallen en magazijnen vanaf zo'n 5 tot 6 meter. Over montagehoogte, stralingshoek, lumen, HPI vervangen en een rekenvoorbeeld."
 date: "2026-12-20"
+updated: "2026-12-29"
 image: "bedrijfshal"
 cluster: "vergelijken"
 products: []
@@ -22,6 +23,19 @@ Een high bay hangt aan een pendel, ketting of haak, meestal een halve meter onde
 | 200 W | 8 tot 16 m | IP65 | ca. 30.000 lm |
 
 De lichtstroom in deze tabel is een rekenwaarde. Vraag bij uw keuze altijd het datablad op met de gemeten lichtstroom van het complete armatuur.
+
+### Keuzetabel: hoeveel high bays voor 1.000 m²?
+
+Voor een open hal van 40 × 25 meter komt de tool op deze aantallen uit:
+
+| Hoogte van de hal | Opslag, 150 lux | Productie, 300 lux |
+|---|---|---|
+| 6 m | 40 × 100 W (404 lux) | 54 × 100 W (487 lux) |
+| 8 m | 24 × 100 W (231 lux) | 35 × 100 W (301 lux) |
+| 10 m | 20 × 100 W (183 lux) | 40 × 100 W (327 lux) |
+| 12 m | 12 × 150 W (158 lux) | 30 × 150 W (351 lux) |
+
+Bij een lage hal bepaalt de onderlinge afstand het aantal, niet de lichtstroom. Daarom komt u bij 6 meter ver boven de norm uit en is een lichtlijn daar vaak zuiniger. Bij productie op 10 en 12 meter blijft de gelijkmatigheid met 0,57 en 0,55 net onder de 0,60 uit de norm. Laat zo'n hal altijd door een specialist narekenen. Heeft uw hal andere maten of staan er stellingen, [bereken dan het aantal voor uw eigen hal](/lichtplan/).
 
 Lager dan ongeveer 5 meter is een high bay meestal niet de beste keuze. Het licht is dan te geconcentreerd en u krijgt felle vlekken onder elk armatuur. Een [lichtlijn](/artikelen/led-lichtlijn/) of een waterdicht armatuur past daar beter. Een overzicht van alle typen staat in [LED-armaturen voor bedrijven](/artikelen/led-armatuur/).
 

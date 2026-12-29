@@ -2,6 +2,7 @@
 title: "T5 of T8 LED TL: wat zijn de verschillen?"
 description: "Diameter, lengtes, vermogens en voorschakelapparaten: zo herkent u T5 en T8 en kiest u de juiste LED-vervanger."
 date: "2026-12-10"
+updated: "2026-12-29"
 image: "tlVervangen"
 cluster: "vergelijken"
 products: ["led-tl-t5", "led-tl-t8"]
@@ -36,7 +37,15 @@ Een T5 HO geeft per centimeter veel meer licht dan een T5 HE. Let er bij een LED
 - **LED T8** bestaat als EM-, HF- en Mains-uitvoering. Bij een armatuur met starter is een EM-buis vaak de snelste overstap.
 - **LED T5** werkt op een elektronisch voorschakelapparaat of op netspanning. Een EM-variant bestaat niet, omdat T5 nooit op magnetische apparaten draaide.
 
+Let ook op de lichtstroom. Een TL-buis T8 van 120 cm geeft ongeveer 3.350 lumen, een T5 van 115 cm ongeveer 2.900 lumen. Kies waar mensen werken een LED-buis die minstens 80% daarvan haalt.
+
 Controleer bij HF-buizen altijd of het voorschakelapparaat in de compatibiliteitslijst van de fabrikant staat. Lees meer in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/).
+
+## Mag u T5- en T8-buizen nog gebruiken?
+
+Ja, maar nieuwe buizen worden schaars. Sinds 24 augustus 2023 mogen T5- en T8-fluorescentiebuizen niet meer op de Europese markt worden gebracht, omdat de vrijstelling voor kwik in de RoHS-richtlijn is verlopen. Bestaande voorraad mag nog worden verkocht.
+
+Valt uw locatie onder de [energiebesparingsplicht](/energiebesparingsplicht/), dan is vervangen door LED een [erkende maatregel](/kennisbank/erkende-maatregelen/). Voor T8 geldt dat bij meer dan 1.600 [branduren](/kennisbank/branduren/) per jaar, voor T5 bij meer dan 6.100 (RVO, EML versie 1.3, 2023).
 
 ## Kunt u van T5 naar T8 of andersom?
 

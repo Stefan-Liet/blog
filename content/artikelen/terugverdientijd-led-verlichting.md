@@ -2,6 +2,7 @@
 title: "De terugverdientijd van LED-verlichting berekenen"
 description: "Zo berekent u in drie stappen hoe snel een overstap op LED zichzelf terugbetaalt, en waarom dat voor veel bedrijven ook een wettelijke vraag is."
 date: "2026-11-21"
+updated: "2026-12-29"
 image: "kantoor"
 cluster: "energie-besparen"
 products: ["led-tl-t8"]
@@ -48,3 +49,7 @@ Deze posten maken de terugverdientijd meestal korter, niet langer.
 ## Energiebesparingsplicht
 
 Bedrijven en instellingen die per jaar 50.000 kWh elektriciteit of meer gebruiken, of 25.000 m³ aardgas of meer, moeten energiebesparende maatregelen nemen die zich binnen vijf jaar terugverdienen. Verlichting is daar vaak een van de eerste posten. Kijk voor de actuele regels en de meldplicht altijd op de website van [RVO](https://www.rvo.nl/onderwerpen/energiebesparingsplicht).
+
+Een voorstel verlengt de grens vanaf 1 juli 2027 van vijf naar zeven jaar. Dat besluit is nog niet definitief (stand december 2026). Met de [energiebesparingsplicht-check](/energiebesparingsplicht/) ziet u of uw locatie eronder valt.
+
+De terugverdientijd telt ook mee voor de [energie-investeringsaftrek (EIA)](/kennisbank/eia/). Bij de algemene codes voor bedrijfsgebouwen moet die juist tussen 5 en 25 jaar liggen, waardoor een snelle LED-overstap er vaak buiten valt.

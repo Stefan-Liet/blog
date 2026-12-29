@@ -11,7 +11,7 @@ De kleurweergave-index, afgekort CRI of R<sub>a</sub>, geeft aan hoe natuurlijk 
 
 ## In de praktijk
 
-[NEN-EN 12464-1](/kennisbank/nen-en-12464-1/) geeft per ruimte een minimale kleurweergave. De waarden waarmee onze [lichtplantool](/lichtplan/) rekent:
+[NEN-EN 12464-1](/artikelen/nen-en-12464-1/) geeft per ruimte een minimale kleurweergave. De waarden waarmee onze [lichtplantool](/lichtplan/) rekent:
 
 | Ruimte | Minimale R<sub>a</sub> |
 |---|---|

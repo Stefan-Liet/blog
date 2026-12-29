@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacyverklaring",
-  description: "Hoe Lampenwijzer en Lampgoedkoop Pro omgaan met uw gegevens, onder meer bij de lichtplan-tool.",
-  alternates: { canonical: "/privacy/" },
-};
+export const metadata: Metadata = pageMeta("/privacy/", { title: "Privacyverklaring", description: "Hoe Lampenwijzer en Lampgoedkoop Pro omgaan met uw gegevens, onder meer bij de lichtplan-tool." });
 
 export default function Page() {
   return (

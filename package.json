@@ -5,7 +5,7 @@
   "description": "Lampenwijzer.nl — praktisch verlichtingsadvies voor bedrijven. Een initiatief van Lampgoedkoop Pro.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-seo.mjs",
     "start": "next start"
   },
   "dependencies": {

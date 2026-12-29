@@ -24,6 +24,8 @@ export type Sector = {
   /** Voorbeeldruimte die de server doorrekent met de echte rekenmodule. */
   example?: { w: number; d: number; text: string };
   advice: [string, string][];
+  /** Extra tabellen, zoals armatuurkeuze en richtaantallen. */
+  tables?: { title: string; intro: string; head: string[]; rows: string[][]; note?: string }[];
   pitfalls: string[];
   faq: [string, string][];
   related: { href: string; label: string }[];
@@ -49,6 +51,32 @@ export const SECTORS: Sector[] = [
       current: "tl-t8",
     },
     example: { w: 12, d: 8, text: "Een kantoortuin van 12 × 8 meter met een systeemplafond op 2,7 meter, die nu verlicht wordt met oudere TL-armaturen." },
+    tables: [
+      {
+        title: "Welk armatuur past in uw kantoor?",
+        intro: "Het plafond bepaalt de keuze. Voor alle werkplekken met een beeldscherm geldt UGR maximaal 19.",
+        head: ["Armatuur", "Past bij", "Let op"],
+        rows: [
+          ["LED-paneel 60 × 60", "Systeemplafond met raster van 600 mm", "Kies UGR onder 19; meet eerst de tegel"],
+          ["LED-paneel 30 × 120", "Smalle kantoren, of als opbouw op een vast plafond", "Leg het evenwijdig aan de kijkrichting"],
+          ["Downlight", "Dicht plafond, gang, ontvangst en vergaderruimte", "U heeft er meer nodig dan panelen"],
+          ["Lichtlijn", "Kantoortuin met lange rijen bureaus, open plafond", "Vraag de UGR-tabel op"],
+        ],
+      },
+      {
+        title: "Hoeveel LED-panelen heeft een kantoor nodig?",
+        intro: "Berekend met de lichtplantool: 500 lux, systeemplafond op 2,7 meter, lichte wanden en 2.500 branduren per jaar.",
+        head: ["Kantoor", "Panelen", "Resultaat", "Verbruik per jaar"],
+        rows: [
+          ["5 × 4 m (20 m²)", "6 panelen 60 × 60 van 36 W", "599 lux", "540 kWh"],
+          ["6 × 5 m (30 m²)", "9 panelen 60 × 60 van 36 W", "647 lux", "810 kWh"],
+          ["10 × 6 m (60 m²)", "12 panelen 30 × 120 van 40 W", "522 lux", "1.200 kWh"],
+          ["12 × 8 m (96 m²)", "20 panelen 60 × 60 van 36 W", "525 lux", "1.800 kWh"],
+          ["20 × 12 m (240 m²)", "45 panelen 60 × 60 van 36 W", "512 lux", "4.050 kWh"],
+        ],
+        note: "Gerekend met panelen van 4.000 lumen (60 × 60) en 4.400 lumen (30 × 120). In kleine ruimtes komt u hoger uit dan 500 lux, omdat het raster op hele panelen moet uitkomen.",
+      },
+    ],
     advice: [
       ["LED-panelen 60 × 60 met UGR<19", "In een systeemplafond is een inlegpaneel de eenvoudigste keuze. Kies een paneel met een opaal of microprismatisch afdekscherm en een opgegeven UGR onder 19: dat voorkomt reflecties op beeldschermen."],
       ["4000 K neutraal wit", "Neutraal wit houdt mensen alert zonder kil te ogen. In vergaderruimtes en de kantine kan 3000 K, maar houd één lichtkleur per ruimte aan."],

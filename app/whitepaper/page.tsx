@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { TrustBar } from "@/components/TrustBar";
 import { WhitepaperForm } from "@/components/WhitepaperForm";
@@ -7,11 +8,7 @@ import { WHITEPAPER } from "@/lib/whitepapers";
 const DESC =
   "Gratis checklist voor facility managers en ondernemers: valt u onder de energiebesparingsplicht, welke verlichtingsmaatregelen gelden en wat moet u vóór 1 december 2027 melden.";
 
-export const metadata: Metadata = {
-  title: `${WHITEPAPER.title} (gratis PDF)`,
-  description: DESC,
-  alternates: { canonical: "/whitepaper/" },
-};
+export const metadata: Metadata = pageMeta("/whitepaper/", { title: WHITEPAPER.title, description: DESC });
 
 const CONTENTS = [
   "Valt u eronder? De grenzen per locatie en de uitzonderingen",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { photos, type PhotoKey } from "@/lib/images";
@@ -6,7 +7,8 @@ import { PostList } from "@/components/PostList";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { featuredPerGroup } from "@/lib/products";
 import { getArticles } from "@/lib/content";
-import { clusters, site } from "@/lib/site";
+import { clusterHref, clusters, site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { PromoBlock } from "@/components/Promo";
 import { promosFor } from "@/lib/promos";
 import { SECTORS, sectorBySlug, sectorExample } from "@/lib/sectors";
@@ -14,6 +16,8 @@ import { TrustBar } from "@/components/TrustBar";
 import { WhitepaperCta } from "@/components/WhitepaperCta";
 
 export const revalidate = 86400;
+
+export const metadata: Metadata = pageMeta("/", { title: site.name, description: site.description });
 
 const LUX = [
   ["Kantoor, beeldschermwerk", "500 lx"],
@@ -192,7 +196,7 @@ export default function Home() {
           <ol className="index">
             {clusters.map((c) => (
               <li key={c.slug}>
-                <Link href={`/onderwerpen/${c.slug}/`}>
+                <Link href={clusterHref(c.slug)}>
                   <span className="index__title">{c.title}</span>
                   <span className="index__short">{c.short}</span>
                 </Link>

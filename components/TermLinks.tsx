@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getTerm } from "@/lib/glossary";
+import { termLinksFor } from "@/lib/glossary";
 
 /** Korte regel met links naar kennisbankbegrippen, voor onder calculators en tools. */
 export function TermLinks({ slugs, label = "Uitleg in de kennisbank" }: { slugs: string[]; label?: string }) {
-  const terms = slugs.map(getTerm).filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const terms = termLinksFor(slugs);
   if (!terms.length) return null;
   return (
     <p className="termlinks">
@@ -11,7 +11,7 @@ export function TermLinks({ slugs, label = "Uitleg in de kennisbank" }: { slugs:
       {terms.map((t, i) => (
         <span key={t.slug}>
           {i > 0 && " · "}
-          <Link href={`/kennisbank/${t.slug}/`} title={t.short}>{t.term}</Link>
+          <Link href={t.href} title={t.short}>{t.term}</Link>
         </span>
       ))}
     </p>

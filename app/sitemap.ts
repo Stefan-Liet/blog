@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getArticles } from "@/lib/content";
+import { PAGES_UPDATED } from "@/lib/seo";
 import { clusters, site } from "@/lib/site";
 import { getGroups } from "@/lib/products";
 import { SECTORS } from "@/lib/sectors";
 import { getTerms } from "@/lib/glossary";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const latest = (d: string) => (d > PAGES_UPDATED ? d : PAGES_UPDATED);
+  const pages: MetadataRoute.Sitemap = [
     { url: `${site.url}/` },
     { url: `${site.url}/calculators/led-besparing/` },
     { url: `${site.url}/lichtplan/` },
@@ -20,7 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/over/` },
     { url: `${site.url}/producten/` },
     ...getGroups().map((g) => ({ url: `${site.url}/producten/${g.slug}/` })),
-    ...clusters.map((c) => ({ url: `${site.url}/onderwerpen/${c.slug}/` })),
-    ...getArticles().map((a) => ({ url: `${site.url}/artikelen/${a.slug}/`, lastModified: a.updated ?? a.date })),
+    ...clusters.filter((c) => c.slug !== "kennisbank").map((c) => ({ url: `${site.url}/onderwerpen/${c.slug}/` })),
+    ...getArticles().map((a) => ({ url: `${site.url}/artikelen/${a.slug}/`, lastModified: latest(a.updated ?? a.date) })),
   ];
+  return pages.map((p) => ({ lastModified: PAGES_UPDATED, ...p }));
 }

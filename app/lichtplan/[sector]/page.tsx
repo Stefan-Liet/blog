@@ -10,6 +10,7 @@ import { WhitepaperCta } from "@/components/WhitepaperCta";
 import { CURRENT_SYSTEMS, roomType } from "@/lib/lichtplan/norms";
 import { photos } from "@/lib/images";
 import { SECTORS, sectorBySlug, sectorExample as example, sectorLabel } from "@/lib/sectors";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -19,12 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ sector: s
   const s = sectorBySlug((await params).sector);
   if (!s) return {};
   const p = photos[s.photo ?? "tekentafel"];
-  return {
-    title: s.title,
-    description: s.description,
-    alternates: { canonical: `/lichtplan/${s.slug}/` },
-    openGraph: { title: s.title, description: s.description, images: [{ url: p.src, width: p.width, height: p.height }] },
-  };
+  return pageMeta(`/lichtplan/${s.slug}/`, s, { openGraph: { images: [{ url: p.src, width: p.width, height: p.height }] } });
 }
 
 const num = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
@@ -208,6 +204,24 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
           )}
         </div>
       </section>
+
+      {s.tables?.map((t) => (
+        <section key={t.title} className="section">
+          <div className="wrap">
+            <div className="section__head">
+              <h2>{t.title}</h2>
+              <p>{t.intro}</p>
+            </div>
+            <div className="lp-table-wrap">
+              <table className="lp-table">
+                <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>{t.rows.map((row) => <tr key={row[0]}>{row.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+            {t.note && <p className="lp-small lp-muted">{t.note}</p>}
+          </div>
+        </section>
+      ))}
 
       <section className="section section--steel">
         <div className="wrap">

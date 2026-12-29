@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { comparable, getGroups, GROUP_INFO } from "@/lib/products";
 
-export const metadata: Metadata = {
-  title: "Producten vergelijken",
-  description: "LED TL-buizen, LED PL-lampen en GU10-spots naast elkaar op vermogen, lichtstroom, lumen per watt en prijs.",
-  alternates: { canonical: "/producten/" },
-};
+export const metadata: Metadata = pageMeta("/producten/", { title: "Producten vergelijken", description: "LED TL-buizen, LED PL-lampen en GU10-spots naast elkaar op vermogen, lichtstroom, lumen per watt en prijs." });
 
 export default function Page() {
   const groups = getGroups();

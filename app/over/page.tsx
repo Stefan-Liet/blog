@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Over Lampenwijzer",
-  description: "Wie achter Lampenwijzer zit, hoe we werken en hoe we omgaan met producten en links.",
-  alternates: { canonical: "/over/" },
-};
+export const metadata: Metadata = pageMeta("/over/", { title: "Over Lampenwijzer", description: "Wie achter Lampenwijzer zit, hoe we werken en hoe we omgaan met producten en links." });
 
 export default function Page() {
   return (

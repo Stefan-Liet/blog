@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { EbpCheck } from "@/components/EbpCheck";
 import { TermLinks } from "@/components/TermLinks";
@@ -10,12 +11,7 @@ const TITLE = "Energiebesparingsplicht 2027 en verlichting: check en maatregelen
 const DESC =
   "Valt uw bedrijf onder de energiebesparingsplicht? Check het in één minuut, zie welke erkende maatregelen voor verlichting gelden en wat er in 2027 verandert.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: "/energiebesparingsplicht/" },
-  openGraph: { title: TITLE, description: DESC },
-};
+export const metadata: Metadata = pageMeta("/energiebesparingsplicht/", { title: TITLE, description: DESC });
 
 const UPDATED = "2026-12-19";
 

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductTable } from "@/components/ProductTable";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
 import { formatDate } from "@/lib/content";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { comparable, featured, getGroup, getGroups, GROUP_INFO, productSource, productsFetchedAt } from "@/lib/products";
 
 type Params = { params: Promise<{ group: string }> };
@@ -16,11 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = getGroup((await params).group);
   if (!g) return {};
-  return {
-    title: `${g.title} vergelijken`,
-    description: GROUP_INFO[g.slug]?.intro,
-    alternates: { canonical: `/producten/${g.slug}/` },
-  };
+  return pageMeta(`/producten/${g.slug}/`, { title: `${g.title} vergelijken`, description: GROUP_INFO[g.slug]?.intro ?? "" });
 }
 
 export default async function Page({ params }: Params) {
@@ -28,8 +25,10 @@ export default async function Page({ params }: Params) {
   if (!g) notFound();
   const info = GROUP_INFO[g.slug];
   const rows = comparable(g);
+  const ld = { "@context": "https://schema.org", ...breadcrumbLd([["Producten", "/producten/"], [g.title, `/producten/${g.slug}/`]]) };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="page-head">
         <div className="wrap">
           <ol className="crumbs">
