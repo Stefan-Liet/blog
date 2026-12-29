@@ -20,3 +20,5 @@ Waar let u op bij het kiezen?
 - **De juiste buis bij het voorschakelapparaat.** Een EM-buis met de oude TL-starter nog in de armatuur brandt niet of flikkert. Welke buis past, ziet u in de keuzehulp [TL naar LED](/tl-naar-led/).
 
 NEN-EN 12464-1:2021 besteedt meer aandacht aan flikkering dan de vorige versie. Meer over drivers en flikkering bij LED-panelen leest u in [LED-paneel 60x60](/artikelen/led-paneel-60x60/). Voor machines en draaiende delen zie [de beste verlichting voor een werkplaats](/artikelen/werkplaatsverlichting/).
+
+Vervangt u de armaturen vanwege flikkering, controleer dan meteen of het lichtniveau klopt. Dat kan met een [gratis lichtplan](/lichtplan/).

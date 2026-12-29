@@ -28,3 +28,5 @@ Bij elke maatregel hoort een toepasbaarheidsmoment. Sommige voert u direct uit, 
 De geldende lijst is EML versie 1.3 uit 2023, opgenomen in de Omgevingsregeling. RVO werkt de lijst elke vier jaar bij. Een concept voor 2027 staat gepland voor januari 2027, de definitieve versie voor mei 2027 (bron: rvo.nl, gecontroleerd november 2026). De codes en voorwaarden kunnen dan veranderen.
 
 Het overzicht van alle maatregelen voor verlichting staat op de pagina [energiebesparingsplicht](/energiebesparingsplicht/). Of een ledbuis of een nieuw armatuur de beste invulling is, leest u in [LED-buis of nieuw armatuur](/artikelen/led-buis-of-nieuw-armatuur/). De actuele lijst vindt u altijd op [rvo.nl](https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eml).
+
+Kiest u voor nieuwe armaturen? [Maak dan een lichtplan](/lichtplan/) om te zien hoeveel u er per ruimte nodig heeft.

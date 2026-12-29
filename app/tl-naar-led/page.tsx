@@ -122,7 +122,8 @@ export default function Page() {
             <Link href="/artikelen/em-hf-mains-led-tl/">EM, HF of mains</Link>,{" "}
             <Link href="/artikelen/led-buis-of-nieuw-armatuur/">LED-buis of nieuw armatuur</Link> en{" "}
             <Link href="/artikelen/t5-of-t8-led-tl/">T5 of T8</Link>. Valt u onder de{" "}
-            <Link href="/energiebesparingsplicht/">energiebesparingsplicht</Link>? Dan telt TL naar LED als erkende maatregel.
+            <Link href="/energiebesparingsplicht/">energiebesparingsplicht</Link>? Dan telt TL naar LED als erkende maatregel.{" "}
+            Wilt u nieuwe armaturen? <Link href="/lichtplan/">Bereken het aantal met een lichtplan</Link>.
           </p>
         </div>
       </section>

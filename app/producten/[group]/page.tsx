@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductTable } from "@/components/ProductTable";
@@ -62,6 +63,11 @@ export default async function Page({ params }: Params) {
           </p>
         </div>
       </section>
+      <LichtplanBand
+        title="Liever nieuwe armaturen dan losse lampen?"
+        text="Een lichtplan laat zien hoeveel LED-armaturen uw ruimte nodig heeft om aan de norm te voldoen, met productlijst en indicatieve offerte."
+        cta="Maak gratis een lichtplan"
+      />
     </>
   );
 }

@@ -28,3 +28,5 @@ Actuele LED-armaturen zitten daar ruim boven. Een LED-highbay haalt bijvoorbeeld
 Let bij het vergelijken op de omstandigheden. Een armatuur met R<sub>a</sub> 90 of 3000 K heeft meestal een iets lager rendement dan R<sub>a</sub> 80 en 4000 K. Ook een afscherming voor lage verblinding kost licht.
 
 Het verschil in rendement, maal het aantal [branduren](/kennisbank/branduren/), bepaalt wat u bespaart. Reken het door met de [besparingscalculator](/calculators/led-besparing/). Een uitgewerkt voorbeeld met HPI-armaturen staat in [lumen per watt](/artikelen/lumen-per-watt/).
+
+Wilt u weten hoeveel armaturen en hoeveel watt uw ruimte nodig heeft? [Bereken het met een lichtplan](/lichtplan/).

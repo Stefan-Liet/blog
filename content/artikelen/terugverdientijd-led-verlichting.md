@@ -33,7 +33,7 @@ Neem alle kosten mee: lampen, eventueel nieuwe armaturen, en montage of ombouw. 
 
 2.700 ÷ 1.350 = **2 jaar**
 
-Vul uw eigen getallen in met de [LED-besparingscalculator](/calculators/led-besparing/).
+Vul uw eigen getallen in met de [LED-besparingscalculator](/calculators/led-besparing/). Weet u nog niet hoeveel armaturen u nodig heeft? [Maak dan eerst een lichtplan](/lichtplan/): u ziet het aantal armaturen, het verbruik en de besparing ten opzichte van uw huidige verlichting.
 
 ## Wat de berekening mist
 

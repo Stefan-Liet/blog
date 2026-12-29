@@ -49,3 +49,5 @@ LED PL-lampen zijn soms iets langer of breder dan het origineel, vanwege de driv
 2. Tel de pinnen: 2 is EM, 4 is HF.
 3. Lees het nummer op de voet bij G24 en GX24.
 4. Kies een LED-vervanger die past bij fitting én voorschakelapparaat.
+
+Vervangt u liever het hele armatuur, bijvoorbeeld oude PL-downlights in een kantoor of gang? Met een [lichtplan voor uw pand](/lichtplan/) ziet u hoeveel LED-armaturen u nodig heeft en waar ze komen.

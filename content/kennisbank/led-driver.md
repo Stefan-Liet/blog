@@ -23,3 +23,5 @@ De driver bepaalt voor een groot deel hoe goed een armatuur is en hoe lang het m
 Vraag bij aanschaf naar de garantietermijn op het complete armatuur, inclusief driver. Kijk daarnaast naar de [levensduur](/kennisbank/levensduur-led/) die de fabrikant opgeeft. Die waarde gaat over de lichtstroom van de LED's, niet over de driver. Vraag daarom ook wat de garantie op de driver dekt.
 
 Houd een driver boven een plafond vrij van isolatiemateriaal, zodat hij zijn warmte kwijt kan. Meer over het kiezen van een armatuur leest u in [LED-armatuur kiezen](/artikelen/led-armatuur/) en [LED-paneel 60x60](/artikelen/led-paneel-60x60/).
+
+Hoeveel armaturen u nodig heeft, [berekent u met een lichtplan](/lichtplan/).

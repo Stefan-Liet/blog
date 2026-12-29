@@ -41,3 +41,5 @@ Controleer bij HF-buizen altijd of het voorschakelapparaat in de compatibiliteit
 ## Kunt u van T5 naar T8 of andersom?
 
 Niet zonder ander armatuur of adapter. Adapters bestaan, maar ze veranderen de lengte, de warmteafvoer en de belasting op de fittingen. Bij een groter project is een nieuw armatuur of een directe LED-vervanger in hetzelfde formaat meestal de nettere oplossing.
+
+Kiest u voor nieuwe armaturen, neem dan niet zomaar het oude aantal over. Laat eerst [een lichtplan berekenen](/lichtplan/): dat gaat uit van de lux die uw ruimte nodig heeft, niet van wat er nu hangt.

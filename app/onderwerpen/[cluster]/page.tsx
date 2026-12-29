@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostList } from "@/components/PostList";
@@ -64,6 +65,11 @@ export default async function ClusterPage({ params }: Params) {
           </div>
         </section>
       )}
+      <LichtplanBand
+        title="Van lezen naar een plan voor uw pand"
+        text="Upload een plattegrond of teken uw ruimtes in. U ziet direct hoeveel armaturen u nodig heeft volgens NEN-EN 12464-1."
+        cta="Start uw lichtplan"
+      />
     </>
   );
 }

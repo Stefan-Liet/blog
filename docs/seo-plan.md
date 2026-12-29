@@ -38,6 +38,16 @@ Opgesteld op 29 december 2026. Bronnen: Search Console (13 t/m 26 december), Ahr
 
 Stuur niet op de gemiddelde positie van de hele site. Nieuwe pagina's beginnen laag en trekken dat gemiddelde omlaag, ook als het goed gaat. Vertoningen rond positie 70 leveren bovendien vrijwel geen klikken op.
 
+## De belangrijkste pagina: `/lichtplan/`
+
+`/lichtplan/` levert de meeste leads op en is daarom de hoofdpagina van de hele site. Elke andere pagina werkt ernaartoe.
+
+- **Links in de tekst.** Elk artikel en elk kennisbankbegrip linkt minstens één keer in de lopende tekst naar `/lichtplan/`, naast de vaste blokken en knoppen.
+- **Wisselende ankerteksten.** Bijvoorbeeld "gratis lichtplan", "lichtplan voor uw pand" en "bereken hoeveel armaturen u nodig heeft". Niet overal dezelfde tekst.
+- **Eerst lichtplan, dan webshop.** Op rekenhulpen is het lichtplan de hoofdknop.
+- **Sectorpagina's ondersteunen.** `/lichtplan/kantoor/` en de andere sectoren richten zich op hun eigen ruimte, niet op "lichtplan maken".
+- **Meten op leads.** Houd per maand het aantal afgeronde lichtplannen bij en de pagina waar de bezoeker binnenkwam.
+
 ## Doel 1: prioriteitspagina's naar de top 10
 
 | Pagina | Hoofdzoekwoord | Kans op top 10 | Wat er moet gebeuren |
@@ -188,7 +198,7 @@ Volume is de som van de meegetelde zoekwoorden, meestal uit Ahrefs en voor enkel
 1. Direct antwoord in de eerste alinea.
 2. Minstens één eigen onderdeel: een rekenvoorbeeld, keuzetabel, rekenhulp of productvergelijking uit het eigen assortiment.
 3. Normen, wetten en subsidies gecontroleerd bij de bron, met link en datum.
-4. Minimaal drie interne links ernaartoe en een link naar de hoofdpagina van het onderwerp.
+4. Minimaal drie interne links ernaartoe, een link naar de hoofdpagina van het onderwerp en minstens één link in de tekst naar `/lichtplan/`.
 5. Een pagina zonder eigen inhoud gaat niet online. Veel dunne pagina's tegelijk is bij een nieuw domein een risico.
 
 ## Metadata

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 
 const eur = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -64,9 +65,11 @@ export function Calculator({ compact = false, proUrl }: { compact?: boolean; pro
           </p>
         )}
         {!compact && (
-          <a className="btn btn--primary" href={proUrl} rel="noopener">
-            Bekijk geschikte LED-vervangers
-          </a>
+          <>
+            <p className="calc__note">Weet u nog niet hoeveel armaturen uw pand nodig heeft? Dat rekent het lichtplan uit, met offerte.</p>
+            <Link className="btn btn--amber" href="/lichtplan/">Maak gratis een lichtplan</Link>
+            <a className="btn btn--ghost" href={proUrl} rel="noopener">Bekijk geschikte LED-vervangers</a>
+          </>
         )}
       </div>
     </form>

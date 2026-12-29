@@ -28,3 +28,5 @@ Hoe meer branduren, hoe sneller LED zich terugverdient. Daarom hangen ook de [er
 Met een [lichtregeling](/kennisbank/lichtregeling/) verlaagt u het aantal branduren, bijvoorbeeld met een aanwezigheidssensor in ruimtes die vaak leeg staan. Branduren bepalen ook hoe lang de opgegeven [levensduur](/kennisbank/levensduur-led/) van een armatuur in jaren is.
 
 Tel bij twijfel de uren dat er gewerkt wordt, plus de tijd dat het licht ervoor en erna nog aan staat. Vul uw eigen branduren in bij de [besparingscalculator](/calculators/led-besparing/) of de keuzehulp [TL naar LED](/tl-naar-led/).
+
+Maakt u een [lichtplan voor uw pand](/lichtplan/), dan rekent de tool per ruimte het verbruik per jaar voor u uit.

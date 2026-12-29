@@ -57,6 +57,8 @@ Niet elk armatuur is een goede kandidaat. Vervang het armatuur liever helemaal a
 - het armatuur een spiegeloptiek heeft die op TL-licht is afgestemd en met LED gaat verblinden;
 - u toch een ander lichtniveau of een andere indeling wilt.
 
+Komen er nieuwe armaturen, dan klopt het oude aantal vaak niet meer. [Teken uw ruimte in en maak gratis een lichtplan](/lichtplan/): u ziet hoeveel LED-armaturen u nodig heeft en waar ze komen.
+
 ## Stap 5: reken het project door
 
 Voor één buis maakt het weinig uit. Voor honderd buizen wel. Met 100 buizen van 36 W naar 18 W, 3.000 branduren per jaar en een stroomprijs van € 0,25 per kWh scheelt dat 5.400 kWh, oftewel € 1.350 per jaar. Reken uw eigen situatie door met de [LED-besparingscalculator](/calculators/led-besparing/) en lees hoe u de [terugverdientijd](/artikelen/terugverdientijd-led-verlichting/) bepaalt.

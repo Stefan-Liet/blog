@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { comparable, getGroups, GROUP_INFO } from "@/lib/products";
 
@@ -35,6 +36,11 @@ export default function Page() {
           </ol>
         </div>
       </section>
+      <LichtplanBand
+        title="Weten hoeveel u er nodig heeft?"
+        text="Teken uw ruimtes in en zie het aantal armaturen, de plaats en het verbruik. Met productlijst en indicatieve offerte."
+        cta="Bereken met een lichtplan"
+      />
     </>
   );
 }

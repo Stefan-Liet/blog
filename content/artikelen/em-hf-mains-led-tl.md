@@ -43,3 +43,5 @@ Twijfelt u? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 ## Universele buizen
 
 Er bestaan ook buizen die zowel op EM als op Mains werken. Dat geeft flexibiliteit: u begint met alleen een starterwissel en bouwt later om, zonder de buizen opnieuw te kopen.
+
+Zijn de armaturen zelf aan vervanging toe? Dan hoeft u niet tussen EM, HF en Mains te kiezen. [Maak een gratis lichtplan](/lichtplan/) en zie hoeveel nieuwe LED-armaturen de ruimte nodig heeft.

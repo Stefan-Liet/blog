@@ -26,3 +26,5 @@ Let op twee dingen:
 | T5, 145 cm (35 W) | 3.650 lm |
 
 Hoeveel lumen een ruimte nodig heeft, rekent u uit met de [lumenmethode](/kennisbank/lumenmethode/). Het verschil tussen lumen en lux met een rekenvoorbeeld leest u in [lumen en lux](/artikelen/lumen-en-lux/). Welke LED-buis past bij uw TL-buis, ziet u in de keuzehulp [TL naar LED](/tl-naar-led/).
+
+Liever niet zelf rekenen? Met de [lichtplantool](/lichtplan/) ziet u per ruimte hoeveel armaturen u nodig heeft.

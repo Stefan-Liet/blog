@@ -31,3 +31,5 @@ Onze rekentools gaan ervan uit dat een LED-buis op een bestaand voorschakelappar
 Een HF-ledbuis werkt alleen op voorschakelapparaten die in de compatibiliteitslijst van de fabrikant staan. Controleer dat voor u bestelt.
 
 Welke route bij uw armaturen past en wat elke route kost en oplevert, ziet u in de keuzehulp [TL naar LED](/tl-naar-led/). De verschillen staan uitgebreid in [EM, HF en Mains LED TL uitgelegd](/artikelen/em-hf-mains-led-tl/). Een LED-armatuur heeft geen voorschakelapparaat maar een [LED-driver](/kennisbank/led-driver/).
+
+Vervangt u het hele armatuur, [maak dan eerst een lichtplan](/lichtplan/) voor het juiste aantal.

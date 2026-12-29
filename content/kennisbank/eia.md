@@ -23,3 +23,5 @@ Voor gewone LED-verlichting levert de EIA meestal niets op. Op de Energielijst 2
 Efficiënte verlichting kan wel meetellen binnen de algemene codes voor bestaande (310000) en nieuwe bedrijfsgebouwen (410000). Daar moet de [terugverdientijd](/kennisbank/terugverdientijd/) van de investering tussen 5 en 25 jaar liggen. Een LED-overstap verdient zich vaak in een paar jaar terug en valt daar dan buiten. Zulke snelle maatregelen vallen juist wel onder de [energiebesparingsplicht](/kennisbank/energiebesparingsplicht/), die gaat over maatregelen met een terugverdientijd van vijf jaar of minder.
 
 Peildatum: december 2026, op basis van rvo.nl (Energielijst 2026), belastingdienst.nl en rijksoverheid.nl. De Energielijst 2027 kan andere codes bevatten. Controleer de actuele lijst en voorwaarden altijd op [rvo.nl](https://www.rvo.nl/subsidies-financiering/eia) voordat u investeert. Wat uw overstap wel oplevert aan energie, rekent u uit met de [besparingscalculator](/calculators/led-besparing/).
+
+Voor een investeringsbeslissing heeft u ook het aantal armaturen en een prijsindicatie nodig. Die krijgt u met een [gratis lichtplan met offerte](/lichtplan/).

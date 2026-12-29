@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LichtplanBand } from "@/components/LichtplanBand";
 import Link from "next/link";
 import { PostList } from "@/components/PostList";
 import { getArticles } from "@/lib/content";
@@ -71,6 +72,11 @@ export default function KennisbankPage() {
           </div>
         </section>
       )}
+      <LichtplanBand
+        title="Laat de begrippen voor u rekenen"
+        text="De lichtplantool past lux, onderhoudsfactor en reflectie toe op uw eigen ruimtes en laat zien hoeveel armaturen u nodig heeft."
+        cta="Bereken uw lichtplan"
+      />
     </>
   );
 }
