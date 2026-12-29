@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = getTerm((await params).slug);
   if (!t) return {};
-  return pageMeta(`/kennisbank/${t.slug}/`, { title: `${t.term}: wat is het?`, description: t.short });
+  return pageMeta(`/kennisbank/${t.slug}/`, { title: t.title !== t.term ? t.title : `${t.term}: wat is het?`, description: t.short });
 }
 
 export default async function TermPage({ params }: Params) {

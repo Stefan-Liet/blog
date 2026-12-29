@@ -85,7 +85,13 @@ const LICHTPLAN = "/lichtplan/";
 /** Vaste zinsdelen die naar een verdiepend artikel of een tool linken (eerste voorkomen per pagina). */
 const PAGE_LINKS: { phrases: string[]; href: string }[] = [
   { phrases: ["lichtplan"], href: LICHTPLAN },
-  { phrases: ["led-panelen", "led-paneel"], href: "/artikelen/led-paneel-60x60/" },
+  { phrases: ["led-panelen", "led-paneel"], href: "/artikelen/led-paneel/" },
+  { phrases: ["led-inbouwspots", "inbouwspots", "inbouwspot"], href: "/artikelen/led-inbouwspots/" },
+  { phrases: ["railverlichting"], href: "/artikelen/railverlichting/" },
+  { phrases: ["led-dimmer"], href: "/artikelen/led-dimmer/" },
+  { phrases: ["halogeenlampen", "halogeenspots", "halogeen"], href: "/artikelen/halogeen-vervangen-door-led/" },
+  { phrases: ["waterdichte armaturen", "waterdicht armatuur", "waterdicht led-armatuur", "waterdichte led-armaturen"], href: "/artikelen/waterdicht-tl-armatuur/" },
+  { phrases: ["bewegingssensor", "bewegingsmelder", "aanwezigheidssensor"], href: "/artikelen/verlichting-met-bewegingssensor/" },
   { phrases: ["led-downlights", "led-downlight", "downlights"], href: "/artikelen/led-downlight/" },
   { phrases: ["high bay", "highbay", "high bays"], href: "/artikelen/led-high-bay/" },
   { phrases: ["lichtlijnsysteem", "lichtlijn"], href: "/artikelen/led-lichtlijn/" },

@@ -15,8 +15,8 @@ Op LED-buizen en armaturen staat vaak een code van drie cijfers. Het eerste cijf
 
 | Code | Kleurtemperatuur | Past bij |
 |---|---|---|
-| 830, warm wit | 3000 K | Kantine, horeca, winkel met een warme sfeer |
-| 840, neutraal wit | 4000 K | Kantoor, school, werkplaats |
+| 830, warm wit | [3000 K](/kennisbank/3000-kelvin/) | Kantine, horeca, winkel met een warme sfeer |
+| 840, neutraal wit | [4000 K](/kennisbank/4000-kelvin/) | Kantoor, school, werkplaats |
 | 865, daglicht | 6500 K | Magazijn, technische ruimte |
 
 Enkele vuistregels uit onze artikelen:

@@ -41,7 +41,7 @@ De software is niet de grootste kostenpost: DIALux evo is gratis te gebruiken. U
 5. Het verbruik en de besparing ten opzichte van nu.
 6. De uitgangspunten: hoogte, kleur van wanden en [onderhoudsfactor](/kennisbank/onderhoudsfactor/).
 
-Ontbreekt punt 6, dan kunt u twee plannen niet eerlijk vergelijken. Meer over de inhoud leest u in [lichtadvies voor bedrijven](/artikelen/lichtadvies-voor-bedrijven/).
+Ontbreekt punt 6, dan kunt u twee plannen niet eerlijk vergelijken. Hoe dat eruitziet, ziet u in dit [lichtplan voorbeeld](/artikelen/lichtplan-voorbeeld/). Meer over de inhoud leest u in [lichtadvies voor bedrijven](/artikelen/lichtadvies-voor-bedrijven/).
 
 ## Wat moet u aanleveren?
 

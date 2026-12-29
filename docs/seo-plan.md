@@ -5,7 +5,7 @@ Opgesteld op 29 december 2026. Bronnen: Search Console (13 t/m 26 december), Ahr
 ## Kern
 
 1. **Top 10** is haalbaar voor specifieke zoekopdrachten en de rekenhulpen. Voor brede termen als "bedrijfsverlichting" duurt het langer: daar staan nu alleen webshops, en lampenwijzer.nl heeft nog geen autoriteit (Domain Rating 0).
-2. **Het doel is 1 miljoen vertoningen per maand**, ruim 33.000 per dag. Dat is zo'n 70 keer de stand van eind december (gemiddeld 469 per dag over 22 t/m 26 december). De 49 pagina's uit de eerste drie golven brengen ons richting 2.000 per dag: dat is de eerste mijlpaal, niet het eindpunt. Zie "Doel 2".
+2. **Het doel is 1 miljoen vertoningen per maand**, ruim 33.000 per dag. Dat is zo'n 70 keer de stand van eind december (gemiddeld 469 per dag over 22 t/m 26 december). De 43 pagina's uit de eerste drie golven brengen ons richting 2.000 per dag: dat is de eerste mijlpaal, niet het eindpunt. Zie "Doel 2".
 3. **Eerst repareren, dan uitbreiden.** Google heeft een deel van de site nog niet opgehaald, en meerdere pagina's concurreren met elkaar op hetzelfde zoekwoord.
 
 ## Waar we nu staan
@@ -114,13 +114,13 @@ Zijn we bij twee derde van de zoekopdrachten zichtbaar, dezelfde aanname als voo
 
 | Mijlpaal | Nodig | Omvang, ruwe schatting |
 |---|---|---|
-| 1. 60.000 per maand (2.000 per dag) | Golf 1 t/m 3 | 49 pagina's |
+| 1. 60.000 per maand (2.000 per dag) | Golf 1 t/m 3 | 43 pagina's |
 | 2. 300.000 per maand (10.000 per dag) | Groep A compleet en groep B, met verwijzingen van andere sites | ± 200 extra pagina's |
 | 3. 1.000.000 per maand (33.000 per dag) | Keuze maken: Vlaanderen erbij, groep C erbij, of allebei | Bepalen na mijlpaal 1 |
 
-De omvang gaat uit van ongeveer 1.250 tot 1.500 zoekopdrachten per pagina, zoals bij de 49 geplande pagina's.
+De omvang gaat uit van ongeveer 1.250 tot 1.500 zoekopdrachten per pagina. Zonder buiten- en noodverlichting is er minder zoekvraag beschikbaar; mijlpaal 2 wordt daardoor lastiger zolang die producten er niet zijn.
 
-- **Eerst groep B.** Kandidaten voor golf 4: buitenverlichting met sensor, bewegingssensor, schemerschakelaar, led dimmer, inbouwspots, bouwlamp, railverlichting, led strip en fittingen E27 en E14. Steeds vanuit een bedrijf bekeken: entree, terrein, winkel of bouwplaats.
+- **Eerst groep B, maar alleen binnen.** Inbouwspots, dimmers, railverlichting, fittingen en sensoren zitten in golf 2. Buitenverlichting en bouwlampen wachten tot ze in het assortiment zitten.
 - **Groep C past nu niet bij de site.** De lichtplanmaker rekent met normen voor bedrijfsruimtes. Bezoekers die een slaapkamerlamp zoeken, worden geen lead.
 - **Autoriteit wordt de rem.** Bij groep B staan vooral grote webshops bovenaan. Zonder verwijzingen van andere sites blijven honderden nieuwe pagina's laag staan of buiten de index.
 - **Leads blijven de maat.** Beoordeel elke golf ook op afgeronde lichtplannen, niet alleen op vertoningen.
@@ -132,10 +132,10 @@ De omvang gaat uit van ongeveer 1.250 tot 1.500 zoekopdrachten per pagina, zoals
 | Bron | Zoekopdrachten per maand |
 |---|---:|
 | Bestaande pagina's, kernzoekwoorden | 30.680 |
-| 49 nieuwe pagina's | 60.690 |
-| Samen | 91.370 |
+| 43 nieuwe pagina's | 86.720 |
+| Samen | 117.400 |
 
-Deze mijlpaal vraagt dus vertoningen bij ongeveer twee derde van deze zoekopdrachten, plus wat er aan langere zoekopdrachten bij komt. Dat is ambitieus maar mogelijk. Twee kanttekeningen:
+Deze mijlpaal vraagt dus vertoningen bij ruim de helft van deze zoekopdrachten, plus wat er aan langere zoekopdrachten bij komt. Dat is ambitieus maar mogelijk. Twee kanttekeningen:
 
 - **De vier IP-pagina's zijn samen goed voor 18.150 zoekopdrachten.** Ze passen bij de site, maar een deel van de zoekers bedoelt een stopcontact of telefoon. Verwacht hier veel vertoningen en minder klanten.
 - **Zoekvolumes zijn schattingen.** Ahrefs en OpenSEO lopen soms flink uiteen: "tl vervangen door led" is 200 bij de een en 90 bij de ander.
@@ -181,54 +181,60 @@ Volume is de som van de meegetelde zoekwoorden, meestal uit Ahrefs en voor enkel
 | `/artikelen/lichtplan-laten-maken/` | Lichtplan laten maken: kosten en wat u krijgt | lichtplan laten maken, lichtplan laten maken kosten, lichtplan aanvragen | 1.130 |
 | `/artikelen/informatieplicht-energiebesparing/` | Informatieplicht energiebesparing 2027 voor bedrijven | informatieplicht energiebesparing bedrijven, informatieplicht energiebesparing 2027 | 500 |
 
-#### Golf 2
+#### Golf 2: binnenverlichting
+
+Uitgangspunt sinds 29 december 2026: eerst de diepte in op binnenverlichting. Alleen onderwerpen die in de webshop zitten of waar de lichtplanmaker mee rekent. Zoekvolume uit Ahrefs, opgeteld voor de genoemde zoekwoorden.
 
 | Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
 |---|---|---|---:|
-| `/artikelen/noodverlichting/` | Noodverlichting voor bedrijven: soorten en keuze | noodverlichting, noodverlichting led, led noodverlichting | 2.750 |
-| `/artikelen/noodverlichting-eisen/` | Noodverlichting: eisen en wanneer het verplicht is | noodverlichting bouwbesluit, noodverlichting eisen, onderhoud noodverlichting verplicht | 350 |
-| `/artikelen/noodverlichting-keuren/` | Noodverlichting keuren en onderhouden: zo werkt het | noodverlichting keuren, onderhoud noodverlichting, noodverlichting keuring | 500 |
-| `/artikelen/noodverlichting-accu-vervangen/` | Accu van noodverlichting vervangen: type en stappen | noodverlichting accu, led noodverlichting met accu, noodverlichting batterij | 950 |
-| `/artikelen/centrale-of-decentrale-noodverlichting/` | Centrale of decentrale noodverlichting: het verschil | decentrale noodverlichting, centrale noodverlichting | 350 |
-| `/artikelen/noodverlichting-per-ruimte/` | Noodverlichting in trappenhuis, fabriek en buiten | noodverlichting fabriek, noodverlichting trappenhuis, noodverlichting buiten | 850 |
-| `/kennisbank/noodverlichting-werking/` | Wanneer gaat noodverlichting automatisch branden? | wanneer gaat de noodverlichting automatisch branden, wanneer gaat noodverlichting automatisch branden, waarvoor is noodverlichting bedoeld | 350 |
-| `/artikelen/led-paneel/` | LED-paneel kiezen: maten, lumen en montage | led paneel, led plafond paneel, led paneel systeemplafond | 2.200 |
-| `/artikelen/led-paneel-30x120/` | LED-paneel 30x120: waar past het en wat kiest u? | led paneel 30x120, led paneel 120x30, led paneel 30x120 opbouw | 900 |
-| `/artikelen/led-paneel-60x120/` | LED-paneel 60x120: lumen, UGR en aantal berekenen | led paneel 60x120, led paneel 60 x 120, led paneel 60x120 dimbaar | 350 |
-| `/artikelen/led-paneel-opbouw/` | LED-paneel als opbouw: frame, kabel of inbouw | opbouw led paneel, led paneel opbouw, led opbouw paneel | 550 |
-| `/artikelen/led-breedstraler/` | LED-breedstraler kiezen voor gevel en terrein | led breedstraler, breedstraler led, led breedstraler buiten | 1.150 |
-| `/artikelen/high-bay-100w-150w-200w/` | High bay van 100, 150 of 200 watt: welke past? | led high bay 200w, led high bay 100w, led high bay 150w | 450 |
-| `/artikelen/waterdicht-tl-armatuur/` | Waterdicht TL-armatuur: IP65 voor vochtige ruimtes | tl armatuur spatwaterdicht, tl armatuur waterdicht, led tl waterdicht | 400 |
-| `/artikelen/halogeen-vervangen-door-led/` | Halogeen vervangen door LED: trafo, dimmer en watt | halogeen vervangen door led, kun je 12 volt halogeen vervangen door led, halogeen spot vervangen door led | 1.100 |
-| `/kennisbank/gu10-fitting/` | GU10-fitting: herkennen en de juiste LED-spot kiezen | gu10 fitting, fitting gu10 | 2.350 |
+| `/kennisbank/lampfittingen/` | Lampfittingen herkennen: tabel van E14 tot G13 | fitting lamp, lamp fitting, fitting | 3.600 |
+| `/kennisbank/e27-fitting/` | E27-fitting: herkennen en de juiste LED-lamp | e27 fitting, e27, fitting e27, led lamp e27 | 7.600 |
+| `/kennisbank/e14-fitting/` | E14-fitting: de kleine fitting en welke LED past | e14 fitting, e14, fitting e14, kleine fitting | 3.750 |
+| `/kennisbank/gu10-fitting/` | GU10-fitting: herkennen en de juiste LED-spot | gu10, gu10 fitting | 5.100 |
+| `/kennisbank/ip20/` | IP20: betekenis en in welke ruimtes het genoeg is | ip20, ip20 betekenis, ip20 lamp | 1.800 |
+| `/kennisbank/3000-kelvin/` | 3000 kelvin: warm wit licht en waar het past | 3000 kelvin, 3000 kelvin kleur | 500 |
+| `/kennisbank/4000-kelvin/` | 4000 kelvin: neutraal wit licht voor de werkplek | 4000 kelvin, 4000 kelvin kleur | 350 |
+| `/artikelen/led-inbouwspots/` | LED-inbouwspots voor bedrijven: hoeveel en welke? | inbouwspots, inbouwspots plafond, led inbouwspots, inbouwspots led | 6.800 |
+| `/artikelen/led-dimmer/` | LED-dimmer kiezen: type, vermogen en knipperen | led dimmer, led dimmer inbouw, led dimmer aansluiten | 5.050 |
+| `/artikelen/railverlichting/` | Railverlichting voor winkel, showroom en horeca | railverlichting, rail verlichting, led railverlichting, 1 fase railverlichting | 3.750 |
+| `/artikelen/led-paneel/` | LED-paneel kiezen: maat, lumen, UGR en montage | led paneel, led panelen, opbouw led paneel, led paneel systeemplafond | 2.600 |
+| `/artikelen/led-paneel-30x120/` | LED-paneel 30x120: inleg, opbouw en aantal | led paneel 30x120, led paneel 120x30, led paneel 30x120 opbouw | 750 |
+| `/artikelen/halogeen-vervangen-door-led/` | Halogeen vervangen door LED: spot, trafo en dimmer | halogeen vervangen door led, kun je 12 volt halogeen vervangen door led | 800 |
+| `/artikelen/waterdicht-tl-armatuur/` | Waterdicht TL-armatuur met LED: IP65 kiezen | tl armatuur waterdicht, tl armatuur spatwaterdicht, led tl waterdicht | 300 |
+| `/artikelen/led-tl-buis-60-en-90-cm/` | LED TL-buis 60 en 90 cm: welke vervangt de uwe? | tl buis 60 cm, led tl buis 90 cm, led tl lamp 60 cm | 550 |
+| `/artikelen/verlichting-met-bewegingssensor/` | Verlichting met bewegingssensor voor binnen: advies | lamp met bewegingssensor binnen, bewegingssensor binnen, led tl met bewegingssensor | 1.000 |
+| `/artikelen/lichtplan-voorbeeld/` | Lichtplan voorbeeld: een bedrijfspand doorgerekend | wat is een lichtplan, lichtplan voorbeeld, hoe maak je een lichtplan | 500 |
+| **Samen, 17 pagina's** | | | **44.800** |
 
-#### Golf 3
+#### Golf 3: verder binnen
 
-| Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
-|---|---|---|---:|
-| `/kennisbank/lampfittingen/` | Lampfittingen voor TL en PL: G13, G5, G23 en G24 | g13 fitting*, lamp fitting types, g23 fitting* | 580 |
-| `/kennisbank/4000-kelvin/` | 4000 kelvin: neutraal wit licht voor de werkplek | 4000k*, 4000 kelvin, 4000 kelvin kleur | 670 |
-| `/kennisbank/3000-kelvin/` | 3000 kelvin: warm wit licht voor horeca en winkel | 3000 kelvin, 3000 kelvin kleur | 500 |
-| `/kennisbank/dali/` | DALI-verlichting: dimmer, driver en bekabeling | dali dimmer, dali driver | 500 |
-| `/artikelen/led-tl-buis-60-en-90-cm/` | LED TL-buis 60 en 90 cm: vervangtabel en keuze | tl buis 60 cm, led tl buis 90 cm, led tl lamp 60 cm | 750 |
-| `/artikelen/verlichting-met-bewegingssensor/` | LED-verlichting met bewegingssensor voor bedrijven | led verlichting met bewegingssensor, verlichting met bewegingssensor, led tl met bewegingssensor | 650 |
-| `/artikelen/loodsverlichting/` | Loodsverlichting met LED: lux, hoogte en armatuur | loods verlichting, led verlichting voor loods, led verlichting loods | 650 |
-| `/artikelen/industriele-verlichting/` | Industriële LED-verlichting: eisen per omgeving | industriele verlichting, industriele led verlichting, industriele verlichting led | 400 |
-| `/artikelen/slimme-kantoorverlichting/` | Slimme kantoorverlichting: sensoren en besparing | slimme kantoorverlichting, slimme kantoor verlichting, slimme verlichting kantoor | 410 |
-| `/artikelen/bedrijfsverlichting-buiten/` | Bedrijfsverlichting buiten: gevel, terrein en ingang | bedrijfsverlichting buiten | 150 |
-| `/artikelen/lichtmast/` | Lichtmast voor bedrijfsterrein: hoogte en afstand | lichtmast*, parkeerplaats verlichting* | 970 |
-| `/artikelen/3-fase-railverlichting-winkel/` | 3-fase railverlichting voor winkel en showroom | railverlichting 3 fase, 3-fase railverlichting, winkelverlichting railsysteem | 430 |
-| `/lichtplan/praktijk/` | Praktijkverlichting: lichtplan voor zorg en huisarts | praktijk verlichting, lichtplan gezondheidszorg, lichtplan zorg | 310 |
-| `/lichtplan/sporthal/` | Sporthalverlichting: lux per sport en lichtplan | verlichting sporthal, slimme verlichting sporthal | 190 |
-| `/artikelen/explosieveilige-verlichting/` | Explosieveilige verlichting: ATEX-zones uitgelegd | explosieveilige tl verlichting, atex verlichting* | 220 |
-| `/artikelen/lichtplan-voorbeeld/` | Lichtplan voorbeeld: zo ziet een zakelijk plan eruit | wat is een lichtplan, lichtplan voorbeeld, hoe maak je een lichtplan | 500 |
-| `/artikelen/erkende-maatregelen-kantoren/` | Erkende maatregelen voor kantoren: verlichting | erkende maatregelen kantoren | 150 |
-| `/kennisbank/luxmeter/` | Luxmeter gebruiken: zo meet u het licht op de werkplek | lux meter | 200 |
-| `/artikelen/tl-buis-weggooien/` | TL-buis weggooien: waar levert u hem in? | tl buis afval, tl buis inleveren | 300 |
-| `/artikelen/subsidie-led-verlichting/` | Subsidie op LED-verlichting voor bedrijven: EIA en meer | subsidie led verlichting*, subsidie led verlichting bedrijven* | 40 |
+| Pagina | Belangrijkste zoekwoorden | Zoekvolume p/m |
+|---|---|---:|
+| `/kennisbank/dali/` | dali dimmer, dali driver | 500 |
+| `/artikelen/loodsverlichting/` | loods verlichting, led verlichting voor loods | 650 |
+| `/artikelen/industriele-verlichting/` | industriele verlichting, industriele led verlichting | 400 |
+| `/artikelen/slimme-kantoorverlichting/` | slimme kantoorverlichting, slimme verlichting kantoor | 410 |
+| `/artikelen/high-bay-100w-150w-200w/` | led high bay 200w, 100w en 150w | 450 |
+| `/artikelen/led-paneel-60x120/` | led paneel 60x120 | 350 |
+| `/kennisbank/g9-fitting/` | g9 fitting, fitting g9 | 1.400 |
+| `/kennisbank/luxmeter/` | lux meter | 200 |
+| `/artikelen/tl-buis-weggooien/` | tl buis afval, tl buis inleveren | 300 |
+| `/lichtplan/praktijk/` | praktijk verlichting, lichtplan zorg | 310 |
+| `/lichtplan/sporthal/` | verlichting sporthal | 190 |
+| `/artikelen/erkende-maatregelen-kantoren/` | erkende maatregelen kantoren | 150 |
+| `/artikelen/subsidie-led-verlichting/` | subsidie led verlichting | 40 |
+
+#### Wachtlijst: nog niet in het assortiment
+
+Deze pagina's maken we pas als de producten er zijn.
+
+- **Buiten:** buitenverlichting, breedstraler, lichtmast, bedrijfsverlichting buiten, gevel- en terreinverlichting. De bestaande sectorpagina's over gevel, terrein en sportveld blijven staan.
+- **Noodverlichting:** zeven geplande pagina's, samen ongeveer 6.100 zoekopdrachten. Een zoekopdracht in de webshop gaf op 29 december 2026 geen resultaten.
+- **Explosieveilige verlichting en 3-faserail.**
+
 ### Bewust niet meegenomen
 
-- **Consument en wonen:** lichtplan woonkamer, keuken en badkamer, railverlichting keuken, E27-lampen, inbouwspots badkamer, tuinverlichting en kerstverlichting.
+- **Consument en wonen:** lichtplan woonkamer, keuken en badkamer, railverlichting keuken, losse E27-sfeerlampen, inbouwspots badkamer, tuinverlichting en kerstverlichting.
 - **Andere betekenis:** Dalí de schilder, kelvin naar celsius, personen met de naam Kelvin of Lux, `.eml`-bestanden en stopcontacten.
 - **Losse pagina's die elkaar in de weg zitten:** "tl ombouwen naar led" en "tl zonder starter" horen in de bestaande TL-gids, omdat Google ze als hetzelfde onderwerp behandelt.
 - **Plaatsnamen:** geen pagina per stad zonder vestiging of project daar.
@@ -356,8 +362,8 @@ Google kan titels en beschrijvingen zelf aanpassen in de zoekresultaten. Dat is 
 | 1. Basis (live) | Metadata, samenvoegen, structured data, sitemap, interne links | De build en de metadatacontrole slagen |
 | 2. Prioriteitspagina's (live) | Besparingscalculator uitbreiden, daarna de overige pagina's uit doel 1 | De pagina's live staan |
 | 3. Golf 1 (live) | 13 pagina's, waaronder twee rekenhulpen | Minstens 80% is geïndexeerd |
-| 4. Golf 2 | 16 pagina's, met noodverlichting als nieuw onderwerp | Minstens 80% is geïndexeerd |
-| 5. Golf 3 | 20 pagina's | Mijlpaal 1 is gehaald: 60.000 vertoningen per maand |
+| 4. Golf 2 | 17 pagina's over binnenverlichting | Minstens 80% is geïndexeerd |
+| 5. Golf 3 | 13 pagina's, verder binnen | Mijlpaal 1 is gehaald: 60.000 vertoningen per maand |
 | 6. Golf 4 en verder | Groep B, in golven van 15 tot 20 pagina's | Minstens 80% is geïndexeerd en het aantal lichtplannen groeit mee |
 
 Controleer wekelijks de indexatie, de posities van de prioriteitspagina's en de vertoningen per dag. Staat een prioriteitspagina na acht weken nog buiten de top 30, dan bekijken we opnieuw of het zoekwoord en het type pagina kloppen.
