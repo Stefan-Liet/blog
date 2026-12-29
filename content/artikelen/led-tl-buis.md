@@ -100,7 +100,7 @@ Een LED-buis in een bestaand armatuur is de goedkoopste route. Het is niet altij
 - er beeldschermwerk plaatsvindt en de open TL-armaturen verblinden;
 - u aanwezigheidsdetectie of daglichtregeling wilt.
 
-Welke soorten er zijn, leest u in [LED TL-armatuur kiezen](/artikelen/led-tl-armatuur/). Een waterdicht LED-armatuur van 120 of 150 cm met buis kost in ons assortiment ongeveer € 15 tot € 25 excl. btw, afhankelijk van lengte en aantal buizen. Voor 150 cm T8 is dat bij ons ook de route: de 22 W-buis leveren we als set met een IP65-armatuur.
+Welke soorten er zijn, leest u in [LED TL-armatuur kiezen](/artikelen/led-tl-armatuur/). Voor korte buizen is er [LED TL-buis 60 en 90 cm](/artikelen/led-tl-buis-60-en-90-cm/). Een waterdicht LED-armatuur van 120 of 150 cm met buis kost in ons assortiment ongeveer € 15 tot € 25 excl. btw, afhankelijk van lengte en aantal buizen. Voor 150 cm T8 is dat bij ons ook de route: de 22 W-buis leveren we als set met een IP65-armatuur.
 
 De afweging per ruimte, met een tabel voor kantoor, werkplaats, opslag en gang, staat in [LED-buis in een oud TL-armatuur of een nieuw armatuur?](/artikelen/led-buis-of-nieuw-armatuur/). Het stappenplan voor een heel pand vindt u in [TL vervangen door LED: de complete overstapgids](/artikelen/tl-vervangen-door-led/).
 

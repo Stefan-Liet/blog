@@ -15,7 +15,7 @@ De codes die u bij bedrijfsverlichting het vaakst tegenkomt:
 
 | IP | Bescherming | Gangbaar in |
 |---|---|---|
-| IP20 | Geen bescherming tegen water | Kantoor, droge gang, toilet zonder douche |
+| [IP20](/kennisbank/ip20/) | Geen bescherming tegen water | Kantoor, droge gang, toilet zonder douche |
 | IP40 | Tegen kleine deeltjes, niet tegen water | Lichtlijnen in droge, schone hallen en winkels |
 | [IP44](/kennisbank/ip44/) | Tegen spatwater | Ruimtes waar af en toe water spat |
 | [IP54](/kennisbank/ip54/) | Stofbeschermd, tegen spatwater | Minimum in stoffige of vochtige ruimtes |

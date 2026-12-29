@@ -47,7 +47,7 @@ Let ook op de **inbouwdiepte**: hoeveel ruimte er boven het plafond nodig is voo
 
 Een downlight straalt breed. Dat is wat u wilt voor algemene verlichting: het licht loopt in elkaar over en de ruimte is gelijkmatig verlicht. Als vuistregel houdt u bij breed stralende armaturen een onderlinge afstand van maximaal 1,5 keer de hoogte tussen armatuur en werkvlak aan.
 
-Wilt u producten, kunst of een balie uitlichten, dan zijn spots of railverlichting met een smalle bundel geschikter. In winkels en showrooms combineert u meestal beide: downlights voor het basislicht, spots voor accent.
+Wilt u producten, kunst of een balie uitlichten, dan zijn [inbouwspots](/artikelen/led-inbouwspots/) of [railverlichting](/artikelen/railverlichting/) met een smalle bundel geschikter. In winkels en showrooms combineert u meestal beide: downlights voor het basislicht, spots voor accent.
 
 ## UGR: let op bij beeldschermwerk
 

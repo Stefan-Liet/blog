@@ -36,7 +36,7 @@ De volledige afweging, ook voor de garantie en het ombouwen, staat in [LED-buis 
 
 ## Maten en prijzen
 
-Deze waterdichte armaturen met LED-buis van ons eigen merk Lighto gebruiken we in de lichtplantool. De prijzen zijn van december 2026, per stuk, excl. btw en montage. Vraag bij grotere aantallen naar de levertijd.
+Deze [waterdichte armaturen](/artikelen/waterdicht-tl-armatuur/) met LED-buis van ons eigen merk Lighto gebruiken we in de lichtplantool. De prijzen zijn van december 2026, per stuk, excl. btw en montage. Vraag bij grotere aantallen naar de levertijd.
 
 | Armatuur | Vermogen | Vervangt | Prijs |
 |---|---|---|---:|

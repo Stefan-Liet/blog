@@ -51,6 +51,7 @@ export const GROUP_INFO: Record<string, { intro: string; article?: { slug: strin
   },
   "gu10-spots": {
     intro: "LED-spots met GU10-fitting voor inbouwspots in winkels, horeca en kantoren. In de tabel staan de spots waarvan de lichtstroom bekend is.",
+    article: { slug: "led-inbouwspots", title: "LED-inbouwspots voor bedrijven: hoeveel en welke?" },
   },
 };
 

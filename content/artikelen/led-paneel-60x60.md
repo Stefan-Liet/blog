@@ -13,7 +13,7 @@ Hieronder leest u waar LED-panelen in verschillen, en hoe u ze eerlijk vergelijk
 
 ## Welke maat: 60x60, 30x120 of 62x62
 
-De maat volgt uit het plafond, niet andersom. Meet de tegels voordat u bestelt.
+De maat volgt uit het plafond, niet andersom. Alle maten en montagevormen staan in [LED-paneel kiezen](/artikelen/led-paneel/). Meet de tegels voordat u bestelt.
 
 | Paneel | Werkelijke maat (ca.) | Past in |
 |---|---|---|
@@ -23,7 +23,7 @@ De maat volgt uit het plafond, niet andersom. Meet de tegels voordat u bestelt.
 
 Een 60x60-paneel in een raster van 625 mm valt erdoorheen. Een 62x62-paneel past niet in een raster van 600 mm. Twijfelt u, meet dan de tegel hart op hart van de profielen.
 
-Een 30x120-paneel geeft een langgerekt lichtvlak. Dat is handig in gangen en smalle kantoren, of waar u de armaturen evenwijdig aan de kijkrichting wilt leggen. In de [lichtplan-tool](/lichtplan/) rekenen we met een paneel 60x60 van 36 W en een paneel 30x120 van 40 W, beide met opgegeven UGR onder 19.
+Een [30x120-paneel](/artikelen/led-paneel-30x120/) geeft een langgerekt lichtvlak. Dat is handig in gangen en smalle kantoren, of waar u de armaturen evenwijdig aan de kijkrichting wilt leggen. In de [lichtplan-tool](/lichtplan/) rekenen we met een paneel 60x60 van 36 W en een paneel 30x120 van 40 W, beide met opgegeven UGR onder 19.
 
 ## Lumen per watt: vergelijk het armatuur, niet de chip
 
