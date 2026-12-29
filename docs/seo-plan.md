@@ -181,7 +181,7 @@ Volume is de som van de meegetelde zoekwoorden, meestal uit Ahrefs en voor enkel
 | `/artikelen/lichtplan-laten-maken/` | Lichtplan laten maken: kosten en wat u krijgt | lichtplan laten maken, lichtplan laten maken kosten, lichtplan aanvragen | 1.130 |
 | `/artikelen/informatieplicht-energiebesparing/` | Informatieplicht energiebesparing 2027 voor bedrijven | informatieplicht energiebesparing bedrijven, informatieplicht energiebesparing 2027 | 500 |
 
-#### Golf 2: binnenverlichting
+#### Golf 2: binnenverlichting (live sinds 29 december 2026)
 
 Uitgangspunt sinds 29 december 2026: eerst de diepte in op binnenverlichting. Alleen onderwerpen die in de webshop zitten of waar de lichtplanmaker mee rekent. Zoekvolume uit Ahrefs, opgeteld voor de genoemde zoekwoorden.
 
@@ -362,7 +362,7 @@ Google kan titels en beschrijvingen zelf aanpassen in de zoekresultaten. Dat is 
 | 1. Basis (live) | Metadata, samenvoegen, structured data, sitemap, interne links | De build en de metadatacontrole slagen |
 | 2. Prioriteitspagina's (live) | Besparingscalculator uitbreiden, daarna de overige pagina's uit doel 1 | De pagina's live staan |
 | 3. Golf 1 (live) | 13 pagina's, waaronder twee rekenhulpen | Minstens 80% is geïndexeerd |
-| 4. Golf 2 | 17 pagina's over binnenverlichting | Minstens 80% is geïndexeerd |
+| 4. Golf 2 (live) | 17 pagina's over binnenverlichting | Minstens 80% is geïndexeerd |
 | 5. Golf 3 | 13 pagina's, verder binnen | Mijlpaal 1 is gehaald: 60.000 vertoningen per maand |
 | 6. Golf 4 en verder | Groep B, in golven van 15 tot 20 pagina's | Minstens 80% is geïndexeerd en het aantal lichtplannen groeit mee |
 
