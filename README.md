@@ -36,6 +36,16 @@ Push naar `main` en Vercel publiceert automatisch.
 |---|---|
 | `NEXT_PUBLIC_PRO_URL` | Link naar de zakelijke webshop van Lampgoedkoop Pro (offerte- en productknoppen) |
 
+## Aanmelden bij Bing (IndexNow)
+
+Na elke push naar `main` wacht de GitHub Action `IndexNow` tot de nieuwe versie live staat en meldt dan alleen de nieuwe, gewijzigde en verdwenen pagina's aan. Google doet niet mee aan IndexNow. Vooraf bekijken wat er aangemeld zou worden:
+
+```bash
+node scripts/indexnow.mjs --dry-run
+```
+
+De sleutel staat in `public/<sleutel>.txt` en in `scripts/indexnow.mjs`. Hij is openbaar; wijzig ze altijd samen.
+
 ## Huisstijl
 
 Zie `/huisstijl` op de site. Logobestanden staan in `public/brand/`. Kleuren en typografie staan als tokens bovenaan `app/globals.css`.
