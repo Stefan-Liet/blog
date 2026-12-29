@@ -4,7 +4,7 @@ import Link from "next/link";
 import { photoFor, photos } from "@/lib/images";
 import { notFound } from "next/navigation";
 import { formatDate, getArticle, getArticles } from "@/lib/content";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { clusterBySlug, clusterHref, site } from "@/lib/site";
 import { comparable, featured, getGroup, productsFetchedAt, type Group } from "@/lib/products";
 import { ProductCard, ProductGrid } from "@/components/ProductCard";
@@ -77,19 +77,11 @@ export default async function ArticlePage({ params }: Params) {
     ...breadcrumbLd([...(cluster ? [[cluster.title, clusterHref(cluster.slug)] as [string, string]] : []), [a.title, `/artikelen/${a.slug}/`]]),
   };
 
-  const faqLd = a.faq.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      }
-    : null;
-
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
+      {a.faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(a.faq)) }} />}
       <header className="article-head">
         <div className="wrap">
           <ol className="crumbs">

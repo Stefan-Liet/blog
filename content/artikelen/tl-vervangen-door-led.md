@@ -37,6 +37,18 @@ De verschillen, en wanneer u welke kiest, staan in [EM, HF en Mains LED TL uitge
 
 > Ombouwen naar Mains is werk voor een vakbekwaam installateur. Na de aanpassing hoort er een label in het armatuur dat aangeeft dat er geen TL-buis meer in mag.
 
+### CE-markering: regel dit voor de ombouw
+
+RVO wijst op een punt dat vaak wordt vergeten. Past u de bedrading van het armatuur aan, dan vervalt de CE-markering, en verzekeraars kunnen daarom vragen. Gaat het voorschakelapparaat eruit, dan moet het armatuur opnieuw worden gekeurd en ligt de aansprakelijkheid bij de installateur die ombouwt ([rvo.nl, maatregel GF2](https://www.rvo.nl/energiemaatregelen/gf2), gecontroleerd december 2026).
+
+U heeft drie opties waarbij dit geen probleem is:
+
+- alleen buis en starter wisselen, en het voorschakelapparaat laten zitten;
+- een ombouwset van de fabrikant van het armatuur gebruiken;
+- het hele armatuur vervangen.
+
+Kiest u toch voor ombouw naar mains, spreek dan met de installateur af wie het armatuur keurt en vraag het resultaat op papier.
+
 ### Bedrading per type
 
 | Type LED-buis | Starter | Voorschakelapparaat | Bedrading |
@@ -83,6 +95,15 @@ Komen er nieuwe armaturen, dan klopt het oude aantal vaak niet meer. [Teken uw r
 
 Voor één buis maakt het weinig uit. Voor honderd buizen wel. Met 100 buizen van 36 W naar 18 W, 3.000 branduren per jaar en een stroomprijs van € 0,25 per kWh scheelt dat 5.400 kWh, oftewel € 1.350 per jaar. Reken uw eigen situatie door met de [LED-besparingscalculator](/calculators/led-besparing/) en lees hoe u de [terugverdientijd](/artikelen/terugverdientijd-led-verlichting/) bepaalt.
 
+## Een heel pand aanpakken zonder verrassingen
+
+1. **Tel per ruimte** de armaturen, buizen en het type voorschakelapparaat. In oudere panden hangt vaak een mix.
+2. **Doe eerst een proef** in één ruimte. Kijk of de buizen branden, niet flikkeren en genoeg licht geven.
+3. **Meet de lux** voor en na, op dezelfde plekken en in het donker.
+4. **Bestel een paar reservebuizen** van dezelfde lichtkleur, zodat een defecte buis later niet opvalt.
+5. **Plan het werk per zone**, zodat het bedrijf open kan blijven.
+6. **Lever oude buizen gescheiden in.** TL-buizen bevatten een klein beetje kwik en mogen niet bij het restafval.
+
 ## Samengevat
 
 1. Noteer type, lengte, vermogen en voorschakelapparaat.
@@ -90,3 +111,25 @@ Voor één buis maakt het weinig uit. Voor honderd buizen wel. Met 100 buizen va
 3. Vergelijk op lumen en lichtkleur, niet alleen op watt.
 4. Vervang versleten armaturen in plaats van ze om te bouwen.
 5. Reken de besparing en terugverdientijd door voor het hele pand.
+
+## Veelgestelde vragen
+
+### Kan ik een TL-lamp zomaar vervangen door LED?
+
+In een armatuur met starter vaak wel: buis en starter wisselen is genoeg. Zonder starter moet de LED-buis passen bij het elektronische voorschakelapparaat, of is ombouw nodig.
+
+### Wat kost TL ombouwen naar LED?
+
+De buizen zijn meestal het kleinste deel van de kosten. Bij ombouw naar netspanning komt daar het werk van de installateur per armatuur bij. Met de [keuzehulp TL naar LED](/tl-naar-led/) vergelijkt u buis, ombouw en nieuw armatuur voor uw aantallen.
+
+### Welke LED-buis vervangt een TL-buis van 36 watt?
+
+Een LED T8-buis van 120 cm van 16 tot 18 watt. Kies waar mensen werken een buis van minstens 2.700 lumen; dat is 80% van het licht van de oude buis. Meer keuzes staan bij [LED TL-buis 120 cm](/artikelen/led-tl-buis-120-cm/).
+
+### Moet de starter eruit bij een LED-buis?
+
+Ja. Bij een EM-buis komt er een LED-starter voor in de plaats. Bij ombouw naar mains verdwijnt hij uit het circuit.
+
+### Is TL-verlichting verboden?
+
+U mag bestaande TL-lampen blijven gebruiken. Nieuwe T5- en T8-buizen mogen sinds 24 augustus 2023 niet meer op de Europese markt worden gebracht. Alleen voorraad wordt nog verkocht.

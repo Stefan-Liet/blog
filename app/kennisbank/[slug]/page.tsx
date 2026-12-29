@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle } from "@/lib/content";
 import { autoLink, getTerm, getTerms, termLinksFor } from "@/lib/glossary";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -38,6 +38,7 @@ export default async function TermPage({ params }: Params) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
+      {t.faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(t.faq)) }} />}
       <header className="article-head">
         <div className="wrap">
           <ol className="crumbs">

@@ -21,7 +21,7 @@ export type Faq = { q: string; a: string };
 export type Article = ArticleMeta & { html: string; faq: Faq[] };
 
 /** Vragen en antwoorden uit de sectie "## Veelgestelde vragen" (### vraag, daarna de antwoordtekst), voor FAQPage-structured data. */
-function extractFaq(md: string): Faq[] {
+export function extractFaq(md: string): Faq[] {
   const m = md.match(/^## Veelgestelde vragen\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m);
   if (!m) return [];
   return m[1]

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { extractFaq, type Faq } from "@/lib/content";
 
 const DIR = path.join(process.cwd(), "content", "kennisbank");
 
@@ -18,6 +19,7 @@ export type Term = {
   articles: string[];
   group: string;
   html: string;
+  faq: Faq[];
   words: number;
 };
 
@@ -42,6 +44,7 @@ export function getTerms(): Term[] {
         articles: list(data.articles),
         group: String(data.group),
         html: marked.parse(content, { async: false }) as string,
+        faq: extractFaq(content),
         words: content.split(/\s+/).filter(Boolean).length,
       };
     })

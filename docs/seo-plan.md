@@ -206,6 +206,34 @@ Uitgangspunt sinds 29 december 2026: eerst de diepte in op binnenverlichting. Al
 | `/artikelen/lichtplan-voorbeeld/` | Lichtplan voorbeeld: een bedrijfspand doorgerekend | wat is een lichtplan, lichtplan voorbeeld, hoe maak je een lichtplan | 500 |
 | **Samen, 17 pagina's** | | | **44.800** |
 
+#### Verdieping bestaande pagina's (29 december 2026)
+
+Zeventien bestaande pagina's zijn uitgebreid, samen van ongeveer 7.000 naar 14.700 woorden. Gekozen op vertoningen in Search Console, zoekvolume (OpenSEO) en lengte: vooral begrippen met minder dan 400 woorden. Elke pagina kreeg vragen uit "Mensen vragen ook" en een eigen tabel, rekenvoorbeeld of stappenplan.
+
+| Pagina | Toegevoegde zoekwoorden | Zoekvolume p/m |
+|---|---|---:|
+| `/kennisbank/lux/` | lux, lux betekenis, wat is lux, lux meten | 15.100 |
+| `/kennisbank/lumen/` | lumen, wat is lumen, wat betekent lumen, hoeveel lumen is 60 watt, 1000 lumen, candela | 12.400 |
+| `/kennisbank/ip-waarde/` | ip68, ip55, ip66, ip64, ip23, ip waarde badkamer | 5.200 |
+| `/kennisbank/led-driver/` | led driver, led driver vervangen | 1.090 |
+| `/kennisbank/kleurtemperatuur/` | kleurtemperatuur, lichtkleur, wat is kelvin, 5000 en 6500 kelvin | 940 |
+| `/kennisbank/lichtregeling/` | dali verlichting, dali systeem, veegschakeling, daglichtregeling, lichtmanagement | 290 |
+| `/kennisbank/erkende-maatregelen/` | eml maatregelen, eml lijst, erkende maatregelenlijst | 370 |
+| `/kennisbank/voorschakelapparaat/` | voorschakelapparaat tl, evsa | 270 |
+| `/kennisbank/flikkering/` | led lamp knippert, knipperende led lamp | 160 |
+| `/kennisbank/kleurweergave/` | cri 90, cri waarde, ra waarde | 150 |
+| `/kennisbank/ik-waarde/` | ik10, ik08, ik waarde | 120 |
+| `/artikelen/t5-of-t8-led-tl/` | t5 lamp, t8 lamp, g13 en g5 fitting | 480 |
+| `/artikelen/tl-vervangen-door-led/` | tl ombouwen naar led, tl lamp vervangen door led | 260 |
+| `/artikelen/pl-c-of-pl-s/` | pl-s lamp, pl-c lamp, g24d | 220 |
+| `/artikelen/nen-en-12464-1/` | nen-en 12464-1, nbn en 12464-1 | 90 |
+| `/artikelen/lumen-en-lux/` | verschil lux en lumen, candela lumen | 60 |
+| `/artikelen/em-hf-mains-led-tl/` | em/mains, hf tl | klein, staat op 4,5 |
+
+Hele brede termen zoals "lux" en "lumen" hebben ook andere betekenissen; dat volume is dus niet volledig haalbaar. Meet per pagina in Search Console na vier tot zes weken, rond eind januari 2027.
+
+**Volgende ronde:** `stralingshoek`, `levensduur-led`, `ugr-waarde`, `terugverdientijd-led-verlichting` en de sectorpagina's `parkeergarage`, `padel` en `stal`. Die hebben minder zoekvolume.
+
 #### Golf 3: verder binnen
 
 | Pagina | Belangrijkste zoekwoorden | Zoekvolume p/m |

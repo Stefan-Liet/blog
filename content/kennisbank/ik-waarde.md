@@ -11,14 +11,19 @@ De **IK-waarde** geeft aan hoe goed de behuizing van een armatuur bestand is teg
 
 ## In de praktijk
 
-De hoogste klassen, zoals de Europese norm EN 62262 ze indeelt:
+De klassen, zoals de Europese norm EN 62262 ze indeelt. De voorbeelden zijn omgerekend naar een vallend gewicht.
 
-| IK | Slagenergie |
-|---|---|
-| IK07 | 2 joule |
-| IK08 | 5 joule |
-| IK09 | 10 joule |
-| IK10 | 20 joule |
+| IK | Slagenergie | Vergelijkbaar met |
+|---|---|---|
+| IK00 | Geen bescherming | |
+| IK01 tot IK05 | 0,14 tot 0,7 joule | Een lichte tik |
+| IK06 | 1 joule | 0,5 kg van 20 cm hoogte |
+| IK07 | 2 joule | 0,5 kg van 40 cm hoogte |
+| IK08 | 5 joule | 1,7 kg van 30 cm hoogte |
+| IK09 | 10 joule | 5 kg van 20 cm hoogte |
+| IK10 | 20 joule | 5 kg van 40 cm hoogte |
+
+**IK08 of IK10?** IK08 is een degelijke keuze voor een werkplaats of gang. IK10 kiest u waar een harde klap te verwachten is: sporthal, laaddock of een plek met kans op vandalisme.
 
 In een kantoor met een systeemplafond speelt slagvastheid nauwelijks een rol. Dat verandert waar armaturen binnen bereik hangen of geraakt kunnen worden:
 

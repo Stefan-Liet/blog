@@ -2,6 +2,7 @@
 title: "EM, HF en Mains LED TL uitgelegd"
 description: "Welke LED TL-buis werkt in welk armatuur, wat u aan de bedrading moet doen en welke keuze op lange termijn het voordeligst is."
 date: "2026-12-04"
+updated: "2026-12-29"
 image: "magazijn"
 cluster: "overstappen-op-led"
 products: ["led-tl-t8", "led-tl-t5"]
@@ -40,8 +41,54 @@ Twijfelt u? Haal de afdekplaat eraf en lees de sticker op het apparaat.
 
 > Bij projecten met tientallen armaturen weegt de eenmalige ombouw vaak op tegen de jaren extra verbruik en storingen van oude voorschakelapparaten. Reken het door met de [LED-besparingscalculator](/calculators/led-besparing/).
 
+## Wat gebeurt er bij de verkeerde combinatie?
+
+| Buis | In een armatuur met | Gevolg |
+|---|---|---|
+| EM | Elektronisch apparaat (HF) | Brandt niet, flikkert of gaat stuk |
+| EM | Magnetisch, maar oude TL-starter zit er nog in | Brandt niet of flikkert |
+| HF | Magnetisch apparaat | Werkt niet |
+| HF | Elektronisch, niet op de compatibiliteitslijst | Kan werken, maar ook flikkeren of vroeg uitvallen |
+| Mains | Voorschakelapparaat nog aangesloten | Werkt niet goed, kans op schade |
+| TL-buis | Armatuur dat al is omgebouwd naar mains | Gevaarlijk: daarom hoort er een label in |
+
+Test bij twijfel altijd één armatuur voordat u alles bestelt.
+
+## Rekenvoorbeeld: het verschil in verbruik
+
+Honderd LED-buizen van 18 W branden 3.000 uur per jaar. Stroom kost € 0,25 per kWh. Voor een buis op een bestaand voorschakelapparaat rekenen we met ongeveer 10% extra verbruik.
+
+| Route | Per buis | Per jaar | Kosten |
+|---|---:|---:|---:|
+| EM of HF | 19,8 W | 5.940 kWh | € 1.485 |
+| Mains | 18 W | 5.400 kWh | € 1.350 |
+
+Mains scheelt hier **€ 135 per jaar**, dus € 1,35 per buis. De ombouw betaalt zich met stroom alleen dus langzaam terug. Het grotere voordeel is dat er geen oud apparaat meer is dat kan uitvallen.
+
+## Ombouwen naar mains en de CE-markering
+
+Volgens RVO moet een armatuur opnieuw worden gekeurd als het voorschakelapparaat eruit gaat. De CE-markering van de fabrikant geldt dan niet meer, en de aansprakelijkheid ligt bij de installateur die ombouwt. Met een ombouwset van de fabrikant van het armatuur blijft de markering wel gelden ([rvo.nl, maatregel GF2](https://www.rvo.nl/energiemaatregelen/gf2), gecontroleerd december 2026). Neem dit mee in de offerte.
+
 ## Universele buizen
 
-Er bestaan ook buizen die zowel op EM als op Mains werken. Dat geeft flexibiliteit: u begint met alleen een starterwissel en bouwt later om, zonder de buizen opnieuw te kopen.
+Er bestaan ook buizen die zowel op EM als op Mains werken. Op de verpakking staat dan **EM/Mains**. Dat geeft flexibiliteit: u begint met alleen een starterwissel en bouwt later om, zonder de buizen opnieuw te kopen.
 
 Zijn de armaturen zelf aan vervanging toe? Dan hoeft u niet tussen EM, HF en Mains te kiezen. [Maak een gratis lichtplan](/lichtplan/) en zie hoeveel nieuwe LED-armaturen de ruimte nodig heeft.
+
+## Veelgestelde vragen
+
+### Wat betekent EM/Mains op een LED-buis?
+
+De buis werkt in een armatuur met magnetisch voorschakelapparaat en starter, en ook rechtstreeks op 230 V na ombouw. In een armatuur met een elektronisch apparaat past hij niet zonder ombouw.
+
+### Wat is HF bij TL-verlichting?
+
+HF staat voor hoogfrequent. Een elektronisch [voorschakelapparaat](/kennisbank/voorschakelapparaat/) laat de buis op een veel hogere frequentie branden dan het lichtnet. Daardoor start hij direct en flikkert hij minder.
+
+### Hoe weet ik of mijn armatuur EM of HF is?
+
+Zit er een starter in, dan is het EM. Zonder starter is het meestal HF. Zekerheid geeft het label op het apparaat zelf.
+
+### Kan ik een mains-buis zelf aansluiten?
+
+In een bedrijfspand is dat werk voor een vakbekwame installateur. Hij past de bedrading aan, controleert het armatuur en plaatst het label.

@@ -45,3 +45,12 @@ export function breadcrumbLd(items: [name: string, path: string][]) {
     })),
   };
 }
+
+/** Veelgestelde vragen als structured data. */
+export function faqLd(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}

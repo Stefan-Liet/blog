@@ -95,8 +95,8 @@
     "description": "De erkende maatregelenlijst (EML) noemt maatregelen die zich binnen 5 jaar terugverdienen, zoals TL8 naar LED bij meer dan 1.600 branduren."
   },
   "/kennisbank/flikkering/": {
-    "title": "Flikkering van LED: oorzaken, risico’s en oplossing",
-    "description": "Flikkering is het snel wisselen van de lichtsterkte, vaak door een slechte driver. Lees wat de risico’s zijn en hoe u flikkerend licht voorkomt."
+    "title": "LED-lamp knippert of flikkert? Oorzaken en oplossing",
+    "description": "Waarom knippert een LED-lamp? Zoek de oorzaak op in de tabel: driver, dimmer, starter of lekstroom. Met oplossing en de grenswaarden voor flikkering."
   },
   "/kennisbank/gelijkmatigheid/": {
     "title": "Gelijkmatigheid (U0) van verlichting uitgelegd"
@@ -128,13 +128,13 @@
     "title": "Lichtrendement: betekenis en formule in lm/W"
   },
   "/kennisbank/lumen/": {
-    "title": "Wat is lumen? Betekenis en waarden per lamp"
+    "title": "Wat is lumen? Betekenis, tabel en hoeveel u nodig heeft"
   },
   "/kennisbank/lumenmethode/": {
     "title": "Lumenmethode: formule en stappen in het kort"
   },
   "/kennisbank/lux/": {
-    "title": "Wat is lux? Betekenis en waarden per werkplek"
+    "title": "Wat is lux? Betekenis, tabel per ruimte en zelf meten"
   },
   "/kennisbank/onderhoudsfactor/": {
     "title": "Onderhoudsfactor verlichting: waarden en formule"
