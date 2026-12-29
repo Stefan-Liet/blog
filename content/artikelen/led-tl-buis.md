@@ -39,6 +39,8 @@ De tabel hieronder zet de gangbare TL-buizen naast de LED-buizen uit ons assorti
 | T5, 115 cm, 28 W | 2.900 lm | 17 tot 18 W | 1.980 lm (mains) of 2.720 lm (HF) |
 | T5, 145 cm, 35 W | 3.650 lm | Geen losse buis in het assortiment | |
 
+Meer per maat: [LED TL-buis 120 cm](/artikelen/led-tl-buis-120-cm/) en [LED TL-buis 150 cm](/artikelen/led-tl-buis-150-cm/).
+
 Bekijk de actuele uitvoeringen bij [LED TL-buizen T8](/producten/led-tl-t8/) en [LED TL-buizen T5](/producten/led-tl-t5/).
 
 ### Let op de lumen, niet alleen op de watt
@@ -85,6 +87,8 @@ Alleen armaturen met een magnetisch voorschakelapparaat hebben een starter: het 
 - **Mains-buis**: bij de ombouw verdwijnen starter en voorschakelapparaat uit het stroomcircuit.
 - **HF- en T5-armaturen**: er is geen starter.
 
+Hoe u een defecte starter herkent en vervangt, leest u in [TL-starter](/artikelen/tl-starter/).
+
 Laat u bij een EM-buis de oude TL-starter zitten, dan brandt de buis niet of flikkert hij.
 
 ## Ombouwen of een nieuw armatuur?
@@ -96,7 +100,7 @@ Een LED-buis in een bestaand armatuur is de goedkoopste route. Het is niet altij
 - er beeldschermwerk plaatsvindt en de open TL-armaturen verblinden;
 - u aanwezigheidsdetectie of daglichtregeling wilt.
 
-Een waterdicht LED-armatuur van 120 of 150 cm met buis kost in ons assortiment ongeveer € 15 tot € 25 excl. btw, afhankelijk van lengte en aantal buizen. Voor 150 cm T8 is dat bij ons ook de route: de 22 W-buis leveren we als set met een IP65-armatuur.
+Welke soorten er zijn, leest u in [LED TL-armatuur kiezen](/artikelen/led-tl-armatuur/). Een waterdicht LED-armatuur van 120 of 150 cm met buis kost in ons assortiment ongeveer € 15 tot € 25 excl. btw, afhankelijk van lengte en aantal buizen. Voor 150 cm T8 is dat bij ons ook de route: de 22 W-buis leveren we als set met een IP65-armatuur.
 
 De afweging per ruimte, met een tabel voor kantoor, werkplaats, opslag en gang, staat in [LED-buis in een oud TL-armatuur of een nieuw armatuur?](/artikelen/led-buis-of-nieuw-armatuur/). Het stappenplan voor een heel pand vindt u in [TL vervangen door LED: de complete overstapgids](/artikelen/tl-vervangen-door-led/).
 

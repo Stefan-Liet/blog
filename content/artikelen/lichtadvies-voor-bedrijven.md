@@ -84,7 +84,7 @@ Een veelgebruikte route is eerst een online lichtplan om de omvang en het budget
 
 Dat hangt sterk af van wie het maakt en hoe uitgebreid het is. Een volledige DIALux-berekening kost een adviseur tijd per ruimte. Het aantal en de complexiteit van de ruimtes bepalen dus de prijs. Vraag altijd vooraf wat er in het advies zit: alleen een berekening, of ook een armaturenlijst, plattegrond en besparingsberekening. Sommige leveranciers en installateurs nemen een lichtberekening op in hun offerte.
 
-Bij Lampenwijzer is de eerste stap gratis.
+Wie een plan kan maken en wat de prijs bepaalt, leest u in [lichtplan laten maken](/artikelen/lichtplan-laten-maken/). Bij Lampenwijzer is de eerste stap gratis.
 
 ## Wat u gratis krijgt bij Lampenwijzer
 

@@ -17,9 +17,11 @@ De codes die u bij bedrijfsverlichting het vaakst tegenkomt:
 |---|---|---|
 | IP20 | Geen bescherming tegen water | Kantoor, droge gang, toilet zonder douche |
 | IP40 | Tegen kleine deeltjes, niet tegen water | Lichtlijnen in droge, schone hallen en winkels |
-| IP44 | Tegen spatwater | Ruimtes waar af en toe water spat |
-| IP54 | Stofbeschermd, tegen spatwater | Minimum in stoffige of vochtige ruimtes |
-| IP65 | Stofdicht, tegen waterstralen | Werkplaats, parkeergarage, wasplaats, hal |
+| [IP44](/kennisbank/ip44/) | Tegen spatwater | Ruimtes waar af en toe water spat |
+| [IP54](/kennisbank/ip54/) | Stofbeschermd, tegen spatwater | Minimum in stoffige of vochtige ruimtes |
+| [IP65](/kennisbank/ip65/) | Stofdicht, tegen waterstralen | Werkplaats, parkeergarage, wasplaats, hal |
+
+Blijft er water staan, zoals bij een spot in de grond, dan is [IP67](/kennisbank/ip67/) nodig.
 
 Een hoger cijfer is niet altijd beter. Een IP65-armatuur in een droog kantoor kost meer en heeft vaak een minder comfortabele lichtverdeling dan een paneel met IP20. Kies de klasse die bij de ruimte past.
 

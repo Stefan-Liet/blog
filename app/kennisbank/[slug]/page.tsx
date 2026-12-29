@@ -45,7 +45,7 @@ export default async function TermPage({ params }: Params) {
             <li><Link href="/kennisbank/">Kennisbank</Link></li>
             <li>{t.group}</li>
           </ol>
-          <h1>{t.term}</h1>
+          <h1>{t.title}</h1>
           <p className="lede">{t.short}</p>
         </div>
       </header>

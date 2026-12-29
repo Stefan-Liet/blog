@@ -9,6 +9,8 @@ products: []
 
 Wattage zegt hoeveel stroom een lamp gebruikt, niet hoeveel licht hij geeft. Om armaturen eerlijk te vergelijken kijkt u naar het **lichtrendement**: het aantal lumen per watt (lm/W). Hoe hoger, hoe meer licht per kWh.
 
+Een lamp omrekenen doet u met [lumen naar watt](/calculators/lumen-naar-watt/).
+
 ## Zo rekent u het uit
 
 > **Lichtrendement = lichtstroom (lumen) ÷ opgenomen vermogen (watt)**

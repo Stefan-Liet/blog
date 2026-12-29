@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: `${site.url}/` },
     { url: `${site.url}/calculators/led-besparing/` },
+    { url: `${site.url}/calculators/lumen-naar-watt/` },
+    { url: `${site.url}/calculators/lux-berekenen/` },
     { url: `${site.url}/lichtplan/` },
     ...SECTORS.map((s) => ({ url: `${site.url}/lichtplan/${s.slug}/` })),
     { url: `${site.url}/tl-naar-led/` },

@@ -50,4 +50,6 @@ LED PL-lampen zijn soms iets langer of breder dan het origineel, vanwege de driv
 3. Lees het nummer op de voet bij G24 en GX24.
 4. Kies een LED-vervanger die past bij fitting én voorschakelapparaat.
 
+Welk wattage u kiest en wat het oplevert, staat in [PL-lamp vervangen door LED](/artikelen/pl-lamp-vervangen-door-led/).
+
 Vervangt u liever het hele armatuur, bijvoorbeeld oude PL-downlights in een kantoor of gang? Met een [lichtplan voor uw pand](/lichtplan/) ziet u hoeveel LED-armaturen u nodig heeft en waar ze komen.

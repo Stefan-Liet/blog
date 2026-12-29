@@ -87,6 +87,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/producten/">Producten vergelijken</Link></li>
                   <li><Link href="/tl-naar-led/">TL naar LED keuzehulp</Link></li>
                   <li><Link href="/calculators/led-besparing/">LED-besparingscalculator</Link></li>
+                  <li><Link href="/calculators/lux-berekenen/">Lux berekenen</Link></li>
+                  <li><Link href="/calculators/lumen-naar-watt/">Lumen naar watt</Link></li>
                   <li><Link href="/lichtplan/">Gratis lichtplan</Link></li>
                 </ul>
               </div>

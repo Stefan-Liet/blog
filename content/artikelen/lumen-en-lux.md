@@ -47,6 +47,8 @@ Met LED-panelen of TL-armaturen van elk zo'n 4.000 lumen komt u dan uit op ongev
 
 Een stap nauwkeuriger dan deze vuistregel, en net zo snel: [bereken online hoeveel armaturen uw ruimte nodig heeft](/lichtplan/). De tool rekent met uw plafondhoogte, de reflectie van wanden en plafond en de lux die de norm vraagt.
 
+Snel een lamp omrekenen? Gebruik [lumen naar watt](/calculators/lumen-naar-watt/). Voor een ruimte is er [lux berekenen](/calculators/lux-berekenen/).
+
 ## Lumen per watt
 
 Deel de lumen door het vermogen en u weet hoe efficiënt een lamp is. Hoe hoger, hoe meer licht per euro stroom. Bij goede LED TL-buizen ligt dat ruim boven wat een TL-buis haalde.

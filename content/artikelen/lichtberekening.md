@@ -24,6 +24,8 @@ De lumenmethode is de standaardmanier om snel een lichtberekening te maken. De f
 | UF | Benuttingsfactor: welk deel van het licht op het werkvlak aankomt | 0 tot 1 |
 | MF | Onderhoudsfactor: correctie voor veroudering en vervuiling | 0 tot 1 |
 
+Liever niet zelf rekenen? De rekenhulp [lux berekenen](/calculators/lux-berekenen/) vult de factoren voor u in.
+
 Draait u de formule om, dan kunt u ook lux berekenen voor een bestaande installatie: **E<sub>m</sub> = N × Φ × UF × MF ÷ A**. Wat lumen en lux precies zijn, leest u in [het verschil tussen lumen en lux](/artikelen/lumen-en-lux/).
 
 ## Elke factor uitgelegd

@@ -156,6 +156,7 @@ export default function Page() {
             <h2>Tijdlijn</h2>
             <p>Wat al geldt en wat eraan komt.</p>
           </div>
+          <p className="lp-small">Wat u precies rapporteert en wie dat doet, leest u in <Link href="/artikelen/informatieplicht-energiebesparing/">informatieplicht energiebesparing 2027</Link>.</p>
           <ol className="timeline">
             <li><time>24 aug 2023</time><span>T5- en T8-fluorescentiebuizen mogen niet meer op de EU-markt worden gebracht (RoHS). Voorraad mag nog worden verkocht.</span></li>
             <li><time>1 dec 2023</time><span>Vorige deadline informatieplicht. Te laat? Dan meldt u zo snel mogelijk.</span></li>

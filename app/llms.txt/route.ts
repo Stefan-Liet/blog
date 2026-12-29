@@ -37,6 +37,8 @@ ${custom.map((s) => `- [${sectorLabel(s)}](${u(`/lichtplan/${s.slug}/`)})`).join
 ## Rekenhulpen en checks
 - [TL naar LED keuzehulp](${u("/tl-naar-led/")}): welke LED-buis past, en LED-buis, ombouw en nieuw armatuur vergeleken op kosten
 - [LED-besparingscalculator](${u("/calculators/led-besparing/")}): besparing per jaar en terugverdientijd
+- [Lux berekenen](${u("/calculators/lux-berekenen/")}): hoeveel lumen en armaturen een bedrijfsruimte nodig heeft voor de lux uit de norm
+- [Lumen naar watt](${u("/calculators/lumen-naar-watt/")}): lumen en watt omrekenen voor LED, TL, spaarlamp, halogeen en gloeilamp
 - [Energiebesparingsplicht-check](${u("/energiebesparingsplicht/")}): valt een locatie onder de plicht en welke maatregelen voor verlichting gelden
 
 ## Richtwaarden waarmee de lichtplanmaker rekent (NEN-EN 12464-1:2021)

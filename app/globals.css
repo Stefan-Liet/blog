@@ -88,6 +88,8 @@ a:hover { text-decoration-thickness: 2px; }
 .calc__fields { align-content: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 .calc--compact .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .calc__field { display: grid; gap: 0.3rem; }
+.calc__field--wide { grid-column: 1 / -1; }
+.calc__input select { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 0.65rem 0.75rem; text-overflow: ellipsis; }
 .calc__presets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .calc__preset { min-height: 40px; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--step--1); cursor: pointer; }
 .calc__preset:hover { border-color: var(--muted); }

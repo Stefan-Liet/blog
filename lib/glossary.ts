@@ -10,6 +10,8 @@ export const GROUPS = ["Licht en meten", "Lichtberekening", "Armaturen en techni
 export type Term = {
   slug: string;
   term: string;
+  /** Kop boven de pagina, als die uitgebreider is dan het begrip zelf. */
+  title: string;
   short: string;
   synonyms: string[];
   related: string[];
@@ -33,6 +35,7 @@ export function getTerms(): Term[] {
       return {
         slug: file.replace(/\.md$/, ""),
         term: String(data.term),
+        title: String(data.title ?? data.term),
         short: String(data.short),
         synonyms: list(data.synonyms).map((s) => s.toLowerCase()),
         related: list(data.related),
@@ -94,6 +97,11 @@ const PAGE_LINKS: { phrases: string[]; href: string }[] = [
   { phrases: ["bedrijfsverlichting"], href: "/artikelen/bedrijfsverlichting/" },
   { phrases: ["werkplaatsverlichting"], href: "/artikelen/werkplaatsverlichting/" },
   { phrases: ["mains led", "mains-led"], href: "/artikelen/em-hf-mains-led-tl/" },
+  { phrases: ["informatieplicht energiebesparing", "informatieplicht"], href: "/artikelen/informatieplicht-energiebesparing/" },
+  { phrases: ["tl-starter", "led-starter"], href: "/artikelen/tl-starter/" },
+  { phrases: ["led tl-armatuur", "led tl-armaturen", "tl-armatuur", "tl-armaturen"], href: "/artikelen/led-tl-armatuur/" },
+  { phrases: ["pl-lamp vervangen", "pl-lampen", "led pl-lampen"], href: "/artikelen/pl-lamp-vervangen-door-led/" },
+  { phrases: ["lux berekenen", "hoeveel lumen"], href: "/calculators/lux-berekenen/" },
   { phrases: ["tl vervangen door led", "tl vervangen"], href: "/artikelen/tl-vervangen-door-led/" },
 ];
 
