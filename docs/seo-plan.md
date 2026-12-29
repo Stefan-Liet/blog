@@ -1,0 +1,307 @@
+# SEO-plan lampenwijzer.nl
+
+Opgesteld op 29 december 2026. Bronnen: Search Console (13 t/m 26 december), Ahrefs en OpenSEO (zoekvolumes Nederland), en een controle van alle 85 pagina's in de sitemap.
+
+## Kern
+
+1. **Top 10** is haalbaar voor specifieke zoekopdrachten en de rekenhulpen. Voor brede termen als "bedrijfsverlichting" duurt het langer: daar staan nu alleen webshops, en lampenwijzer.nl heeft nog geen autoriteit (Domain Rating 0).
+2. **2.000 vertoningen per dag** vraagt ongeveer vier keer zoveel als nu (gemiddeld 469 per dag over 22 t/m 26 december). Het plan voegt 49 pagina's toe, in drie golven.
+3. **Eerst repareren, dan uitbreiden.** Google heeft een deel van de site nog niet opgehaald, en meerdere pagina's concurreren met elkaar op hetzelfde zoekwoord.
+
+## Waar we nu staan
+
+| Meting | Stand |
+|---|---|
+| Vertoningen, 13 t/m 26 december | 2.873 |
+| Klikken | 2 |
+| Vertoningen op positie 1 t/m 20 | 9% (234 van 2.642 met bekend zoekwoord) |
+| Pagina's in de sitemap | 85 |
+| Pagina's met minstens één vertoning | 62 |
+| Metatitels langer dan 60 tekens | 35 van 85 |
+| Metabeschrijvingen langer dan 155 tekens | 31 van 85 |
+| Metabeschrijvingen korter dan 110 tekens | 6 van 85 |
+
+**Wat posities drukt**
+
+- **Niet alles is geïndexeerd.** Van 20 gecontroleerde pagina's waren er 7 nog niet door Google opgehaald: de lichtplannen voor horeca, winkel, terrein en sportveld, en de begrippen UGR, lux en levensduur.
+- **Pagina's concurreren met elkaar.** "tl vervangen door led" verdeelt zich over drie pagina's, "t8 tl buis" over vier.
+- **De besparingscalculator is bijna leeg.** De pagina heeft 77 woorden en geen uitleg, rekenvoorbeeld, veelgestelde vragen of structured data.
+- **Titels missen het zoekwoord.** De homepage heet "De juiste verlichting. Een betere keuze." en begrippen heten "Lux: wat is het?".
+
+## Doelen en hoe we meten
+
+| Doel | Meting |
+|---|---|
+| Top 10 voor de prioriteitspagina's | Positie per pagina op het vaste hoofdzoekwoord hieronder |
+| 2.000+ vertoningen per dag | Gemiddelde over 7 dagen |
+| De vertoningen zijn echt iets waard | Aandeel vertoningen op positie 1 t/m 20, nu 9% |
+
+Stuur niet op de gemiddelde positie van de hele site. Nieuwe pagina's beginnen laag en trekken dat gemiddelde omlaag, ook als het goed gaat. Vertoningen rond positie 70 leveren bovendien vrijwel geen klikken op.
+
+## Doel 1: prioriteitspagina's naar de top 10
+
+| Pagina | Hoofdzoekwoord | Kans op top 10 | Wat er moet gebeuren |
+|---|---|---|---|
+| `/calculators/led-besparing/` | led besparing berekenen | Goed | Investering en terugverdientijd toevoegen, voorinstellingen voor TL, PL en halogeen, formule, twee rekenvoorbeelden, vragen, structured data |
+| `/tl-naar-led/` | led tl in bestaande armatuur | Goed | Titel op keuzehulp richten, niet langer op "tl vervangen door led", dat naar de gids gaat |
+| `/lichtplan/` | lichtplan maken online, gratis lichtplan | Goed | Duidelijk zakelijk maken. "lichtplan maken" zelf toont vooral woonkameradvies |
+| `/artikelen/em-hf-mains-led-tl/` | em mains led tl | Staat al rond 4,5 | Vasthouden, meer interne links |
+| `/artikelen/led-high-bay/` | led high bay | Goed | Keuzetabel hoogte, lumen en aantal. Staat op losse termen al op 8 tot 10 |
+| `/artikelen/tl-vervangen-door-led/` | tl vervangen door led | Redelijk | Stappen met schema per type, ombouwen, dubbele buis en zonder starter erin verwerken |
+| `/lichtplan/kantoor/` | kantoorverlichting | Redelijk | Uitbreiden met armatuurkeuze en voorbeeldplan |
+| `/artikelen/werkplaatsverlichting/` | werkplaatsverlichting | Redelijk | `/lichtplan/werkplaats/` gaat over berekenen, dit artikel over kiezen |
+| `/artikelen/led-paneel-60x60/` | led paneel 60x60 | Redelijk | Vergelijkingstabel met echte producten |
+| `/energiebesparingsplicht/` | energiebesparingsplicht verlichting | Redelijk | Op verlichting richten. De brede term is van RVO, IPLO en brancheverenigingen |
+| `/artikelen/led-tl-buis/` | led tl buis | Lange termijn | Hoofdpagina van alle TL-artikelen |
+| `/artikelen/bedrijfsverlichting/` | bedrijfsverlichting | Lange termijn | Hoofdpagina van alle sectoren |
+
+"led besparing berekenen" en "led besparingscalculator" hebben elk maar zo'n 10 zoekopdrachten per maand. De calculator levert dus klanten op, maar nauwelijks vertoningen. Daarom komen er twee rekenhulpen bij met meer vraag: lumen naar watt en lux berekenen.
+
+### Dubbele pagina's samenvoegen
+
+Met een permanente doorverwijzing (301). Eerst de unieke tekst overnemen en de interne links aanpassen.
+
+| Oude pagina | Gaat naar |
+|---|---|
+| `/kennisbank/nen-en-12464-1/` | `/artikelen/nen-en-12464-1/` |
+| `/kennisbank/ugr/` | `/artikelen/ugr-waarde/` |
+| `/kennisbank/t8-en-t5/` | `/artikelen/t5-of-t8-led-tl/` |
+| `/kennisbank/terugverdientijd/` | `/artikelen/terugverdientijd-led-verlichting/` |
+| `/kennisbank/energiebesparingsplicht/` | `/energiebesparingsplicht/` |
+| `/onderwerpen/kennisbank/` | `/kennisbank/` |
+`/kennisbank/lux/`, `/kennisbank/lumen/` en `/artikelen/lumen-en-lux/` blijven naast elkaar bestaan. Elk krijgt een eigen vraag: wat is lux, wat is lumen en wat is het verschil.
+
+### Links van andere sites
+
+Zonder verwijzingen blijft de top 10 voor concurrerende termen moeilijk. Begin met een redactionele link vanaf de eigen winkels waar dat past. Bied daarna de energiebesparingsplicht-check, de checklist en de lichtplantool aan bij installateurs, brancheverenigingen en vakmedia. Koop geen links.
+
+## Doel 2: naar 2.000+ vertoningen per dag
+
+2.000 per dag is ongeveer 61.000 per maand.
+
+| Bron | Zoekopdrachten per maand |
+|---|---:|
+| Bestaande pagina's, kernzoekwoorden | 30.680 |
+| 49 nieuwe pagina's | 60.690 |
+| Samen | 91.370 |
+
+Het doel vraagt dus vertoningen bij ongeveer twee derde van deze zoekopdrachten, plus wat er aan langere zoekopdrachten bij komt. Dat is ambitieus maar mogelijk. Twee kanttekeningen:
+
+- **De vier IP-pagina's zijn samen goed voor 18.150 zoekopdrachten.** Ze passen bij de site, maar een deel van de zoekers bedoelt een stopcontact of telefoon. Verwacht hier veel vertoningen en minder klanten.
+- **Zoekvolumes zijn schattingen.** Ahrefs en OpenSEO lopen soms flink uiteen: "tl vervangen door led" is 200 bij de een en 90 bij de ander.
+
+### Bestaande pagina's
+
+| Pagina | Belangrijkste zoekwoorden | Zoekvolume p/m |
+|---|---|---:|
+| `/artikelen/led-tl-buis/` | led tl buis, tl buis, led tl | 10.500 |
+| `/artikelen/tl-vervangen-door-led/` | tl buis vervangen, tl vervangen door led, tl lampen vervangen door led | 2.200 |
+| `/lichtplan/` | lichtplan, lichtplan maken, lichtplan advies | 2.870 |
+| `/lichtplan/kantoor/` | kantoorverlichting, kantoor verlichting, verlichting kantoor | 1.780 |
+| `/artikelen/werkplaatsverlichting/` | led verlichting werkplaats, werkplaats verlichting, werkplaats verlichting led | 1.400 |
+| `/artikelen/bedrijfsverlichting/` | bedrijfsverlichting led, bedrijfsverlichting | 350 |
+| `/lichtplan/bedrijfshal/` | led verlichting bedrijfshal, energiezuinige verlichting bedrijfshal, verlichting bedrijfshal | 880 |
+| `/artikelen/led-high-bay/` | led high bay, high bay, high bay led | 650 |
+| `/artikelen/led-paneel-60x60/` | led paneel 60x60, led paneel 60x60 4000k | 900 |
+| `/energiebesparingsplicht/` | energiebesparingsplicht, energiebesparingsplicht bedrijven, energiebesparingsplicht 2027 | 1.350 |
+| `/kennisbank/ip-waarde/` | ip waarde, ip waarde tabel, ip-waarde | 900 |
+| `/kennisbank/lumen/` | lumen betekenis, wat is lumen, wat betekent lumen | 1.200 |
+| `/kennisbank/kleurtemperatuur/` | kelvin lichtkleur, lichtkleur, lichtkleur kelvin | 900 |
+| `/kennisbank/led-driver/` | led driver, led driver dimbaar, wat is een led driver | 1.100 |
+| Overige sectorpagina’s (horeca, winkel, gevel, stal, terrein, sportveld, parkeergarage, magazijn, padel) | horeca verlichting, led verlichting horeca, winkelverlichting led | 3.700 |
+### Nieuwe pagina's
+
+Volume is de som van de meegetelde zoekwoorden, meestal uit Ahrefs en voor enkele termen uit OpenSEO.
+
+#### Golf 1
+
+| Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
+|---|---|---|---:|
+| `/calculators/lumen-naar-watt/` | Lumen naar watt omrekenen: calculator en tabel | lumen watt, lumen naar watt, 470 lumen is hoeveel watt | 5.650 |
+| `/calculators/lux-berekenen/` | Lux berekenen: hoeveel lumen heeft uw ruimte nodig? | hoeveel lumen nodig, lumen naar lux*, hoeveel lumen | 1.040 |
+| `/kennisbank/ip44/` | IP44: betekenis en wanneer het buiten genoeg is | ip44, ip44 buiten, ip44 betekenis | 8.600 |
+| `/kennisbank/ip65/` | IP65: betekenis, waterdichtheid en toepassing | ip65, ip65 betekenis, wat is ip65 | 4.100 |
+| `/kennisbank/ip54/` | IP54: betekenis en verschil met IP44 en IP65 | ip54, ip54 betekenis | 2.600 |
+| `/kennisbank/ip67/` | IP67: betekenis en wanneer u het nodig heeft | ip67, ip67 waterdicht, ip67 betekenis | 2.850 |
+| `/artikelen/led-tl-armatuur/` | LED TL-armatuur kiezen: compleet of losse buis? | led tl armatuur, tl armatuur, led tl armatuur compleet | 6.300 |
+| `/artikelen/led-tl-buis-120-cm/` | LED TL-buis 120 cm: wattage, lumen en type kiezen | led tl buis 120cm, tl buis 120 cm, led tl 120 cm | 1.600 |
+| `/artikelen/led-tl-buis-150-cm/` | LED TL-buis 150 cm: welke vervangt 58 watt? | led tl buis 150cm, led tl 150cm, led tl buis 150 cm | 950 |
+| `/artikelen/tl-starter/` | TL-starter: functie, vervangen en de LED-starter | starter tl lamp, tl starter, starter tl lamp vervangen | 750 |
+| `/artikelen/pl-lamp-vervangen-door-led/` | PL-lamp vervangen door LED: zo kiest u de juiste | pl lamp, pl lamp vervangen door led, pl lamp led | 500 |
+| `/artikelen/lichtplan-laten-maken/` | Lichtplan laten maken: kosten en wat u krijgt | lichtplan laten maken, lichtplan laten maken kosten, lichtplan aanvragen | 1.130 |
+| `/artikelen/informatieplicht-energiebesparing/` | Informatieplicht energiebesparing 2027 voor bedrijven | informatieplicht energiebesparing bedrijven, informatieplicht energiebesparing 2027 | 500 |
+
+#### Golf 2
+
+| Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
+|---|---|---|---:|
+| `/artikelen/noodverlichting/` | Noodverlichting voor bedrijven: soorten en keuze | noodverlichting, noodverlichting led, led noodverlichting | 2.750 |
+| `/artikelen/noodverlichting-eisen/` | Noodverlichting: eisen en wanneer het verplicht is | noodverlichting bouwbesluit, noodverlichting eisen, onderhoud noodverlichting verplicht | 350 |
+| `/artikelen/noodverlichting-keuren/` | Noodverlichting keuren en onderhouden: zo werkt het | noodverlichting keuren, onderhoud noodverlichting, noodverlichting keuring | 500 |
+| `/artikelen/noodverlichting-accu-vervangen/` | Accu van noodverlichting vervangen: type en stappen | noodverlichting accu, led noodverlichting met accu, noodverlichting batterij | 950 |
+| `/artikelen/centrale-of-decentrale-noodverlichting/` | Centrale of decentrale noodverlichting: het verschil | decentrale noodverlichting, centrale noodverlichting | 350 |
+| `/artikelen/noodverlichting-per-ruimte/` | Noodverlichting in trappenhuis, fabriek en buiten | noodverlichting fabriek, noodverlichting trappenhuis, noodverlichting buiten | 850 |
+| `/kennisbank/noodverlichting-werking/` | Wanneer gaat noodverlichting automatisch branden? | wanneer gaat de noodverlichting automatisch branden, wanneer gaat noodverlichting automatisch branden, waarvoor is noodverlichting bedoeld | 350 |
+| `/artikelen/led-paneel/` | LED-paneel kiezen: maten, lumen en montage | led paneel, led plafond paneel, led paneel systeemplafond | 2.200 |
+| `/artikelen/led-paneel-30x120/` | LED-paneel 30x120: waar past het en wat kiest u? | led paneel 30x120, led paneel 120x30, led paneel 30x120 opbouw | 900 |
+| `/artikelen/led-paneel-60x120/` | LED-paneel 60x120: lumen, UGR en aantal berekenen | led paneel 60x120, led paneel 60 x 120, led paneel 60x120 dimbaar | 350 |
+| `/artikelen/led-paneel-opbouw/` | LED-paneel als opbouw: frame, kabel of inbouw | opbouw led paneel, led paneel opbouw, led opbouw paneel | 550 |
+| `/artikelen/led-breedstraler/` | LED-breedstraler kiezen voor gevel en terrein | led breedstraler, breedstraler led, led breedstraler buiten | 1.150 |
+| `/artikelen/high-bay-100w-150w-200w/` | High bay van 100, 150 of 200 watt: welke past? | led high bay 200w, led high bay 100w, led high bay 150w | 450 |
+| `/artikelen/waterdicht-tl-armatuur/` | Waterdicht TL-armatuur: IP65 voor vochtige ruimtes | tl armatuur spatwaterdicht, tl armatuur waterdicht, led tl waterdicht | 400 |
+| `/artikelen/halogeen-vervangen-door-led/` | Halogeen vervangen door LED: trafo, dimmer en watt | halogeen vervangen door led, kun je 12 volt halogeen vervangen door led, halogeen spot vervangen door led | 1.100 |
+| `/kennisbank/gu10-fitting/` | GU10-fitting: herkennen en de juiste LED-spot kiezen | gu10 fitting, fitting gu10 | 2.350 |
+
+#### Golf 3
+
+| Pagina | Metatitel | Belangrijkste zoekwoorden | Zoekvolume p/m |
+|---|---|---|---:|
+| `/kennisbank/lampfittingen/` | Lampfittingen voor TL en PL: G13, G5, G23 en G24 | g13 fitting*, lamp fitting types, g23 fitting* | 580 |
+| `/kennisbank/4000-kelvin/` | 4000 kelvin: neutraal wit licht voor de werkplek | 4000k*, 4000 kelvin, 4000 kelvin kleur | 670 |
+| `/kennisbank/3000-kelvin/` | 3000 kelvin: warm wit licht voor horeca en winkel | 3000 kelvin, 3000 kelvin kleur | 500 |
+| `/kennisbank/dali/` | DALI-verlichting: dimmer, driver en bekabeling | dali dimmer, dali driver | 500 |
+| `/artikelen/led-tl-buis-60-en-90-cm/` | LED TL-buis 60 en 90 cm: vervangtabel en keuze | tl buis 60 cm, led tl buis 90 cm, led tl lamp 60 cm | 750 |
+| `/artikelen/verlichting-met-bewegingssensor/` | LED-verlichting met bewegingssensor voor bedrijven | led verlichting met bewegingssensor, verlichting met bewegingssensor, led tl met bewegingssensor | 650 |
+| `/artikelen/loodsverlichting/` | Loodsverlichting met LED: lux, hoogte en armatuur | loods verlichting, led verlichting voor loods, led verlichting loods | 650 |
+| `/artikelen/industriele-verlichting/` | Industriële LED-verlichting: eisen per omgeving | industriele verlichting, industriele led verlichting, industriele verlichting led | 400 |
+| `/artikelen/slimme-kantoorverlichting/` | Slimme kantoorverlichting: sensoren en besparing | slimme kantoorverlichting, slimme kantoor verlichting, slimme verlichting kantoor | 410 |
+| `/artikelen/bedrijfsverlichting-buiten/` | Bedrijfsverlichting buiten: gevel, terrein en ingang | bedrijfsverlichting buiten | 150 |
+| `/artikelen/lichtmast/` | Lichtmast voor bedrijfsterrein: hoogte en afstand | lichtmast*, parkeerplaats verlichting* | 970 |
+| `/artikelen/3-fase-railverlichting-winkel/` | 3-fase railverlichting voor winkel en showroom | railverlichting 3 fase, 3-fase railverlichting, winkelverlichting railsysteem | 430 |
+| `/lichtplan/praktijk/` | Praktijkverlichting: lichtplan voor zorg en huisarts | praktijk verlichting, lichtplan gezondheidszorg, lichtplan zorg | 310 |
+| `/lichtplan/sporthal/` | Sporthalverlichting: lux per sport en lichtplan | verlichting sporthal, slimme verlichting sporthal | 190 |
+| `/artikelen/explosieveilige-verlichting/` | Explosieveilige verlichting: ATEX-zones uitgelegd | explosieveilige tl verlichting, atex verlichting* | 220 |
+| `/artikelen/lichtplan-voorbeeld/` | Lichtplan voorbeeld: zo ziet een zakelijk plan eruit | wat is een lichtplan, lichtplan voorbeeld, hoe maak je een lichtplan | 500 |
+| `/artikelen/erkende-maatregelen-kantoren/` | Erkende maatregelen voor kantoren: verlichting | erkende maatregelen kantoren | 150 |
+| `/kennisbank/luxmeter/` | Luxmeter gebruiken: zo meet u het licht op de werkplek | lux meter | 200 |
+| `/artikelen/tl-buis-weggooien/` | TL-buis weggooien: waar levert u hem in? | tl buis afval, tl buis inleveren | 300 |
+| `/artikelen/subsidie-led-verlichting/` | Subsidie op LED-verlichting voor bedrijven: EIA en meer | subsidie led verlichting*, subsidie led verlichting bedrijven* | 40 |
+### Bewust niet meegenomen
+
+- **Consument en wonen:** lichtplan woonkamer, keuken en badkamer, railverlichting keuken, E27-lampen, inbouwspots badkamer, tuinverlichting en kerstverlichting.
+- **Andere betekenis:** Dalí de schilder, kelvin naar celsius, personen met de naam Kelvin of Lux, `.eml`-bestanden en stopcontacten.
+- **Losse pagina's die elkaar in de weg zitten:** "tl ombouwen naar led" en "tl zonder starter" horen in de bestaande TL-gids, omdat Google ze als hetzelfde onderwerp behandelt.
+- **Plaatsnamen:** geen pagina per stad zonder vestiging of project daar.
+
+### Eisen aan elke nieuwe pagina
+
+1. Direct antwoord in de eerste alinea.
+2. Minstens één eigen onderdeel: een rekenvoorbeeld, keuzetabel, rekenhulp of productvergelijking uit het eigen assortiment.
+3. Normen, wetten en subsidies gecontroleerd bij de bron, met link en datum.
+4. Minimaal drie interne links ernaartoe en een link naar de hoofdpagina van het onderwerp.
+5. Een pagina zonder eigen inhoud gaat niet online. Veel dunne pagina's tegelijk is bij een nieuw domein een risico.
+
+## Metadata
+
+### Regels
+
+- **Titel:** maximaal 60 tekens, zoekwoord vooraan, elke titel uniek. "| Lampenwijzer" alleen als het past.
+- **Beschrijving:** 110 tot 155 tekens, met het zoekwoord en een concrete reden om te klikken.
+- **H1:** één per pagina, zelfde onderwerp als de titel.
+- **Controle:** de build stopt bij een te lange, ontbrekende of dubbele titel of beschrijving.
+
+Google kan titels en beschrijvingen zelf aanpassen in de zoekresultaten. Dat is niet volledig te sturen.
+
+### Technisch
+
+- Kennisbankbegrippen krijgen eigen velden voor titel en beschrijving, in plaats van het vaste "wat is het?".
+- De achtervoeging "| Lampenwijzer" wordt niet langer automatisch aan elke titel geplakt.
+- Structured data toevoegen: `WebApplication` voor de calculators en kruimelpad voor artikelen, begrippen en producten.
+- `lastmod` in de sitemap voor alle pagina's, niet alleen artikelen.
+
+### Nieuwe titels en beschrijvingen voor bestaande pagina's
+
+| Pagina | Metatitel | Metabeschrijving |
+|---|---|---|
+| `/` | Zakelijke verlichting: advies en lichtplan | Lampenwijzer | Praktisch verlichtingsadvies voor bedrijven. Maak gratis een lichtplan, bereken uw besparing met LED en lees welke lamp bij uw ruimte past. |
+| `/calculators/led-besparing/` | LED-besparing berekenen: gratis calculator | Lampenwijzer | Bereken wat uw bedrijf per jaar bespaart met LED. Vul aantal lampen, wattage, branduren en stroomprijs in en zie direct het verschil in kWh en euro’s. |
+| `/lichtplan/` | Lichtplan maken voor uw bedrijf: gratis en online | Maak gratis online een lichtplan voor uw bedrijfspand. Upload de plattegrond en zie hoeveel armaturen u nodig heeft volgens NEN-EN 12464-1. |
+| `/tl-naar-led/` | TL naar LED: keuzehulp voor buis, ombouw of armatuur | Welke LED-buis past in uw TL-armatuur, of is een nieuw armatuur slimmer? Vul uw situatie in en vergelijk de besparing en de terugverdientijd. |
+| `/energiebesparingsplicht/` | Energiebesparingsplicht 2027: check uw verlichting | Valt uw bedrijf onder de energiebesparingsplicht? Doe de check, zie welke maatregelen voor verlichting gelden en wat er in 2027 verandert. |
+| `/whitepaper/` | Checklist energiebesparingsplicht 2027 (gratis pdf) | Gratis checklist voor ondernemers en facility managers: valt u onder de energiebesparingsplicht en wat meldt u vóór 1 december 2027 over verlichting? |
+| `/lichtplan/kantoor/` | Kantoorverlichting: 500 lux en UGR 19 in uw lichtplan | Kantoorverlichting volgens de norm: 500 lux op het bureau, UGR 19 en Ra 80. Bereken gratis hoeveel LED-panelen u nodig heeft, met verbruik. |
+| `/lichtplan/magazijn/` | Magazijnverlichting: lux, armaturen en lichtplan | Magazijnverlichting met LED: 150 lux in gangpaden, 300 lux bij orderpicking. Bereken gratis het aantal highbays, het verbruik en de terugverdientijd. |
+| `/lichtplan/bedrijfshal/` | LED-verlichting bedrijfshal: bereken uw lichtplan | LED-verlichting voor uw bedrijfshal: 300 lux algemeen, 500 lux bij montage. Bereken gratis hoeveel highbays u nodig heeft en wat de overstap oplevert. |
+| `/lichtplan/werkplaats/` | Verlichting werkplaats berekenen: gratis lichtplan | Blijft zoals hij is |
+| `/lichtplan/school/` | Schoolverlichting: lichtplan voor het klaslokaal | Schoolverlichting met LED: 300 tot 500 lux, UGR 19 en goed licht op het bord. Bereken gratis hoeveel armaturen een lokaal nodig heeft. |
+| `/lichtplan/winkel/` | Winkelverlichting: lux, kleurweergave en lichtplan | Winkelverlichting met LED: 300 lux algemeen, 500 lux bij de kassa en Ra 80 of hoger. Bereken gratis de basisverlichting en uw besparing. |
+| `/lichtplan/parkeergarage/` | Verlichting parkeergarage: LED, lux en sensoren | Verlichting voor parkeergarage of laaddock: 75 lux op rijbanen en vakken, meer bij in- en uitritten. Bereken gratis het aantal LED-armaturen. |
+| `/lichtplan/horeca/` | Horecaverlichting: licht voor keuken, zaal en bar | Horecaverlichting: 500 lux in de keuken en sfeer in het restaurant. Bereken gratis hoeveel LED-armaturen uw keuken nodig heeft, met verbruik. |
+| `/lichtplan/showroom/` | Showroomverlichting: basislicht en accenten plannen | Showroomverlichting: 300 lux algemeen, accentlicht op producten en goede kleurweergave. Bereken gratis hoeveel LED-armaturen u nodig heeft. |
+| `/lichtplan/terrein/` | Terreinverlichting: lux, regels en plan op maat | Terreinverlichting voor bedrijfsterrein, parkeerplaats of laadperron: de lichtniveaus uit EN 12464-2, regels voor lichthinder en een plan op maat. |
+| `/lichtplan/gevel/` | Gevelverlichting bedrijfspand: regels en lichtplan | Gevelverlichting voor uw bedrijfspand: de grenswaarden voor lichthinder, wat de wet zegt en hoe u de gevel mooi en zonder overlast verlicht. |
+| `/lichtplan/sportveld/` | Sportveldverlichting: lux voor voetbal en tennis | LED-sportveldverlichting: welke lux KNVB en KNLTB vragen, de klassen uit EN 12193 en de regels rond 23.00 uur. Met een plan op maat. |
+| `/lichtplan/padel/` | Padelbaanverlichting: hoeveel lux en welke armaturen? | Blijft zoals hij is |
+| `/lichtplan/stal/` | Stalverlichting: eisen en LED voor vee en pluimvee | LED-stalverlichting: wat de wet vraagt voor varkens, pluimvee en kalkoenen, het advies voor melkvee en een plan op maat met offerte. |
+| `/kennisbank/` | Kennisbank verlichting: van lux en lumen tot UGR | Begrippen over bedrijfsverlichting kort uitgelegd: lumen, lux, UGR, kleurweergave, IP-waarde en branduren, met de getallen die u nodig heeft. |
+| `/kennisbank/benuttingsfactor/` | Benuttingsfactor: betekenis en waarden bij verlichting | Blijft zoals hij is |
+| `/kennisbank/branduren/` | Branduren van verlichting: betekenis en berekening | Blijft zoals hij is |
+| `/kennisbank/eia/` | EIA voor LED-verlichting: zo werkt de aftrek | Blijft zoals hij is |
+| `/kennisbank/erkende-maatregelen/` | Erkende maatregelenlijst (EML) voor verlichting | De erkende maatregelenlijst (EML) noemt maatregelen die zich binnen 5 jaar terugverdienen, zoals TL8 naar LED bij meer dan 1.600 branduren. |
+| `/kennisbank/flikkering/` | Flikkering van LED: oorzaken, risico’s en oplossing | Flikkering is het snel wisselen van de lichtsterkte, vaak door een slechte driver. Lees wat de risico’s zijn en hoe u flikkerend licht voorkomt. |
+| `/kennisbank/gelijkmatigheid/` | Gelijkmatigheid (U0) van verlichting uitgelegd | Blijft zoals hij is |
+| `/kennisbank/ik-waarde/` | IK-waarde: betekenis en tabel voor slagvastheid | Blijft zoals hij is |
+| `/kennisbank/ip-waarde/` | IP-waarde: betekenis en tabel van IP20 tot IP68 | Blijft zoals hij is |
+| `/kennisbank/kleurtemperatuur/` | Lichtkleur in kelvin: van 2700K tot 6500K | Blijft zoals hij is |
+| `/kennisbank/kleurweergave/` | Ra-waarde en CRI: kleurweergave van verlichting | Blijft zoals hij is |
+| `/kennisbank/led-driver/` | LED-driver: wat is het en welke heeft u nodig? | Een LED-driver zet 230 V om in de stroom die de LED’s nodig hebben. Hij bepaalt mede de levensduur, de flikkering en of een armatuur dimbaar is. |
+| `/kennisbank/levensduur-led/` | Levensduur van LED: L70, L80 en B10 uitgelegd | Blijft zoals hij is |
+| `/kennisbank/lichtregeling/` | Lichtregeling: sensoren, daglicht en DALI vergeleken | Lichtregeling schakelt of dimt verlichting automatisch met sensoren, tijdschakeling of DALI. Lees welke regeling past en wat u ermee bespaart. |
+| `/kennisbank/lichtrendement/` | Lichtrendement: betekenis en formule in lm/W | Blijft zoals hij is |
+| `/kennisbank/lumen/` | Wat is lumen? Betekenis en waarden per lamp | Blijft zoals hij is |
+| `/kennisbank/lumenmethode/` | Lumenmethode: formule en stappen in het kort | Blijft zoals hij is |
+| `/kennisbank/lux/` | Wat is lux? Betekenis en waarden per werkplek | Blijft zoals hij is |
+| `/kennisbank/onderhoudsfactor/` | Onderhoudsfactor verlichting: waarden en formule | Blijft zoals hij is |
+| `/kennisbank/reflectiefactor/` | Reflectiefactor van plafond, wand en vloer | Blijft zoals hij is |
+| `/kennisbank/ruimte-index/` | Ruimte-index berekenen: formule en voorbeeld | Blijft zoals hij is |
+| `/kennisbank/stralingshoek/` | Stralingshoek van LED: welke hoek kiest u? | Blijft zoals hij is |
+| `/kennisbank/voorschakelapparaat/` | Voorschakelapparaat: EM of HF herkennen bij TL | Blijft zoals hij is |
+| `/kennisbank/werkvlak/` | Werkvlak: op welke hoogte meet u de lux? | Blijft zoals hij is |
+| `/over/` | Over Lampenwijzer: wie we zijn en hoe we werken | Lampenwijzer geeft zakelijk verlichtingsadvies en is een initiatief van Lampgoedkoop Pro. Lees hoe we werken en omgaan met producten en links. |
+| `/privacy/` | Privacyverklaring | Lampenwijzer | Lees hoe Lampenwijzer en Lampgoedkoop Pro omgaan met uw gegevens, onder meer bij de lichtplantool, de offerteaanvraag en de checklist. |
+| `/producten/` | LED-lampen vergelijken: TL, PL en GU10-spots | Vergelijk LED TL-buizen, PL-lampen en GU10-spots op vermogen, lichtstroom, lumen per watt en prijs. Zo kiest u de juiste vervanger voor uw bedrijf. |
+| `/producten/led-tl-t8/` | LED TL T8 vergelijken: 60 en 120 cm op lm/W en prijs | Blijft zoals hij is |
+| `/producten/led-tl-t5/` | LED TL T5 vergelijken: G5-buizen op watt en lumen | Vergelijk LED-vervangers voor T5-buizen met G5-fitting. Er zijn buizen voor netspanning en voor HF: zie per product welke bij u past. |
+| `/producten/led-pl-c/` | LED PL-C vergelijken: G24d-lampen op watt en lumen | Blijft zoals hij is |
+| `/producten/led-pl-s/` | LED PL-S vergelijken: G23-lampen op watt en lumen | Blijft zoals hij is |
+| `/producten/led-pl-l/` | LED PL-L vergelijken: 2G11-lampen op watt en lumen | Blijft zoals hij is |
+| `/producten/gu10-spots/` | GU10 LED-spots vergelijken op lumen, watt en prijs | Blijft zoals hij is |
+| `/onderwerpen/overstappen-op-led/` | Overstappen op LED: gidsen voor TL, PL en halogeen | Blijft zoals hij is |
+| `/onderwerpen/toepassingen/` | Verlichting per ruimte: kantoor, hal en werkplaats | Blijft zoals hij is |
+| `/onderwerpen/vergelijken/` | Verlichting vergelijken: armaturen, panelen en buizen | Blijft zoals hij is |
+| `/onderwerpen/energie-besparen/` | Energie besparen met verlichting in uw bedrijf | Wat kost verlichting uw bedrijf per jaar en wanneer is LED terugverdiend? Lees hoe u rekent en welke regels er voor bedrijven gelden. |
+| `/artikelen/lichtberekening/` | Lichtberekening maken: formule en rekenvoorbeeld | Blijft zoals hij is |
+| `/artikelen/lichtadvies-voor-bedrijven/` | Lichtadvies voor bedrijven: inhoud en kosten | Blijft zoals hij is |
+| `/artikelen/led-verlichting-garage/` | LED-verlichting garage: lux en armaturen per zone | LED-verlichting voor uw garage: 300 lux in de werkplaats, 500 lux bij reparatie en 75 lux in het parkeerdeel. Met eisen en tips per zone. |
+| `/artikelen/led-tl-buis/` | LED TL-buis kiezen: maat, wattage en type | Blijft zoals hij is |
+| `/artikelen/led-paneel-60x60/` | LED-paneel 60x60 kiezen: lumen, UGR en montage | Blijft zoals hij is |
+| `/artikelen/led-lichtlijn/` | LED-lichtlijn: wanneer kiest u lijnverlichting? | Blijft zoals hij is |
+| `/artikelen/led-high-bay/` | LED high bay kiezen: hoogte, lumen en stralingshoek | Blijft zoals hij is |
+| `/artikelen/led-downlight/` | LED-downlight kiezen: lumen, zaagmaat en UGR | Blijft zoals hij is |
+| `/artikelen/led-armatuur/` | LED-armatuur kiezen: welk type past bij uw ruimte? | Welk LED-armatuur past bij uw ruimte? Vergelijk paneel, lichtlijn, high bay, downlight en spot op montagehoogte, IP-waarde en UGR. |
+| `/artikelen/bedrijfsverlichting/` | Bedrijfsverlichting: LED kiezen in zes stappen | Bedrijfsverlichting op LED in zes stappen: inventarisatie, de norm per ruimte, armatuurkeuze, lichtplan, besparing en energiebesparingsplicht. |
+| `/artikelen/ugr-waarde/` | UGR-waarde: betekenis en grenswaarden per ruimte | De UGR-waarde geeft aan hoeveel verblinding verlichting geeft. Zie de grens voor kantoor, werkplaats en magazijn en herken een armatuur met UGR < 19. |
+| `/artikelen/nen-en-12464-1/` | NEN-EN 12464-1: luxwaarden en eisen per ruimte | NEN-EN 12464-1 uitgelegd: lux, gelijkmatigheid, verblinding en kleurweergave, met de waarden per ruimte en de wijzigingen in de versie van 2021. |
+| `/artikelen/lumen-per-watt/` | Lumen per watt: zo vergelijkt u armaturen eerlijk | Lumen per watt bepaalt wat uw licht aan stroom kost. Lees hoe u het uitrekent en welke waarden normaal zijn voor TL, halogeen en LED. |
+| `/artikelen/led-buis-of-nieuw-armatuur/` | LED-buis in oud TL-armatuur of nieuw armatuur? | Blijft zoals hij is |
+| `/artikelen/dialux-of-online-lichtplan/` | DIALux of online lichtplan: wanneer kiest u wat? | DIALux rekent een ruimte nauwkeurig door, een online lichtplan is in minuten klaar. Lees wanneer het snelle plan volstaat en wanneer niet. |
+| `/artikelen/tl-vervangen-door-led/` | TL vervangen door LED: stappen, type en bedrading | Blijft zoals hij is |
+| `/artikelen/t5-of-t8-led-tl/` | T5 of T8: verschil, maten en de juiste LED-buis | Blijft zoals hij is |
+| `/artikelen/werkplaatsverlichting/` | Werkplaatsverlichting met LED: lux, kleur en IP | Blijft zoals hij is |
+| `/artikelen/em-hf-mains-led-tl/` | EM, HF of mains: welke LED TL past in uw armatuur? | Blijft zoals hij is |
+| `/artikelen/lumen-en-lux/` | Verschil tussen lumen en lux, met rekenvoorbeeld | Blijft zoals hij is |
+| `/artikelen/terugverdientijd-led-verlichting/` | Terugverdientijd LED-verlichting berekenen in 3 stappen | Blijft zoals hij is |
+| `/artikelen/pl-c-of-pl-s/` | PL-C of PL-S: verschil en de juiste LED-vervanger | Blijft zoals hij is |
+## Volgorde
+
+| Stap | Inhoud | Door naar de volgende stap als |
+|---|---|---|
+| 1. Basis | Metadata, samenvoegen, structured data, sitemap, interne links | De build en de metadatacontrole slagen |
+| 2. Prioriteitspagina's | Besparingscalculator uitbreiden, daarna de overige pagina's uit doel 1 | De pagina's live staan |
+| 3. Golf 1 | 13 pagina's, waaronder twee rekenhulpen | Minstens 80% is geïndexeerd |
+| 4. Golf 2 | 16 pagina's, met noodverlichting als nieuw onderwerp | Minstens 80% is geïndexeerd |
+| 5. Golf 3 | 20 pagina's | Meten en bijsturen |
+
+Controleer wekelijks de indexatie, de posities van de prioriteitspagina's en de vertoningen per dag. Staat een prioriteitspagina na acht weken nog buiten de top 30, dan bekijken we opnieuw of het zoekwoord en het type pagina kloppen.
+
+Een datum voor de top 10 is niet eerlijk te geven: de site heeft pas twee weken aan zoekdata.
