@@ -106,7 +106,7 @@ const wrap = (body: string) => `<!doctype html><html lang="nl"><head><meta chars
 <body style="margin:0;padding:0;background:${C.soft};font-family:Arial,Helvetica,sans-serif;color:${C.ink};font-size:15px;line-height:1.55">
 <table role="presentation" style="border-collapse:collapse;width:100%;background:${C.soft}"><tr><td style="padding:24px 12px">
 <table role="presentation" style="border-collapse:collapse;width:100%;max-width:640px;margin:0 auto;background:#ffffff;border-top:4px solid ${C.amber};border-radius:6px">
-<tr><td class="m-pad" style="padding:24px 28px 8px"><a href="${site.url}/"><img src="${site.url}/brand/lampenwijzer-mail@2x.png" alt="Lampenwijzer.nl, kennisplatform van Lampgoedkoop Pro" width="270" height="45" style="display:block;border:0"></a></td></tr>
+<tr><td class="m-pad" style="padding:24px 28px 8px"><a href="${site.url}/"><img src="${site.url}/brand/lampenwijzer-mail.png" alt="Lampenwijzer.nl, kennisplatform van Lampgoedkoop Pro" width="270" height="45" style="display:block;border:0"></a></td></tr>
 <tr><td class="m-pad" style="padding:8px 28px 28px">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:${C.ink};color:#d7dbde;font-size:12px;border-radius:0 0 6px 6px">
 ${trust.facts.map((f) => `<strong style="color:#ffffff">${f.value}</strong> ${f.label}`).join(" &nbsp;·&nbsp; ")}<br>
