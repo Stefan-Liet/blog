@@ -42,7 +42,17 @@ export default function Page() {
             daarvoor een e-mail naar <a href="mailto:stefan@lampgoedkoop.nl">stefan@lampgoedkoop.nl</a>. Bent u het niet eens
             met hoe we met uw gegevens omgaan, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.
           </p>
+          <h2>Bezoekcijfers</h2>
+          <p>
+            Om de site te verbeteren tellen we per pagina hoe vaak die bekeken wordt, hoe ver er gescrold wordt en op welke
+            knoppen en links geklikt wordt. We bewaren alleen totalen per dag. Daar horen geen IP-adres, apparaatgegevens of
+            kenmerk van de bezoeker bij, dus we kunnen niet zien wie u bent of wat u eerder bekeek. Wat u in een formulier of
+            rekenhulp invult, telt niet mee.
+          </p>
           <h2>Cookies</h2>
+          <p>
+            Lampenwijzer plaatst geen cookies voor statistieken of advertenties.
+          </p>
           <p>
             De lichtplan-tool bewaart uw tekening in de opslag van uw eigen browser, zodat u verder kunt waar u gebleven was.
             Die gegevens verlaten uw apparaat pas als u het formulier verstuurt.

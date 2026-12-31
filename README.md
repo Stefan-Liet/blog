@@ -36,6 +36,14 @@ Push naar `main` en Vercel publiceert automatisch.
 |---|---|
 | `NEXT_PUBLIC_PRO_URL` | Link naar de zakelijke webshop van Lampgoedkoop Pro (offerte- en productknoppen) |
 
+## Bezoekcijfers
+
+Op `/statistieken/?sleutel=<sleutel>` staat per pagina het aantal bezoeken, de scrolldiepte en waar op geklikt wordt. De sleutel staat in Supabase (project Lampenwijzer) in de tabel `statistiek_toegang`.
+
+- De meting (`components/Meting.tsx`) gebruikt geen cookies en bewaart niets over de bezoeker: in de tabel `metingen` staan alleen totalen per dag. Houd dat zo, anders is er een cookiemelding nodig en klopt de privacyverklaring niet meer.
+- Staat er ingevulde tekst op een knop, geef die dan `data-meting="Vaste naam"`, zodat de invoer niet in de cijfers komt.
+- Alleen de live site telt mee; lokaal zonder Supabase-gegevens en op Vercel-previews wordt niets opgeslagen.
+
 ## Aanmelden bij Bing (IndexNow)
 
 Na elke push naar `main` wacht de GitHub Action `IndexNow` tot de nieuwe versie live staat en meldt dan alleen de nieuwe, gewijzigde en verdwenen pagina's aan. Google doet niet mee aan IndexNow. Vooraf bekijken wat er aangemeld zou worden:

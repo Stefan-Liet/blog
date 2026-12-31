@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
 import { Logo } from "@/components/Logo";
+import { Meting } from "@/components/Meting";
 import { StickyCta } from "@/components/StickyCta";
 import { clusterHref, clusters, site } from "@/lib/site";
 import "./themes/pro.css";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+        <Meting />
       </body>
     </html>
   );

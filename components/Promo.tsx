@@ -25,7 +25,7 @@ export function PromoBlock({ promo, variant = "inline" }: Props) {
         <ul className="promo__products">
           {products.map((p) => (
             <li key={p.key} className="promo__item">
-              <a href={p.url} rel="sponsored noopener" className="promo__link">
+              <a href={p.url} rel="sponsored noopener" className="promo__link" data-meting={p.name}>
                 <span className="promo__media">{p.image && <img src={p.image} alt="" width={96} height={96} loading="lazy" />}</span>
                 <span className="promo__name">{p.name}</span>
                 {p.specs.length > 0 && <span className="promo__specs">{p.specs.join(" · ")}</span>}

@@ -534,7 +534,7 @@ function Draw({
                 <ul className="lp-list">
                   {input.rooms.map((r) => (
                     <li key={r.id}>
-                      <button type="button" onClick={() => { setSel(r.id); setMode("select"); }}>
+                      <button type="button" data-meting="Ruimte uit de lijst" onClick={() => { setSel(r.id); setMode("select"); }}>
                         {r.name} <span className="lp-muted">· {roomType(r.type).label.split(" (")[0]} · {Math.round(r.w * r.h)} m²</span>
                       </button>
                     </li>

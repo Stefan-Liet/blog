@@ -3,6 +3,7 @@
 // submit_lichtplan en get_lichtplan (zie supabase/migrations). Zo staat er geen geheime sleutel op Vercel.
 import type { Plan, ProjectInput } from "./types";
 import type { Lead } from "./validate";
+import type { Klik, Meting } from "@/lib/meting";
 
 const URL_ = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_ANON_KEY;
@@ -74,4 +75,17 @@ export async function saveDownload(args: { lead: Lead; document: string; role: s
 
 export async function saveAanvraag(args: { lead: Lead; topic: string; source: string }) {
   return rpc<{ id: string }>("submit_aanvraag", { p_lead: args.lead, p_topic: args.topic, p_source: args.source.slice(0, 300) });
+}
+
+export async function saveMeting(m: Meting) {
+  return rpc<{ ok: true }>("submit_meting", { p_pad: m.pad, p_bezoek: m.bezoek, p_scroll: m.scroll, p_kliks: m.kliks });
+}
+
+export type PaginaCijfers = { pad: string; bezoeken: number; s25: number; s50: number; s75: number; s100: number; kliks: number };
+export type Statistieken = { sinds: string | null; paginas: PaginaCijfers[]; kliks: (Klik & { aantal: number })[] };
+
+/** Geeft null als de sleutel niet klopt; gooit een fout als de database niet bereikbaar is. */
+export async function loadStatistieken(sleutel: string, dagen: number, pad: string | null): Promise<Statistieken | null> {
+  if (!storeConfigured() || !/^[0-9a-f]{48}$/.test(sleutel)) return null;
+  return rpc<Statistieken | null>("get_statistieken", { p_sleutel: sleutel, p_dagen: dagen, p_pad: pad });
 }
