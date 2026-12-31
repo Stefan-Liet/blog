@@ -38,7 +38,7 @@ Push naar `main` en Vercel publiceert automatisch.
 
 ## Bezoekcijfers
 
-Op `/statistieken/?sleutel=<sleutel>` staat per pagina het aantal bezoeken, de scrolldiepte en waar op geklikt wordt. De sleutel staat in Supabase (project Lampenwijzer) in de tabel `statistiek_toegang`.
+Op `/mmanager/` staat, achter een wachtwoord, per pagina het aantal bezoeken, de scrolldiepte en waar op geklikt wordt. Wachtwoord wijzigen kan onderaan die pagina. Vergeten? Zet een nieuw wachtwoord in Supabase (project Lampenwijzer) met de regel bovenaan `supabase/migrations/0005_statistieken_inlog.sql`. Het wachtwoord hoort nooit in deze openbare repository.
 
 - De meting (`components/Meting.tsx`) gebruikt geen cookies en bewaart niets over de bezoeker: in de tabel `metingen` staan alleen totalen per dag. Houd dat zo, anders is er een cookiemelding nodig en klopt de privacyverklaring niet meer.
 - Staat er ingevulde tekst op een knop, geef die dan `data-meting="Vaste naam"`, zodat de invoer niet in de cijfers komt.

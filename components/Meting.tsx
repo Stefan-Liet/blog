@@ -18,7 +18,7 @@ export function Meting() {
 
 function volgPagina(path: string) {
   const pad = document.querySelector<HTMLElement>("[data-meting-pad]")?.dataset.metingPad ?? schoonPad(path);
-  if (navigator.webdriver || pad.startsWith("/statistieken/")) return;
+  if (navigator.webdriver || pad.startsWith("/mmanager/")) return;
 
   let gezien = document.visibilityState === "visible"; // Een tab die op de achtergrond blijft, is geen bezoek.
   let gemeld = false;

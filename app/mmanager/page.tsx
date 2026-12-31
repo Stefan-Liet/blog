@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadStatistieken, type PaginaCijfers, type Statistieken } from "@/lib/lichtplan/store";
+import { uitloggen } from "./acties";
+import { Inloggen, WachtwoordWijzigen } from "./Formulieren";
+import { leesSessie } from "./sessie";
 
 export const dynamic = "force-dynamic";
-// De sleutel staat in het adres: niet indexeren, en het adres niet meesturen als u op een link klikt.
-export const metadata: Metadata = { title: "Bezoekcijfers", robots: { index: false, follow: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Bezoekcijfers", robots: { index: false, follow: false } };
 
 const PERIODES = [7, 30, 90, 365];
 const num = new Intl.NumberFormat("nl-NL");
@@ -12,18 +14,18 @@ const deel = (n: number, totaal: number) => (totaal > 0 ? Math.min(100, Math.rou
 const naam = (pad: string) => (pad === "/" ? "Homepage" : pad === "/404/" ? "Niet-bestaande pagina's (404)" : pad);
 const dag = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 
-type Params = { sleutel?: string; dagen?: string; pagina?: string };
+type Params = { dagen?: string; pagina?: string };
 
 export default async function Page({ searchParams }: { searchParams: Promise<Params> }) {
   const q = await searchParams;
-  const sleutel = String(q.sleutel ?? "");
+  const token = await leesSessie();
   const dagen = PERIODES.find((p) => String(p) === q.dagen) ?? 30;
   const pagina = typeof q.pagina === "string" && q.pagina.startsWith("/") ? q.pagina : null;
 
   let data: Statistieken | null = null;
   let storing = false;
   try {
-    data = await loadStatistieken(sleutel, dagen, pagina);
+    if (token) data = await loadStatistieken(token, dagen, pagina);
   } catch (e) {
     storing = true;
     console.error("statistieken laden mislukt", e);
@@ -33,16 +35,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
       <header className="page-head">
         <div className="wrap">
           <h1>Bezoekcijfers</h1>
-          <p>{storing ? "De database is nu niet bereikbaar. Controleer in Supabase of het project aan staat." : "Deze link klopt niet. Gebruik de volledige link met uw sleutel."}</p>
+          {storing ? <p>De database is nu niet bereikbaar. Controleer in Supabase of het project aan staat.</p> : <Inloggen />}
         </div>
       </header>
     );
 
   const url = (o: { dagen?: number; pagina?: string | null }) => {
-    const p = new URLSearchParams({ sleutel, dagen: String(o.dagen ?? dagen) });
+    const p = new URLSearchParams({ dagen: String(o.dagen ?? dagen) });
     const naar = o.pagina === undefined ? pagina : o.pagina;
     if (naar) p.set("pagina", naar);
-    return `/statistieken/?${p}`;
+    return `/mmanager/?${p}`;
   };
   const totaal = data.paginas.reduce((t, p) => t + p.bezoeken, 0);
 
@@ -68,6 +70,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
           {pagina ? data.paginas[0] && <Scroll p={data.paginas[0]} /> : <Paginas paginas={data.paginas} url={(p) => url({ pagina: p })} />}
           <h2 className="stat-kop">{pagina ? "Waar op deze pagina geklikt wordt" : "Meest geklikt op de hele site"}</h2>
           <Kliks kliks={data.kliks} />
+          <div className="stat-beheer">
+            <WachtwoordWijzigen />
+            <form action={uitloggen}><button className="btn btn--ghost" type="submit">Uitloggen</button></form>
+          </div>
         </div>
       </section>
     </>

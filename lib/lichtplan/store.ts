@@ -84,8 +84,12 @@ export async function saveMeting(m: Meting) {
 export type PaginaCijfers = { pad: string; bezoeken: number; s25: number; s50: number; s75: number; s100: number; kliks: number };
 export type Statistieken = { sinds: string | null; paginas: PaginaCijfers[]; kliks: (Klik & { aantal: number })[] };
 
-/** Geeft null als de sleutel niet klopt; gooit een fout als de database niet bereikbaar is. */
-export async function loadStatistieken(sleutel: string, dagen: number, pad: string | null): Promise<Statistieken | null> {
-  if (!storeConfigured() || !/^[0-9a-f]{48}$/.test(sleutel)) return null;
-  return rpc<Statistieken | null>("get_statistieken", { p_sleutel: sleutel, p_dagen: dagen, p_pad: pad });
+/** Geeft null als de inlog niet (meer) geldig is; gooit een fout als de database niet bereikbaar is. */
+export async function loadStatistieken(token: string, dagen: number, pad: string | null): Promise<Statistieken | null> {
+  return rpc<Statistieken | null>("get_statistieken", { p_token: token, p_dagen: dagen, p_pad: pad });
 }
+
+export const statistiekInloggen = (wachtwoord: string) => rpc<{ status: string; token?: string }>("statistiek_inloggen", { p_wachtwoord: wachtwoord });
+export const statistiekUitloggen = (token: string) => rpc<{ status: string }>("statistiek_uitloggen", { p_token: token });
+export const statistiekWachtwoord = (token: string, huidig: string, nieuw: string) =>
+  rpc<{ status: string }>("statistiek_wachtwoord", { p_token: token, p_huidig: huidig, p_nieuw: nieuw });
